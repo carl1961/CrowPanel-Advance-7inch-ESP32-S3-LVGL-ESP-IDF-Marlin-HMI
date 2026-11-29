@@ -45,10 +45,13 @@ Open source – feel free to fork and improve.
 - [ ] Driver screens
 
 
+*******************************************************************************************************************
+
+
 
 11-29-2026
 
-## Next Steps
+## Progress
 
 - "Working toggles with NVS persistence, PID popup, numpad, and settings screens"
 
