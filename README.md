@@ -1,13 +1,68 @@
-# CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI
-CrowPanel-Advance-7inch 3d printer controller
 FIRST I am not a programer! I am a copy cat, do what I read and am told to do.
 BUT what a world, with help from AI search and them spitting out code faster than you can read it!
 and most the time it even compiles. 
 
 THIS is not a tutor of how to get EZZ Studio or ESP-IDF rolling. but any reqest and questions I will gladly answer.
 
-
 ********************************************************************************************************************************
+# CrowPanel Advance 7-inch ESP32-S3 LVGL Marlin HMI
+
+Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advance 7-inch (ESP32-S3).
+
+## Current Features
+
+- Main, Print, Jog, and Settings screens
+- Live temperatures, coordinates, and print progress
+- Motion Settings (steps/mm, acceleration, feedrate, jerk, junction deviation)
+- More Settings & Xtra Settings (retraction, PID, probe offset)
+- Numeric keypad for editing values
+- PID Autotune popup (Hotend & Bed)
+- Status log that shows Marlin output
+- Automatic loading of saved settings from Marlin (M503)
+- Save to EEPROM (M500)
+- Gcode Popup Pad to enter gcode
+- Auto bed leveling
+- Z Stepper Auto-Align
+- Filament manager
+- Babystepping tunning for Z while printing
+- 
+## Hardware
+
+- Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
+- Marlin firmware (tested with bugfix-2.1.x)
+
+## Build
+
+ESP-IDF v5.5.4 + LVGL + EEZ Studio
+
+## License
+
+Open source – feel free to fork and improve.
+
+
+## Next Steps
+
+- [ ] Driver screens
+
+11-28-2026
+### 1. Grok Updates
+
+## Screenshots
+<img width="501" height="509" alt="Screenshot 2026-11-28 204939" src="https://github.com/user-attachments/assets/a610b796-228e-4fb8-87bc-2b863edc4f9d" />
+<img width="1225" height="746" alt="Screenshot 2026-11-28 212952" src="https://github.com/user-attachments/assets/94226cbe-8573-4614-800d-5eaf45e14dd5" />
+<img width="1097" height="636" alt="Screenshot 2026-11-28 143714" src="https://github.com/user-attachments/assets/b8703d74-f00a-4d80-9c12-35710e8b1142" />
+<img width="1214" height="904" alt="Screenshot 2026-11-28 214149" src="https://github.com/user-attachments/assets/58cc9c3d-d0f2-47d1-8c2b-b90f23f34508" />
+<img width="736" height="450" alt="Screenshot 2026-11-28 194228" src="https://github.com/user-attachments/assets/3a536bf2-56c8-4155-8e78-7643aef7e263" />
+<img width="742" height="452" alt="Screenshot 2026-11-28 194203" src="https://github.com/user-attachments/assets/7a2dc043-b6c0-46d3-81fe-88d2c685122b" />
+<img width="742" height="450" alt="Screenshot 2026-11-28 194123" src="https://github.com/user-attachments/assets/ca08ba8a-733e-42de-bad8-1d2368fc4e96" />
+
+
+
+
+
+
+
+
 11-28-2026
 
 ## Recent Firmware Updates
@@ -27,7 +82,11 @@ THIS is not a tutor of how to get EZZ Studio or ESP-IDF rolling. but any reqest 
 * **G-Code Popup & Code Cleanup:** Added `-` support on the G-code keypad map (`gcode_map`) for negative coordinates/offsets and removed duplicate declarations and unused/commented stubs in `main.cpp` and `actions.c`.
 
 ### 4. SFM-27 3-24v
-* Added external buzzer, Onboard buzzer hard to hear whe display is in 3D Printer case
+* Added a external buzzer, Onboard buzzer hard to hear when display is mounted in 3D Printer case.
+* Used the Wireless Module header Gnd and IO8. So it's running on the 3.3v from pin IO8, and it loud enough.
+<img width="787" height="721" alt="image" src="https://github.com/user-attachments/assets/29e60911-fe99-41dc-9f75-ba8885a625b2" />
+<img width="822" height="589" alt="image" src="https://github.com/user-attachments/assets/39ee67d2-8010-46f6-80d7-02cfee6ce0cc" />
+
 
 
 
