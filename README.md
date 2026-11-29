@@ -9,6 +9,37 @@ THIS is not a tutor of how to get EZZ Studio or ESP-IDF rolling. but any reqest 
 
 ********************************************************************************************************************************
 11-28-2026
+### 1. Grok Updates
+## Current Features
+
+- Main screen with temperature, position, and status
+- Jog screen with step sizes and homing
+- Motion Settings (steps/mm, max acceleration, max feedrate, jerk, junction deviation)
+- More Settings (acceleration, firmware retraction)
+- Xtra Settings (Hotend PID, Bed PID, Probe Offset)
+- Numeric keypad popup for editing values
+- PID Autotune popup (Hotend and Bed) with target temperature and Start/Save buttons
+- Settings screen with status log that shows Marlin output (including PID results)
+- Automatic loading of saved values from Marlin (M503 parser)
+- Save to EEPROM (M500) with proper G-code for all settings
+
+## Screenshots
+<img width="501" height="509" alt="Screenshot 2026-11-28 204939" src="https://github.com/user-attachments/assets/a610b796-228e-4fb8-87bc-2b863edc4f9d" />
+<img width="1225" height="746" alt="Screenshot 2026-11-28 212952" src="https://github.com/user-attachments/assets/94226cbe-8573-4614-800d-5eaf45e14dd5" />
+<img width="1097" height="636" alt="Screenshot 2026-11-28 143714" src="https://github.com/user-attachments/assets/b8703d74-f00a-4d80-9c12-35710e8b1142" />
+<img width="1214" height="904" alt="Screenshot 2026-11-28 214149" src="https://github.com/user-attachments/assets/58cc9c3d-d0f2-47d1-8c2b-b90f23f34508" />
+<img width="736" height="450" alt="Screenshot 2026-11-28 194228" src="https://github.com/user-attachments/assets/3a536bf2-56c8-4155-8e78-7643aef7e263" />
+<img width="742" height="452" alt="Screenshot 2026-11-28 194203" src="https://github.com/user-attachments/assets/7a2dc043-b6c0-46d3-81fe-88d2c685122b" />
+<img width="742" height="450" alt="Screenshot 2026-11-28 194123" src="https://github.com/user-attachments/assets/ca08ba8a-733e-42de-bad8-1d2368fc4e96" />
+
+
+
+
+
+
+
+
+11-28-2026
 
 ## Recent Firmware Updates
 
