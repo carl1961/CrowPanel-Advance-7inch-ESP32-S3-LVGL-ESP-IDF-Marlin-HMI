@@ -39,6 +39,11 @@ ESP-IDF v5.5.4 + LVGL + EEZ Studio
 
 Open source – feel free to fork and improve.
 
+
+## Next Steps
+
+- [ ] Driver screens
+
 11-28-2026
 ### 1. Grok Updates
 
