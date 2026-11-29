@@ -15,6 +15,8 @@
 #include "driver/uart.h"
 #include <math.h>
 #include "driver/gpio.h"
+#include "nvs_flash.h"
+#include "nvs.h"
 
 extern "C" {
 #include "hmi_ui_sync.h"
@@ -35,38 +37,28 @@ extern "C" {
 #define SFM27_BOOT_BEEP_MS      300
 #define SFM27_M500_BEEP_MS      600
 
+
+
+
+
 static const char *TAG = "MARLIN_HMI";
 
-
+extern "C" void parse_m503_line(const char *line);
 extern "C" void jog_reset_z_homed(const char *reason);
 extern "C" void ui_show_save_eeprom_prompt(const char *reason);
 extern "C" void jog_screen_set_status(const char *msg);
 extern "C" void filament_screen_update_temps(float current_t, float target_t);
+extern "C" void ui_report_marlin_status(const char *msg);
+extern "C" void settings_load_from_nvs(void);
 
 static bool s_g34_running = false;
 static bool s_g29_running = false;
 static bool s_homing_active = false;
 static TickType_t s_homing_started_tick = 0;
 static stc8h1k28_handle_t stc8 = NULL;
-
 static bool s_m500_pending = false;
 
-/*
-static void buzzer_long_beep_task(void *arg) {
-    (void)arg;
-    if (stc8 != NULL) {
-        stc8h1k28_buzzer_on(stc8);
-        vTaskDelay(pdMS_TO_TICKS(600));
-        stc8h1k28_buzzer_off(stc8);
-    }
-    vTaskDelete(NULL);
-}
 
-static void trigger_m500_success_beep(void) {
-    if (stc8 == NULL) return;
-    xTaskCreate(buzzer_long_beep_task, "beep500", 1536, NULL, 2, NULL);
-}
-*/
 static void update_file_browser_ui(void);
 static float pos_x = 0.0f, pos_y = 0.0f, pos_z = 0.0f;
 
@@ -94,6 +86,7 @@ static bool is_heating(void) {
     bool bed_heating    = (s_bed_target    > 30.0f) && (s_bed_current    < s_bed_target    - margin);
     return nozzle_heating || bed_heating;
 }
+
 
 static void record_outbound_temp_cmd(const char *command) {
     if (!command) return;
@@ -156,12 +149,15 @@ static lv_obj_t *modal_overlay = NULL;
 
 // ─── Forward declarations ────────────────────────────────────────────────────
 extern "C" void update_clock_labels_timer(lv_timer_t *timer);
-void parse_marlin_line(const char *line);
+
 
 // ─── Log queue ───────────────────────────────────────────────────────────────
 void log_queue_init(void) {
     log_queue = xQueueCreate(LOG_QUEUE_LEN, sizeof(log_item_t));
 }
+
+
+
 
 void append_print_log(const char *line) {
     if (log_queue == NULL || line == NULL) return;
@@ -451,11 +447,138 @@ static void file_browser_click_cb(lv_event_t *e) {
     show_print_confirmation(filename);
 }
 
+// ========== M503 PARSER – updates Motion / More / Xtra labels ==========
+static void set_label_if_exists(lv_obj_t *label, const char *fmt, float value)
+{
+    if (label == NULL) return;
+    char buf[32];
+    snprintf(buf, sizeof(buf), fmt, value);
+    lv_label_set_text(label, buf);
+}
 
+void parse_m503_line(const char *line)
+
+
+{
+    if (line == NULL) return;
+
+    // Steps/mm  →  M92 X.. Y.. Z.. E..
+    if (strstr(line, "M92 ")) {
+        ESP_LOGI("M503", "Found M92 line: %s", line);
+        float x, y, z, e;
+        // Find the M92 part and parse from there
+        const char *m92 = strstr(line, "M92");
+        if (m92 && sscanf(m92, "M92 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
+            ESP_LOGI("M503", "Parsed X=%.2f Y=%.2f Z=%.2f E=%.2f", x, y, z, e);
+            set_label_if_exists(objects.x_steps_label_motion_screen, "%.2f", x);
+            set_label_if_exists(objects.y_steps_label_motion_screen, "%.2f", y);
+            set_label_if_exists(objects.z_steps_label_motion_screen, "%.2f", z);
+            set_label_if_exists(objects.e_steps_label_motion_screen, "%.2f", e);
+        } else {
+            ESP_LOGW("M503", "M92 sscanf failed");
+        }
+    }
+    
+    // Max Acceleration  →  M201
+    else if (strstr(line, "M201 ")) {
+        float x, y, z, e;
+        if (sscanf(line, "M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4 ||
+            sscanf(line, "echo:  M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
+            set_label_if_exists(objects.x_max_acceleration_label_motion_screen, "%.0f", x);
+            set_label_if_exists(objects.y_max_acceleration_label_motion_screen, "%.0f", y);
+            set_label_if_exists(objects.z_max_acceleration_label_motion_screen, "%.0f", z);
+            set_label_if_exists(objects.e_max_acceleration_label_motion_screen, "%.0f", e);
+        }
+    }
+    // Max Feedrate  →  M203
+    else if (strstr(line, "M203 ")) {
+        float x, y, z, e;
+        if (sscanf(line, "M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4 ||
+            sscanf(line, "echo:  M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
+            set_label_if_exists(objects.x_max_feed_rate_label_motion_screen, "%.2f", x);
+            set_label_if_exists(objects.y_max_feed_rate_label_motion_screen, "%.2f", y);
+            set_label_if_exists(objects.z_max_feed_rate_label_motion_screen, "%.2f", z);
+            set_label_if_exists(objects.e_max_feed_rate_label_motion_screen, "%.2f", e);
+        }
+    }
+    // Junction Deviation  →  M205
+    else if (strstr(line, "M205 ")) {
+        float junc = 0.0f;
+        const char *jpos = strstr(line, "J");
+        if (jpos) {
+            sscanf(jpos, "J%f", &junc);
+            set_label_if_exists(objects.junction_deviation_label_motion_screen, "%.3f", junc);
+        }
+    }
+    // Acceleration  →  M204
+    else if (strstr(line, "M204 ")) {
+        float p, r, t;
+        if (sscanf(line, "M204 P%f R%f T%f", &p, &r, &t) == 3 ||
+            sscanf(line, "echo:  M204 P%f R%f T%f", &p, &r, &t) == 3) {
+            set_label_if_exists(objects.print_acceleration_label_more_settings_screen, "%.0f", p);
+            set_label_if_exists(objects.e_retraction_acceleration_label_more_settings_screen, "%.0f", r);
+            set_label_if_exists(objects.travel_acceleration_label_more_settings_screen, "%.0f", t);
+        }
+    }
+    // Firmware Retract  →  M207
+    else if (strstr(line, "M207 ")) {
+        float s, f, w, z;
+        if (sscanf(line, "M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4 ||
+            sscanf(line, "echo:  M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4) {
+            set_label_if_exists(objects.retract_length_label_more_settings_screen, "%.2f", s);
+            set_label_if_exists(objects.retract_feed_rate_label_more_settings_screen, "%.0f", f);
+            set_label_if_exists(objects.retract_swap_length_label_more_settings_screen, "%.2f", w);
+            set_label_if_exists(objects.z_lift_on_retraction_label_more_settings_screen, "%.2f", z);
+        }
+    }
+    // Firmware Recover  →  M208
+    else if (strstr(line, "M208 ")) {
+        float s, f, w;
+        if (sscanf(line, "M208 S%f F%f W%f", &s, &f, &w) == 3 ||
+            sscanf(line, "echo:  M208 S%f F%f W%f", &s, &f, &w) == 3) {
+            set_label_if_exists(objects.xtra_length_label_more_settings_screen, "%.2f", s);
+            set_label_if_exists(objects.recovery_feedrate_label_more_settings_screen, "%.0f", f);
+            set_label_if_exists(objects.xtra_swap_length_label_more_settings_screen, "%.2f", w);
+        }
+    }
+    // Hotend PID  →  M301
+    else if (strstr(line, "M301 ")) {
+        float p, i, d;
+        if (sscanf(line, "M301 P%f I%f D%f", &p, &i, &d) == 3 ||
+            sscanf(line, "echo:  M301 P%f I%f D%f", &p, &i, &d) == 3) {
+            set_label_if_exists(objects.hotend_kp_label_xtra_settings_screen, "%.2f", p);
+            set_label_if_exists(objects.hotend_ki_label_xtra_settings_screen, "%.2f", i);
+            set_label_if_exists(objects.hotend_kd_label_xtra_settings_screen, "%.2f", d);
+        }
+    }
+    // Bed PID  →  M304
+    else if (strstr(line, "M304 ")) {
+        float p, i, d;
+        if (sscanf(line, "M304 P%f I%f D%f", &p, &i, &d) == 3 ||
+            sscanf(line, "echo:  M304 P%f I%f D%f", &p, &i, &d) == 3) {
+            set_label_if_exists(objects.bed_kp_label_xtra_settings_screen, "%.2f", p);
+            set_label_if_exists(objects.bed_ki_label_xtra_settings_screen, "%.2f", i);
+            set_label_if_exists(objects.bed_kd_label_xtra_settings_screen, "%.2f", d);
+        }
+    }
+    // Probe Offset  →  M851
+    else if (strstr(line, "M851 ")) {
+        float x, y, z;
+        if (sscanf(line, "M851 X%f Y%f Z%f", &x, &y, &z) == 3 ||
+            sscanf(line, "echo:  M851 X%f Y%f Z%f", &x, &y, &z) == 3) {
+            set_label_if_exists(objects.x_probe_offset_label_xtra_settings_screen, "%.2f", x);
+            set_label_if_exists(objects.y_probe_offset_label_xtra_settings_screen, "%.2f", y);
+            set_label_if_exists(objects.z_probe_offset_label_xtra_settings_screen, "%.2f", z);
+        }
+    }
+}
 
 // ─── Marlin line parser ──────────────────────────────────────────────────────
 
 void parse_marlin_line(const char *line) {
+	
+	parse_m503_line(line);
+	
     if (line == NULL || line[0] == '\0') return;
 	
 	if (s_m500_pending) {
@@ -467,6 +590,18 @@ void parse_marlin_line(const char *line) {
 			trigger_m500_success_beep();
 		}
 	}
+	
+	
+	// Show PID autotune results on the Settings screen
+    if (strstr(line, "PID Autotune") != NULL ||
+        strstr(line, "Kp:") != NULL ||
+        strstr(line, "Ki:") != NULL ||
+        strstr(line, "Kd:") != NULL ||
+        strstr(line, "M301") != NULL ||
+        strstr(line, "M304") != NULL) {
+        ui_report_marlin_status(line);
+    }
+	
 	
     if (strstr(line, "External Reset") != NULL) {
         s_boot_usb_synced = false;
@@ -514,6 +649,7 @@ void parse_marlin_line(const char *line) {
                 ui_set_print_active(true);
             }
             ESP_LOGI(TAG, "M27 progress: %lu / %lu", cur, tot);
+			
         }
         return;
     }
@@ -990,8 +1126,18 @@ static void sfm27_pulse_ms(uint32_t duration_ms) {
 // ─── App main ────────────────────────────────────────────────────────────────
 
 extern "C" void app_main(void) {
+	
+
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        nvs_flash_erase();
+        nvs_flash_init();
+    }
+	
+	
     init_display();
     ESP_LOGI(TAG, "Start LVGL");
+	
     // 1. Initialize SFM-27 control pin low before display/LVGL/Marlin startup
     sfm27_gpio_init();
     struct tm rtc_time = {};
@@ -1030,7 +1176,11 @@ extern "C" void app_main(void) {
         ui_init();
 	// 2. Short boot confirmation chirp on the 5V SFM-27
     sfm27_pulse_ms(SFM27_BOOT_BEEP_MS);
-    	
+	
+    // Load saved settings into the HMI labels
+    vTaskDelay(pdMS_TO_TICKS(500));
+    settings_load_from_nvs();
+	
     if (objects.print_status_log) {
         lv_textarea_set_text(objects.print_status_log, "");
     }
@@ -1069,6 +1219,8 @@ pos_x = 0.0f;
     vTaskDelay(pdMS_TO_TICKS(300));
     send_gcode("M114");
     vTaskDelay(pdMS_TO_TICKS(300));
+	send_gcode("M503");
+	
 	
 
 }

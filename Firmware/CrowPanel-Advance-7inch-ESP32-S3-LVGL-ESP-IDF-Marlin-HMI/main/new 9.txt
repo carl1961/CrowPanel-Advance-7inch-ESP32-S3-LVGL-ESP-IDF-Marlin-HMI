@@ -1,0 +1,55 @@
+// ========== MOTION SETTINGS SAVE ==========
+void action_save_button_motion_screen(lv_event_t *e)
+{
+    (void)e;
+
+    float steps_x, steps_y, steps_z, steps_e;
+    float accel_x, accel_y, accel_z, accel_e;
+    float feed_x,  feed_y,  feed_z,  feed_e;
+    float jerk_x,  jerk_y,  jerk_z,  jerk_e;
+    float junction;
+
+    // Validate every field first
+    if (!parse_float_safe(lv_label_get_text(objects.x_steps_label_motion_screen), &steps_x) ||
+        !parse_float_safe(lv_label_get_text(objects.y_steps_label_motion_screen), &steps_y) ||
+        !parse_float_safe(lv_label_get_text(objects.z_steps_label_motion_screen), &steps_z) ||
+        !parse_float_safe(lv_label_get_text(objects.e_steps_label_motion_screen), &steps_e) ||
+
+        !parse_float_safe(lv_label_get_text(objects.x_max_acceleration_label_motion_screen), &accel_x) ||
+        !parse_float_safe(lv_label_get_text(objects.y_max_acceleration_label_motion_screen), &accel_y) ||
+        !parse_float_safe(lv_label_get_text(objects.z_max_acceleration_label_motion_screen), &accel_z) ||
+        !parse_float_safe(lv_label_get_text(objects.e_max_acceleration_label_motion_screen), &accel_e) ||
+
+        !parse_float_safe(lv_label_get_text(objects.x_max_feed_rate_label_motion_screen), &feed_x) ||
+        !parse_float_safe(lv_label_get_text(objects.y_max_feed_rate_label_motion_screen), &feed_y) ||
+        !parse_float_safe(lv_label_get_text(objects.z_max_feed_rate_label_motion_screen), &feed_z) ||
+        !parse_float_safe(lv_label_get_text(objects.e_max_feed_rate_label_motion_screen), &feed_e) ||
+
+        !parse_float_safe(lv_label_get_text(objects.x_jerk_label_motion_screen), &jerk_x) ||
+        !parse_float_safe(lv_label_get_text(objects.y_jerk_label_motion_screen), &jerk_y) ||
+        !parse_float_safe(lv_label_get_text(objects.z_jerk_label_motion_screen), &jerk_z) ||
+        !parse_float_safe(lv_label_get_text(objects.e_jerk_label_motion_screen), &jerk_e) ||
+
+        !parse_float_safe(lv_label_get_text(objects.junction_deviation_label_motion_screen), &junction))
+    {
+        ui_report_marlin_status("Invalid number in Motion Settings");
+        return;
+    }
+
+    char buf[160];
+
+    snprintf(buf, sizeof(buf), "M92 X%.2f Y%.2f Z%.2f E%.2f", steps_x, steps_y, steps_z, steps_e);
+    send_gcode(buf);
+
+    snprintf(buf, sizeof(buf), "M201 X%.0f Y%.0f Z%.0f E%.0f", accel_x, accel_y, accel_z, accel_e);
+    send_gcode(buf);
+
+    snprintf(buf, sizeof(buf), "M203 X%.2f Y%.2f Z%.2f E%.2f", feed_x, feed_y, feed_z, feed_e);
+    send_gcode(buf);
+
+    snprintf(buf, sizeof(buf), "M205 X%.2f Y%.2f Z%.2f E%.2f J%.3f", jerk_x, jerk_y, jerk_z, jerk_e, junction);
+    send_gcode(buf);
+
+    send_gcode("M500");
+    ui_report_marlin_status("Motion settings saved (M500)");
+}
