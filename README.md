@@ -44,6 +44,16 @@ Open source – feel free to fork and improve.
 
 - [ ] Driver screens
 
+
+
+11-29-2026
+
+## Next Steps
+
+- "Working toggles with NVS persistence, PID popup, numpad, and settings screens"
+
+
+
 11-28-2026
 ### 1. Grok Updates
 
