@@ -1,27 +1,41 @@
-# CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI
-CrowPanel-Advance-7inch 3d printer controller
 FIRST I am not a programer! I am a copy cat, do what I read and am told to do.
 BUT what a world, with help from AI search and them spitting out code faster than you can read it!
 and most the time it even compiles. 
 
 THIS is not a tutor of how to get EZZ Studio or ESP-IDF rolling. but any reqest and questions I will gladly answer.
 
-
 ********************************************************************************************************************************
-11-28-2026
-### 1. Grok Updates
+# CrowPanel Advance 7-inch ESP32-S3 LVGL Marlin HMI
+
+Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advance 7-inch (ESP32-S3).
+
 ## Current Features
 
-- Main screen with temperature, position, and status
-- Jog screen with step sizes and homing
-- Motion Settings (steps/mm, max acceleration, max feedrate, jerk, junction deviation)
-- More Settings (acceleration, firmware retraction)
-- Xtra Settings (Hotend PID, Bed PID, Probe Offset)
-- Numeric keypad popup for editing values
-- PID Autotune popup (Hotend and Bed) with target temperature and Start/Save buttons
-- Settings screen with status log that shows Marlin output (including PID results)
-- Automatic loading of saved values from Marlin (M503 parser)
-- Save to EEPROM (M500) with proper G-code for all settings
+- Main, Print, Jog, and Settings screens
+- Live temperatures, coordinates, and print progress
+- Motion Settings (steps/mm, acceleration, feedrate, jerk, junction deviation)
+- More Settings & Xtra Settings (retraction, PID, probe offset)
+- Numeric keypad for editing values
+- PID Autotune popup (Hotend & Bed)
+- Status log that shows Marlin output
+- Automatic loading of saved settings from Marlin (M503)
+- Save to EEPROM (M500)
+
+## Hardware
+
+- Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
+- Marlin firmware (tested with bugfix-2.1.x)
+
+## Build
+
+ESP-IDF v5.5.4 + LVGL + EEZ Studio
+
+## License
+
+Open source – feel free to fork and improve.
+
+11-28-2026
+### 1. Grok Updates
 
 ## Screenshots
 <img width="501" height="509" alt="Screenshot 2026-11-28 204939" src="https://github.com/user-attachments/assets/a610b796-228e-4fb8-87bc-2b863edc4f9d" />
