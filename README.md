@@ -25,7 +25,7 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Z Stepper Auto-Align
 - Filament manager
 - Babystepping tunning for Z while printing
-- 
+- Working toggles with NVS persistence, PID popup, numpad, and settings screens
 ## Hardware
 
 - Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
