@@ -20,7 +20,12 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Status log that shows Marlin output
 - Automatic loading of saved settings from Marlin (M503)
 - Save to EEPROM (M500)
-
+- Gcode Popup Pad to enter gcode
+- Auto bed leveling
+- Z Stepper Auto-Align
+- Filament manager
+- Babystepping tunning for Z while printing
+- 
 ## Hardware
 
 - Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
