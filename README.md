@@ -192,7 +192,7 @@ main.cpp is ~28 KB and does a lot — parsing, queues, timers, UI updates all in
 Some C/C++ mixing (you already fixed the extern "C" linkage, good).
 UART is set to 115200 in the code I saw (common, but confirm it matches your Marlin baud).
 
-Documentation is honest but scattered.
+Documentation is honest but scattered.             https://grok.com/share/bGVnYWN5LWNvcHk_5b66c02b-f4ce-4317-8210-68e7c0898a2a 
 
 Top-level README is short + personal. The detailed architecture notes are good. There’s a huge “EEZ Studio Dark Theme UI.pdf” (300+ pages of the AI adventure) and a project tree. It’s more “working notes” than polished project docs.
 Repo hygiene.
