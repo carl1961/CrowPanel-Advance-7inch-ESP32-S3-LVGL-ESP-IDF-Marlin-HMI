@@ -27,6 +27,7 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Babystepping tunning for Z while printing
 - Working toggles with NVS persistence, PID popup, numpad, and settings screens
 - All Driver screens
+- temperature beeps, when temp reaches target
 ## Hardware
 
 - Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
