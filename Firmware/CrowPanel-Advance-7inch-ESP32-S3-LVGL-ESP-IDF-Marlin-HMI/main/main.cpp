@@ -778,7 +778,8 @@ if (s_homing_active) {
             s_g34_running = false;
             jog_screen_set_status("Z Auto-Align (G34) failed");
         } 
-        else if  strstr(line, "Done") != NULL ||
+        else if (strstr(line, "Accuracy") != NULL || 
+                 strstr(line, "Done") != NULL ||
                  strstr(line, "ok") == line) {
             s_g34_running = false;
             // Show the actual line Marlin sent
