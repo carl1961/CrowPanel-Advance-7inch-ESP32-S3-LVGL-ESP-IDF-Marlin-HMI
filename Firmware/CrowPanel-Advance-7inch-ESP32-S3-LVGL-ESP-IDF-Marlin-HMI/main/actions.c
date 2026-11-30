@@ -28,6 +28,11 @@ static bool s_z_auto_align_enabled = false;
 static bool s_abl_enabled = false;
 #define LOG_TEXTAREA_MAX_CHARS 2500
 #define LOG_TEXTAREA_TRIM_BATCH 500
+static int s_brightness = 70;   // 0–100
+float s_fade_height = 10.0f;
+float s_home_x = 0.0f;
+float s_home_y = 0.0f;
+float s_home_z = 0.0f;
 
 static bool is_routine_telemetry_line(const char *s) {
     if (s == NULL || s[0] == '\0') return true;
@@ -100,6 +105,8 @@ void settings_screen_sync_toggles(void)
     }
 }
 
+// NVS
+
 static void nvs_save_bool(const char *key, bool value)
 {
     nvs_handle_t handle;
@@ -125,13 +132,49 @@ static bool nvs_load_bool(const char *key, bool default_val)
     return val != 0;
 }
 
+static void nvs_save_u8(const char *key, uint8_t value)
+{
+    nvs_handle_t handle;
+    if (nvs_open(NVS_NAMESPACE, NVS_READWRITE, &handle) == ESP_OK) {
+        nvs_set_u8(handle, key, value);
+        nvs_commit(handle);
+        nvs_close(handle);
+    }
+}
+
+static uint8_t nvs_load_u8(const char *key, uint8_t default_val)
+{
+    nvs_handle_t handle;
+    uint8_t val = default_val;
+    if (nvs_open(NVS_NAMESPACE, NVS_READONLY, &handle) == ESP_OK) {
+        nvs_get_u8(handle, key, &val);
+        nvs_close(handle);
+    }
+    return val;
+}
+
 void settings_load_from_nvs(void)
 {
     s_z_auto_align_enabled = nvs_load_bool("z_auto_align", false);
     s_abl_enabled          = nvs_load_bool("abl", false);
-    ESP_LOGI("NVS", "Loaded z_auto_align=%d abl=%d", s_z_auto_align_enabled, s_abl_enabled);
+
+    // Restore brightness
+    s_brightness = nvs_load_u8("brightness", 70);
+    int pwm = (s_brightness * 255) / 100;
+    set_backlight_brightness(pwm);
+
+    if (objects.display_brightness_slider_settings_screen) {
+        lv_slider_set_value(objects.display_brightness_slider_settings_screen, s_brightness, LV_ANIM_OFF);
+    }
+    if (objects.display_brightness_settings_screen) {
+        lv_label_set_text_fmt(objects.display_brightness_settings_screen, "%d%%", s_brightness);
+    }
+
+    ESP_LOGI("NVS", "Loaded z_auto_align=%d abl=%d brightness=%d", 
+             s_z_auto_align_enabled, s_abl_enabled, s_brightness);
     settings_screen_sync_toggles();
 }
+
 
 
 
@@ -425,6 +468,7 @@ void action_time_date_setting_screen(lv_event_t *e) {
 }
 
 
+
 // Clock update timer callback
 void update_clock_labels_timer(lv_timer_t * timer) {
     time_t now;
@@ -452,9 +496,6 @@ void update_clock_labels_timer(lv_timer_t * timer) {
     if (objects.date_year_label_time_date_setting_screen) lv_label_set_text(objects.date_year_label_time_date_setting_screen, date_str);
 }
 
-// Call this once after ui_init() in app_main:
-// lv_timer_create(update_clock_labels_timer, 1000, NULL);
-// static const char *TAG_CAL = "CAL";
 
 static bool calibration_mode = false;
 static int cal_step = 0;
@@ -1600,16 +1641,14 @@ void action_all_home_button_jog_screen(lv_event_t *e) {
 	
 }
 
-
-
-void action_z_auto_align_jog_screen(lv_event_t *e) {
+void action_z_auto_align_button_jog_screen(lv_event_t *e) {
     (void)e;
     jog_screen_set_status("Running Z Auto-Align (G34)...");
     send_gcode("G34");
     send_gcode("M114");
 }
 
-void action_auto_bed_level_jog_screen(lv_event_t *e) {
+void action_auto_bed_level_button_jog_screen(lv_event_t *e) {
     (void)e;
     jog_screen_set_status("Running Auto Bed Level (G29)...");
     send_gcode("G29");
@@ -1638,15 +1677,7 @@ void action_back_main_button_jog_screen(lv_event_t *e) {
      loadScreen(SCREEN_ID_MAIN_SCREEN);
 }
 
-void action_z_auto_align_button_jog_screen(lv_event_t *e) {
-    (void)e;
-    send_gcode("G34\n");
-}
 
-void action_auto_bed_level_button_jog_screen(lv_event_t *e) {
-    (void)e;
-    send_gcode("G29\n");
-}
 
 void jog_screen_on_enter(void) {
     s_jog_step = 0.1f;
@@ -1700,10 +1731,6 @@ void action_default_printer_settings_button_settings_screen(lv_event_t *e) {
     send_gcode("M502\n");
 }
 
-//void action_save_button_more_settings_screen(lv_event_t *e) {
-//    (void)e;
-//    send_gcode("M500\n");
-//}
 
 void action_load_defaults_button_more_settings_screen(lv_event_t *e) {
     (void)e;
@@ -1715,20 +1742,12 @@ void action_load_defaults_button_xtra_settings_screen(lv_event_t *e) {
     send_gcode("M502\n");
 }
 
-//void action_save_button_xtra_settings_screen(lv_event_t *e) {
-//    (void)e;
-//    send_gcode("M500\n");
-//}
 
 void action_load_defaults_button_motion_screen(lv_event_t *e) {
     (void)e;
     send_gcode("M502\n");
 }
 
-//void action_save_button_motion_screen(lv_event_t *e) {
-//    (void)e;
-//    send_gcode("M500\n");
-//}
 
 void action_setting_screen(lv_event_t * e) {
 	(void)e;
@@ -1773,27 +1792,24 @@ void action_xtra_settings_screen(lv_event_t *e) {
 
 
 
+void action_stepper_driver_screen(lv_event_t *e) {
+    (void)e;
+    send_gcode("M503");
+     loadScreen(SCREEN_ID_STEPPER_DRIVER_SCREEN);
+}
 
+
+void action_z_stepper_driver_screen(lv_event_t *e) {
+    (void)e;
+    send_gcode("M503");
+     loadScreen(SCREEN_ID_Z_STEPPER_DRIVER_SCREEN);
+}
 
 void action_info_screen(lv_event_t *e) {
     (void)e;
     // Switch back to your main/console screen here, e.g.:
      loadScreen(SCREEN_ID_INFO_SCREEN);
 }
-
-
-//void action_time_date_setting_screen(lv_event_t *e) {
-//    (void)e;
-//    // Switch back to your main/console screen here, e.g.:
-//     loadScreen(SCREEN_ID_TIME_DATE_SETTINGS_SCREEN);
-//}
-
-
-//void action_jog_screen(lv_event_t *e) {
-//    (void)e;
-//    // Switch back to your main/console screen here, e.g.:
-//     loadScreen(SCREEN_ID_JOG_SCREEN);
-//}
 
 
 
@@ -2216,4 +2232,581 @@ void action_z_auto_align_switch_settings_screen(lv_event_t *e)
         else
             lv_obj_add_state(objects.z_auto_align_button_jog_screen, LV_STATE_DISABLED);
     }
+}
+
+
+// ========== Z Fade Height Popup ==========
+static lv_obj_t *fade_popup = NULL;
+static lv_obj_t *fade_value_label = NULL;
+
+static void fade_popup_close(void)
+{
+    if (fade_popup) lv_obj_add_flag(fade_popup, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void fade_save_cb(lv_event_t *e)
+{
+    (void)e;
+    const char *txt = lv_label_get_text(fade_value_label);
+    float val = 10.0f;
+    if (txt && txt[0]) val = strtof(txt, NULL);
+
+    char buf[32];
+    snprintf(buf, sizeof(buf), "M420 Z%.2f", val);
+    send_gcode(buf);
+    send_gcode("M500");
+    ui_report_marlin_status("Z Fade Height saved");
+    fade_popup_close();
+}
+
+static void fade_value_click_cb(lv_event_t *e)
+{
+    (void)e;
+    show_numpad_for(fade_value_label);
+}
+
+void show_fade_popup(void)
+{
+    if (fade_popup == NULL) {
+        fade_popup = lv_obj_create(lv_scr_act());
+        lv_obj_set_size(fade_popup, 340, 200);
+        lv_obj_align(fade_popup, LV_ALIGN_CENTER, 0, 0);
+        lv_obj_set_style_bg_color(fade_popup, lv_color_hex(0x1E242B), 0);
+        lv_obj_set_style_border_color(fade_popup, lv_color_hex(0x00F4FF), 0);
+        lv_obj_set_style_border_width(fade_popup, 2, 0);
+        lv_obj_set_style_radius(fade_popup, 10, 0);
+
+        lv_obj_t *title = lv_label_create(fade_popup);
+        lv_label_set_text(title, "Z Fade Height");
+        lv_obj_set_style_text_color(title, lv_color_hex(0x00F4FF), 0);
+        lv_obj_set_style_text_font(title, &lv_font_montserrat_20, 0);
+        lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 12);
+
+        fade_value_label = lv_label_create(fade_popup);
+        lv_obj_set_size(fade_value_label, 140, 40);
+        lv_obj_align(fade_value_label, LV_ALIGN_CENTER, 0, -10);
+        lv_obj_set_style_bg_color(fade_value_label, lv_color_hex(0x333333), 0);
+        lv_obj_set_style_bg_opa(fade_value_label, LV_OPA_COVER, 0);
+        lv_obj_set_style_text_align(fade_value_label, LV_TEXT_ALIGN_CENTER, 0);
+        lv_obj_set_style_text_font(fade_value_label, &lv_font_montserrat_22, 0);
+        lv_obj_set_style_text_color(fade_value_label, lv_color_white(), 0);
+        lv_obj_add_flag(fade_value_label, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_event_cb(fade_value_label, fade_value_click_cb, LV_EVENT_CLICKED, NULL);
+
+        lv_obj_t *btn_save = lv_btn_create(fade_popup);
+        lv_obj_set_size(btn_save, 120, 44);
+        lv_obj_align(btn_save, LV_ALIGN_BOTTOM_MID, 0, -16);
+        lv_obj_set_style_bg_color(btn_save, lv_color_hex(0x0066AA), 0);
+        lv_obj_add_event_cb(btn_save, fade_save_cb, LV_EVENT_CLICKED, NULL);
+        lv_obj_t *lbl = lv_label_create(btn_save);
+        lv_label_set_text(lbl, "SAVE");
+        lv_obj_center(lbl);
+    }
+
+    char buf[16];
+		snprintf(buf, sizeof(buf), "%.2f", s_fade_height);
+		lv_label_set_text(fade_value_label, buf);
+	}
+
+// ========== Home Offset Popup ==========
+static lv_obj_t *home_popup = NULL;
+static lv_obj_t *home_x_label = NULL;
+static lv_obj_t *home_y_label = NULL;
+static lv_obj_t *home_z_label = NULL;
+
+static void home_popup_close(void)
+{
+    if (home_popup) lv_obj_add_flag(home_popup, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void home_save_cb(lv_event_t *e)
+{
+    (void)e;
+    float x = strtof(lv_label_get_text(home_x_label), NULL);
+    float y = strtof(lv_label_get_text(home_y_label), NULL);
+    float z = strtof(lv_label_get_text(home_z_label), NULL);
+
+    char buf[48];
+    snprintf(buf, sizeof(buf), "M206 X%.2f Y%.2f Z%.2f", x, y, z);
+    send_gcode(buf);
+    send_gcode("M500");
+    ui_report_marlin_status("Home Offset saved");
+    home_popup_close();
+}
+
+static void home_x_click_cb(lv_event_t *e) { (void)e; show_numpad_for(home_x_label); }
+static void home_y_click_cb(lv_event_t *e) { (void)e; show_numpad_for(home_y_label); }
+static void home_z_click_cb(lv_event_t *e) { (void)e; show_numpad_for(home_z_label); }
+
+void show_home_offset_popup(void)
+{
+    if (home_popup == NULL) {
+        home_popup = lv_obj_create(lv_scr_act());
+        lv_obj_set_size(home_popup, 380, 240);
+        lv_obj_align(home_popup, LV_ALIGN_CENTER, 0, 0);
+        lv_obj_set_style_bg_color(home_popup, lv_color_hex(0x1E242B), 0);
+        lv_obj_set_style_border_color(home_popup, lv_color_hex(0x00F4FF), 0);
+        lv_obj_set_style_border_width(home_popup, 2, 0);
+        lv_obj_set_style_radius(home_popup, 10, 0);
+
+        lv_obj_t *title = lv_label_create(home_popup);
+        lv_label_set_text(title, "Home Offset");
+        lv_obj_set_style_text_color(title, lv_color_hex(0x00F4FF), 0);
+        lv_obj_set_style_text_font(title, &lv_font_montserrat_20, 0);
+        lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 10);
+
+        // X
+        lv_obj_t *lx = lv_label_create(home_popup);
+        lv_label_set_text(lx, "X:");
+        lv_obj_set_style_text_color(lx, lv_color_white(), 0);
+        lv_obj_align(lx, LV_ALIGN_TOP_LEFT, 30, 55);
+        home_x_label = lv_label_create(home_popup);
+        lv_obj_set_size(home_x_label, 100, 36);
+        lv_obj_align(home_x_label, LV_ALIGN_TOP_RIGHT, -30, 50);
+        lv_obj_set_style_bg_color(home_x_label, lv_color_hex(0x333333), 0);
+        lv_obj_set_style_bg_opa(home_x_label, LV_OPA_COVER, 0);
+        lv_obj_set_style_text_align(home_x_label, LV_TEXT_ALIGN_CENTER, 0);
+        lv_obj_set_style_text_font(home_x_label, &lv_font_montserrat_20, 0);
+        lv_obj_set_style_text_color(home_x_label, lv_color_white(), 0);
+        lv_obj_add_flag(home_x_label, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_event_cb(home_x_label, home_x_click_cb, LV_EVENT_CLICKED, NULL);
+
+        // Y
+        lv_obj_t *ly = lv_label_create(home_popup);
+        lv_label_set_text(ly, "Y:");
+        lv_obj_set_style_text_color(ly, lv_color_white(), 0);
+        lv_obj_align(ly, LV_ALIGN_TOP_LEFT, 30, 100);
+        home_y_label = lv_label_create(home_popup);
+        lv_obj_set_size(home_y_label, 100, 36);
+        lv_obj_align(home_y_label, LV_ALIGN_TOP_RIGHT, -30, 95);
+        lv_obj_set_style_bg_color(home_y_label, lv_color_hex(0x333333), 0);
+        lv_obj_set_style_bg_opa(home_y_label, LV_OPA_COVER, 0);
+        lv_obj_set_style_text_align(home_y_label, LV_TEXT_ALIGN_CENTER, 0);
+        lv_obj_set_style_text_font(home_y_label, &lv_font_montserrat_20, 0);
+        lv_obj_set_style_text_color(home_y_label, lv_color_white(), 0);
+        lv_obj_add_flag(home_y_label, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_event_cb(home_y_label, home_y_click_cb, LV_EVENT_CLICKED, NULL);
+
+        // Z
+        lv_obj_t *lz = lv_label_create(home_popup);
+        lv_label_set_text(lz, "Z:");
+        lv_obj_set_style_text_color(lz, lv_color_white(), 0);
+        lv_obj_align(lz, LV_ALIGN_TOP_LEFT, 30, 145);
+        home_z_label = lv_label_create(home_popup);
+        lv_obj_set_size(home_z_label, 100, 36);
+        lv_obj_align(home_z_label, LV_ALIGN_TOP_RIGHT, -30, 140);
+        lv_obj_set_style_bg_color(home_z_label, lv_color_hex(0x333333), 0);
+        lv_obj_set_style_bg_opa(home_z_label, LV_OPA_COVER, 0);
+        lv_obj_set_style_text_align(home_z_label, LV_TEXT_ALIGN_CENTER, 0);
+        lv_obj_set_style_text_font(home_z_label, &lv_font_montserrat_20, 0);
+        lv_obj_set_style_text_color(home_z_label, lv_color_white(), 0);
+        lv_obj_add_flag(home_z_label, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_event_cb(home_z_label, home_z_click_cb, LV_EVENT_CLICKED, NULL);
+
+        lv_obj_t *btn_save = lv_btn_create(home_popup);
+        lv_obj_set_size(btn_save, 120, 40);
+        lv_obj_align(btn_save, LV_ALIGN_BOTTOM_MID, 0, -12);
+        lv_obj_set_style_bg_color(btn_save, lv_color_hex(0x0066AA), 0);
+        lv_obj_add_event_cb(btn_save, home_save_cb, LV_EVENT_CLICKED, NULL);
+        lv_obj_t *lbl = lv_label_create(btn_save);
+        lv_label_set_text(lbl, "SAVE");
+        lv_obj_center(lbl);
+    }
+
+    char buf[16];
+		snprintf(buf, sizeof(buf), "%.2f", s_home_x);
+		lv_label_set_text(home_x_label, buf);
+		snprintf(buf, sizeof(buf), "%.2f", s_home_y);
+		lv_label_set_text(home_y_label, buf);
+		snprintf(buf, sizeof(buf), "%.2f", s_home_z);
+		lv_label_set_text(home_z_label, buf);
+
+    lv_obj_clear_flag(home_popup, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_move_foreground(home_popup);
+}
+
+// ========== Button handlers ==========
+void action_z_fade_height_button_settings_screen(lv_event_t *e)
+{
+    (void)e;
+    show_fade_popup();
+}
+
+void action_home_offset_button_settings_screen(lv_event_t *e)
+{
+    (void)e;
+    show_home_offset_popup();
+}
+
+
+void action_disable_stepper_button_settings_screen(lv_event_t *e)
+{
+    (void)e;
+    send_gcode("M18");          // or "M84" — both disable all steppers
+    ui_report_marlin_status("Steppers disabled");
+}
+
+
+void action_display_brightness_slider_settings_screen(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);   // 0–100
+    s_brightness = value;
+
+    // Update the percentage label
+    if (objects.display_brightness_settings_screen) {
+        lv_label_set_text_fmt(objects.display_brightness_settings_screen, "%d%%", value);
+    }
+
+    // Convert 0–100 to the range your backlight function expects (usually 0–255)
+    int pwm = (value * 255) / 100;
+    set_backlight_brightness(pwm);          // from esp32_s3.c
+
+    // Save on release so we don’t write NVS on every tiny move
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        nvs_save_u8("brightness", (uint8_t)value);
+    }
+}
+
+
+// ========== X Driver Controls ==========
+
+void action_x_rms_current_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.x_rms_current) {
+        lv_label_set_text_fmt(objects.x_rms_current, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M906 X%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_x_stallguard_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.x_stallguard_threshold) {
+        lv_label_set_text_fmt(objects.x_stallguard_threshold, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M914 X%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_x_hybrid_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.x_hybrid_threshold) {
+        lv_label_set_text_fmt(objects.x_hybrid_threshold, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M913 X%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_x_stealthchop_toggle(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    send_gcode(on ? "M569 S1 X" : "M569 S0 X");
+}
+
+
+// ========== Y Driver Controls ==========
+
+void action_y_rms_current_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.y_rms_current) {
+        lv_label_set_text_fmt(objects.y_rms_current, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M906 Y%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_y_stallguard_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.y_stallguard_threshold) {
+        lv_label_set_text_fmt(objects.y_stallguard_threshold, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M914 Y%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_y_hybrid_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.y_hybrid_threshold) {
+        lv_label_set_text_fmt(objects.y_hybrid_threshold, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M913 Y%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_y_stealthchop_toggle(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    send_gcode(on ? "M569 S1 Y" : "M569 S0 Y");
+}
+
+
+// ========== E0 Driver Controls ==========
+
+void action_e0_rms_current_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.e0_rms_current) {
+        lv_label_set_text_fmt(objects.e0_rms_current, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M906 E%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_e0_stallguard_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.e0_stallguard_threshold) {
+        lv_label_set_text_fmt(objects.e0_stallguard_threshold, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M914 E%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_e0_hybrid_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.e0_hybrid_threshold) {
+        lv_label_set_text_fmt(objects.e0_hybrid_threshold, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M913 E%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_e0_stealthchop_toggle(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    send_gcode(on ? "M569 S1 E" : "M569 S0 E");
+}
+
+
+// ========== Z1 Driver Controls ==========
+
+void action_z1_rms_current_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z1_rms_current_label) {
+        lv_label_set_text_fmt(objects.z1_rms_current_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M906 Z%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z1_stallguard_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z1_stallguard_threshold_label) {
+        lv_label_set_text_fmt(objects.z1_stallguard_threshold_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M914 Z%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z1_hybrid_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z1_hybrid_threshold_label) {
+        lv_label_set_text_fmt(objects.z1_hybrid_threshold_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M913 Z%d", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z1_stealthchop_toggle(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    send_gcode(on ? "M569 S1 Z" : "M569 S0 Z");
+}
+
+
+// ========== Z2 Driver Controls ==========
+
+void action_z2_rms_current_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z2_rms_current_label) {
+        lv_label_set_text_fmt(objects.z2_rms_current_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M906 Z%d I1 ", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z2_stallguard_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z2_stallguard_threshold_label) {
+        lv_label_set_text_fmt(objects.z2_stallguard_threshold_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M914 Z%d I1", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z2_hybrid_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z2_hybrid_threshold_label) {
+        lv_label_set_text_fmt(objects.z2_hybrid_threshold_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M913 Z%d I1", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z2_stealthchop_toggle(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    send_gcode(on ? "M569 S1 Z I1" : "M569 S0 Z I1");
+}
+
+
+// ========== Z3 Driver Controls ==========
+
+void action_z3_rms_current_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z3_rms_current_label) {
+        lv_label_set_text_fmt(objects.z3_rms_current_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M906 Z3%d I2", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z3_stallguard_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z3_stallguard_threshold_label) {
+        lv_label_set_text_fmt(objects.z3_stallguard_threshold_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M914 Z3%d I2", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z3_hybrid_threshold_slider(lv_event_t *e)
+{
+    lv_obj_t *slider = lv_event_get_target(e);
+    int value = (int)lv_slider_get_value(slider);
+    if (objects.z3_hybrid_threshold_label) {
+        lv_label_set_text_fmt(objects.z3_hybrid_threshold_label, "%d", value);
+    }
+    if (lv_event_get_code(e) == LV_EVENT_RELEASED) {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "M913 Z3%d I2", value);
+        send_gcode(buf);
+    }
+}
+
+void action_z3_stealthchop_toggle(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    send_gcode(on ? "M569 S1 Z I2" : "M569 S0 Z I2");
+}
+
+
+
+
+void action_save_settings_button_stepper_driver_screen(lv_event_t *e) {
+    (void)e;
+    send_gcode("M500\n");
+}
+
+void action_z_auto_align_button_stepper_driver_screen(lv_event_t *e) {
+    (void)e;
+    send_gcode("G34");
+    send_gcode("M114");
+}
+
+void action_bed_level_button_stepper_driver_screen(lv_event_t *e) {
+    (void)e;
+    send_gcode("G29");
+    send_gcode("M114");
+}
+
+void action_disable_steppers_button_stepper_driver_screen(lv_event_t *e) {
+    (void)e;
+    send_gcode("M18");          // or "M84" — both disable all steppers
+    ui_report_marlin_status("Steppers disabled");
+}
+
+void action_save_button_z_stepper_driver_screen(lv_event_t *e) {
+    (void)e;
+    send_gcode("M500\n");
 }
