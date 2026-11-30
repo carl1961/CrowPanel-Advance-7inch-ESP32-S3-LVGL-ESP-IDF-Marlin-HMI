@@ -26,6 +26,7 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Filament manager
 - Babystepping tunning for Z while printing
 - Working toggles with NVS persistence, PID popup, numpad, and settings screens
+- All Driver screens
 ## Hardware
 
 - Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
@@ -46,6 +47,23 @@ Open source – feel free to fork and improve.
 
 
 *******************************************************************************************************************
+11-29-2026
+## Progress
+
+- Finished Driver Screens
+
+- 
+
+Correct syntax per the Marlin docs:
+
+Stepper	M906	M914	M913	M569
+
+Z1 (first Z)	M906 Z<val>	M914 Z<val>	M913 Z<val>	M569 S1 Z
+
+Z2 (second)	M906 Z<val> I1	M914 Z<val> I1	M913 Z<val> I1	M569 S1 Z I1
+
+Z3 (third)	M906 Z<val> I2	M914 Z<val> I2	M913 Z<val> I2	M569 S1 Z I2
+
 
 
 
@@ -192,7 +210,7 @@ main.cpp is ~28 KB and does a lot — parsing, queues, timers, UI updates all in
 Some C/C++ mixing (you already fixed the extern "C" linkage, good).
 UART is set to 115200 in the code I saw (common, but confirm it matches your Marlin baud).
 
-Documentation is honest but scattered.
+Documentation is honest but scattered.             https://grok.com/share/bGVnYWN5LWNvcHk_5b66c02b-f4ce-4317-8210-68e7c0898a2a 
 
 Top-level README is short + personal. The detailed architecture notes are good. There’s a huge “EEZ Studio Dark Theme UI.pdf” (300+ pages of the AI adventure) and a project tree. It’s more “working notes” than polished project docs.
 Repo hygiene.
