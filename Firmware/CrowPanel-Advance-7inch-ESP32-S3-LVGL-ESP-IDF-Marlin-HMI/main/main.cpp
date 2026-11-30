@@ -56,6 +56,7 @@ extern "C" void filament_screen_update_temps(float current_t, float target_t);
 extern "C" void ui_report_marlin_status(const char *msg);
 extern "C" void settings_load_from_nvs(void);
 
+static bool s_marlin_busy = false;
 static bool s_g34_running = false;
 static bool s_g29_running = false;
 static bool s_homing_active = false;
@@ -89,7 +90,7 @@ static bool is_heating(void) {
     const float margin = 3.0f;
     bool nozzle_heating = (s_nozzle_target > 30.0f) && (s_nozzle_current < s_nozzle_target - margin);
     bool bed_heating    = (s_bed_target    > 30.0f) && (s_bed_current    < s_bed_target    - margin);
-    return nozzle_heating || bed_heating;
+    return nozzle_heating || bed_heating || s_heating_active;
 }
 
 
@@ -252,16 +253,112 @@ static void parse_fan_telemetry(const char *line) {
     }
 }
 
-// Buzzer SFM-27 DC: 3-24 V
-
-// Set to your free GPIO wired through 1 kOhm to the 2N2222 base (with 10 kOhm to GND)
+// Buzzer SFM-27 DC: 3-24 V (driven at 3.3 V on GPIO_NUM_8)
 #ifndef SFM27_CTRL_GPIO
 #define SFM27_CTRL_GPIO   GPIO_NUM_NC
 #endif
 
-#define SFM27_M500_BEEP_MS      600
+typedef enum {
+    SFM27_PAT_NONE         = 0,
+    SFM27_PAT_M500_OK      = 1,
+    SFM27_PAT_HOTEND_READY = 2,
+    SFM27_PAT_BED_READY    = 3,
+} sfm27_pattern_t;
+
+typedef struct {
+    float last_target;
+    bool fired;
+    bool armed_from_below;
+} sfm27_heater_latch_t;
 
 static volatile bool s_sfm27_beep_running = false;
+static sfm27_heater_latch_t s_hotend_latch = {0.0f, false, true};
+static sfm27_heater_latch_t s_bed_latch    = {0.0f, false, true};
+
+static void sfm27_pulse_ms(uint32_t duration_ms) {
+    if (SFM27_CTRL_GPIO == GPIO_NUM_NC) {
+        return;
+    }
+    gpio_set_level(SFM27_CTRL_GPIO, 1);
+    vTaskDelay(pdMS_TO_TICKS(duration_ms));
+    gpio_set_level(SFM27_CTRL_GPIO, 0);
+}
+
+static void sfm27_play_pattern_now(sfm27_pattern_t pat) {
+    switch (pat) {
+        case SFM27_PAT_M500_OK:
+            sfm27_pulse_ms(SFM27_M500_BEEP_MS);
+            break;
+
+        case SFM27_PAT_HOTEND_READY:
+            // Quick double-chirp for hotend reached
+            sfm27_pulse_ms(100);
+            vTaskDelay(pdMS_TO_TICKS(100));
+            sfm27_pulse_ms(100);
+            break;
+
+        case SFM27_PAT_BED_READY:
+            // Distinct two-pulse cadence for bed reached
+            sfm27_pulse_ms(200);
+            vTaskDelay(pdMS_TO_TICKS(160));
+            sfm27_pulse_ms(200);
+            break;
+
+        case SFM27_PAT_NONE:
+        default:
+            break;
+    }
+}
+
+static void sfm27_pattern_task(void *arg) {
+    sfm27_pattern_t pat = (sfm27_pattern_t)(uintptr_t)arg;
+    sfm27_play_pattern_now(pat);
+    s_sfm27_beep_running = false;
+    vTaskDelete(NULL);
+}
+
+static void trigger_sfm27_pattern(sfm27_pattern_t pat) {
+    if (SFM27_CTRL_GPIO == GPIO_NUM_NC || pat == SFM27_PAT_NONE || s_sfm27_beep_running) {
+        return;
+    }
+    s_sfm27_beep_running = true;
+    BaseType_t ok = xTaskCreate(sfm27_pattern_task, "sfm27_pat", 2048, (void *)(uintptr_t)pat, 2, NULL);
+    if (ok != pdPASS) {
+        s_sfm27_beep_running = false;
+        ESP_LOGW(TAG, "Failed to create sfm27_pat task");
+    }
+}
+
+//static void trigger_m500_success_beep(void) {
+//    trigger_sfm27_pattern(SFM27_PAT_M500_OK);
+//}
+
+static void sfm27_update_heater_one_shot(sfm27_heater_latch_t *latch,
+                                           float current_temp,
+                                           float target_temp,
+                                           sfm27_pattern_t pat) {
+    if (target_temp <= 1.0f) {
+        latch->last_target = 0.0f;
+        latch->fired = false;
+        latch->armed_from_below = true;
+        return;
+    }
+
+    if (fabsf(target_temp - latch->last_target) > 0.5f) {
+        latch->last_target = target_temp;
+        latch->fired = false;
+        latch->armed_from_below = (current_temp < (target_temp - 1.0f));
+    }
+
+    if (current_temp < (target_temp - 1.0f)) {
+        latch->armed_from_below = true;
+    }
+
+    if (!latch->fired && latch->armed_from_below && current_temp >= target_temp) {
+        latch->fired = true;
+        trigger_sfm27_pattern(pat);
+    }
+}
 
 static void sfm27_gpio_init(void) {
     if (SFM27_CTRL_GPIO == GPIO_NUM_NC) {
@@ -415,6 +512,10 @@ static void confirm_print_cb(lv_event_t *e) {
         if (objects.print_screen) {
             lv_scr_load(objects.print_screen);
         }
+		
+		if (objects.print_status_log_print_screen) {
+			lv_textarea_set_text(objects.print_status_log_print_screen, "");
+		}
     }
 
     if (modal_overlay) {
@@ -669,19 +770,30 @@ void parse_m503_line(const char *line)
 
 void parse_marlin_line(const char *line) {
 	
+if (line == NULL || line[0] == '\0') return;
+
+    // Busy flag only — do not return
+    if (strstr(line, "echo:busy: processing") != NULL) {
+        s_marlin_busy = true;
+    } else if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0 || strstr(line, "T:") != NULL) {
+        s_marlin_busy = false;
+    }
+	
 	parse_m503_line(line);
 	
     if (line == NULL || line[0] == '\0') return;
 	
-	if (s_m500_pending) {
+	if (strstr(line, "Settings Stored") != NULL) {
+		s_m500_pending = false;
+		trigger_m500_success_beep();
+	} else if (s_m500_pending) {
 		if (strstr(line, "Error:") != NULL || strstr(line, "err:") != NULL) {
 			s_m500_pending = false;
-		} else if (strstr(line, "Settings Stored") != NULL ||
-            strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) {
-			s_m500_pending = false;
-			trigger_m500_success_beep();
-		}
-	}
+    } else if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) {
+        s_m500_pending = false;
+        trigger_m500_success_beep();
+    }
+}
 	
 	
 	// Show PID autotune results on the Settings screen
@@ -706,7 +818,11 @@ void parse_marlin_line(const char *line) {
         ESP_LOGI(TAG, "Marlin External Reset detected -> will re-sync USB file list");
     }
 
-
+	// skip sending M105 when Marlin reports busy (e.g., M190/M109/G28)
+    if (strstr(line, "echo:busy: processing") != NULL) {
+        s_marlin_busy = true;
+        return;
+    }
 
     // Back off M27/M114 polling temporarily when Marlin reports busy (e.g., M190/M109/G28)
     if (strstr(line, "echo:busy: processing") != NULL) {
@@ -947,6 +1063,15 @@ if (s_homing_active) {
                 }
             }
 			
+			//BEEP
+			
+			if (s_nozzle_current >= 0.0f && s_nozzle_target >= 0.0f) {
+                sfm27_update_heater_one_shot(&s_hotend_latch,
+                                               s_nozzle_current,
+                                               s_nozzle_target,
+                                               SFM27_PAT_HOTEND_READY);
+            }
+			
 			// Keep Filament Change screen temp state & labels in sync with M105
             if (s_nozzle_current >= 0.0f) {
                 float tgt_for_ui = (s_nozzle_target >= 0.0f) ? s_nozzle_target : 0.0f;
@@ -986,6 +1111,15 @@ if (s_homing_active) {
                     }
                 }
             }
+			
+			//BEEP
+			if (s_bed_current >= 0.0f && s_bed_target >= 0.0f) {
+                sfm27_update_heater_one_shot(&s_bed_latch,
+                                               s_bed_current,
+                                               s_bed_target,
+                                               SFM27_PAT_BED_READY);
+            }
+			
         }
     }
 
@@ -1106,24 +1240,16 @@ static void watchdog_task(void *arg) {
             send_gcode("M105");
         }
 
-        // Regular temperature polling
-        poll_counter++;
-
-        if (is_heating()) {
-            // While heating -> poll every 2 seconds
-            if (poll_counter >= 2) {
-                poll_counter = 0;
-                send_gcode("M105");
-            }
-        } else if (isPrinting || marlin_connected) {
-            // While printing or just connected -> poll every 3 seconds
-            if (poll_counter >= 3) {
-                poll_counter = 0;
-                send_gcode("M105");
-            }
-        } else {
-            poll_counter = 0;
-        }
+		// Regular temperature polling
+		poll_counter++;
+		if (poll_counter >= 1) {
+			poll_counter = 0;
+		if (!s_marlin_busy) {
+			send_gcode("M105");
+			ESP_LOGI(TAG, "Targets: nozzle=%.0f bed=%.0f heating=%d", 
+                 s_nozzle_target, s_bed_target, is_heating());
+		}
+	}
 
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
@@ -1225,14 +1351,6 @@ static void ui_sync_all_coordinates(void) {
     }
 }
 
-static void sfm27_pulse_ms(uint32_t duration_ms) {
-    if (SFM27_CTRL_GPIO == GPIO_NUM_NC) {
-        return;
-    }
-    gpio_set_level(SFM27_CTRL_GPIO, 1);
-    vTaskDelay(pdMS_TO_TICKS(duration_ms));
-    gpio_set_level(SFM27_CTRL_GPIO, 0);
-}
 
 // ─── App main ────────────────────────────────────────────────────────────────
 
@@ -1285,9 +1403,7 @@ extern "C" void app_main(void) {
 
     if (lvgl_port_lock(portMAX_DELAY)) {
         ui_init();
-	// 2. Short boot confirmation chirp on the 5V SFM-27
-    sfm27_pulse_ms(SFM27_BOOT_BEEP_MS);
-	
+		
     // Load saved settings into the HMI labels
     vTaskDelay(pdMS_TO_TICKS(500));
     settings_load_from_nvs();
@@ -1305,7 +1421,8 @@ extern "C" void app_main(void) {
         lv_timer_create(update_print_screen_timer, 1000, NULL);
         lvgl_port_unlock();
     }
-
+//  Short boot confirmation chirp on the 5V SFM-27
+    sfm27_pulse_ms(SFM27_BOOT_BEEP_MS);
     xTaskCreate(marlin_rx_task, "rx", 4096, NULL, 5, NULL);
     xTaskCreate(marlin_tx_task, "tx", 3072, NULL, 3, NULL);
     xTaskCreate(watchdog_task,  "wd", 3072, NULL, 1, NULL);

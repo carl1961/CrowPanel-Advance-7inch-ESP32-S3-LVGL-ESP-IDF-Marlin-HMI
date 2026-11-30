@@ -1944,6 +1944,7 @@ void create_screen_print_screen() {
             lv_textarea_set_max_length(obj, 128);
             lv_textarea_set_one_line(obj, false);
             lv_textarea_set_password_mode(obj, false);
+            lv_obj_set_scrollbar_mode(obj, LV_SCROLLBAR_MODE_AUTO);
             lv_obj_set_style_radius(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(obj, lv_color_hex(0x292828), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -2541,7 +2542,7 @@ void create_screen_stepper_driver_screen() {
                     // Y_RMS_Current
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.y_rms_current = obj;
-                    lv_obj_set_pos(obj, 310, 37);
+                    lv_obj_set_pos(obj, 310, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "1800");
@@ -2559,7 +2560,7 @@ void create_screen_stepper_driver_screen() {
                     // Y_HybridThreshold
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.y_hybrid_threshold = obj;
-                    lv_obj_set_pos(obj, 301, 134);
+                    lv_obj_set_pos(obj, 305, 134);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "120");
@@ -2577,7 +2578,7 @@ void create_screen_stepper_driver_screen() {
                 {
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.obj100 = obj;
-                    lv_obj_set_pos(obj, 351, 37);
+                    lv_obj_set_pos(obj, 351, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "mA");
@@ -2626,8 +2627,8 @@ void create_screen_stepper_driver_screen() {
                     // Y_RMS_CurrentSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.y_rms_current_slider = obj;
-                    lv_obj_set_pos(obj, 176, 39);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_pos(obj, 105, 39);
+                    lv_obj_set_size(obj, 265, 15);
                     lv_slider_set_range(obj, 100, 2000);
                     lv_slider_set_value(obj, 1800, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_y_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
@@ -2643,7 +2644,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.y_stallguard_threshold_slider = obj;
                     lv_obj_set_pos(obj, 178, 71);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_size(obj, 160, 15);
                     lv_slider_set_range(obj, -64, 64);
                     lv_slider_set_value(obj, -48, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_y_stallguard_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -2657,8 +2658,8 @@ void create_screen_stepper_driver_screen() {
                     // Y_HybridThresholdSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.y_hybrid_threshold_slider = obj;
-                    lv_obj_set_pos(obj, 164, 138);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_pos(obj, 140, 135);
+                    lv_obj_set_size(obj, 155, 15);
                     lv_slider_set_range(obj, 0, 300);
                     lv_slider_set_value(obj, 120, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_y_hybrid_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -2909,7 +2910,7 @@ void create_screen_stepper_driver_screen() {
                     // X_RMS_Current
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.x_rms_current = obj;
-                    lv_obj_set_pos(obj, 310, 37);
+                    lv_obj_set_pos(obj, 310, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "1800");
@@ -2927,7 +2928,7 @@ void create_screen_stepper_driver_screen() {
                     // X_HybridThreshold
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.x_hybrid_threshold = obj;
-                    lv_obj_set_pos(obj, 301, 134);
+                    lv_obj_set_pos(obj, 305, 134);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "120");
@@ -2945,7 +2946,7 @@ void create_screen_stepper_driver_screen() {
                 {
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.obj117 = obj;
-                    lv_obj_set_pos(obj, 351, 37);
+                    lv_obj_set_pos(obj, 351, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "mA");
@@ -2994,8 +2995,8 @@ void create_screen_stepper_driver_screen() {
                     // X_RMS_CurrentSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.x_rms_current_slider = obj;
-                    lv_obj_set_pos(obj, 176, 39);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_pos(obj, 105, 39);
+                    lv_obj_set_size(obj, 265, 15);
                     lv_slider_set_range(obj, 100, 2000);
                     lv_slider_set_value(obj, 1800, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_x_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3011,7 +3012,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.x_stallguard_threshold_slider = obj;
                     lv_obj_set_pos(obj, 178, 71);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_size(obj, 160, 15);
                     lv_slider_set_range(obj, -64, 64);
                     lv_slider_set_value(obj, -64, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_x_stallguard_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3026,8 +3027,8 @@ void create_screen_stepper_driver_screen() {
                     // X_HybridThresholdSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.x_hybrid_threshold_slider = obj;
-                    lv_obj_set_pos(obj, 164, 138);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_pos(obj, 140, 135);
+                    lv_obj_set_size(obj, 155, 15);
                     lv_slider_set_range(obj, 0, 300);
                     lv_slider_set_value(obj, 120, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_x_hybrid_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3118,7 +3119,7 @@ void create_screen_stepper_driver_screen() {
                     // E0_RMS_Current
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.e0_rms_current = obj;
-                    lv_obj_set_pos(obj, 310, 37);
+                    lv_obj_set_pos(obj, 310, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "850");
@@ -3136,7 +3137,7 @@ void create_screen_stepper_driver_screen() {
                     // E0_HybridThreshold
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.e0_hybrid_threshold = obj;
-                    lv_obj_set_pos(obj, 301, 134);
+                    lv_obj_set_pos(obj, 305, 134);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "120");
@@ -3154,7 +3155,7 @@ void create_screen_stepper_driver_screen() {
                 {
                     lv_obj_t *obj = lv_label_create(parent_obj);
                     objects.obj127 = obj;
-                    lv_obj_set_pos(obj, 351, 37);
+                    lv_obj_set_pos(obj, 351, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_label_set_text_static(obj, "mA");
@@ -3203,8 +3204,8 @@ void create_screen_stepper_driver_screen() {
                     // E0_RMS_CurrentSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.e0_rms_current_slider = obj;
-                    lv_obj_set_pos(obj, 176, 39);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_pos(obj, 105, 39);
+                    lv_obj_set_size(obj, 265, 15);
                     lv_slider_set_range(obj, 100, 2000);
                     lv_slider_set_value(obj, 850, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_e0_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3220,7 +3221,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.e0_stallguard_threshold_slider = obj;
                     lv_obj_set_pos(obj, 178, 71);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_size(obj, 160, 15);
                     lv_slider_set_range(obj, -64, 64);
                     lv_slider_set_value(obj, -48, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_e0_stallguard_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3234,8 +3235,8 @@ void create_screen_stepper_driver_screen() {
                     // E0_HybridThresholdSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.e0_hybrid_threshold_slider = obj;
-                    lv_obj_set_pos(obj, 164, 138);
-                    lv_obj_set_size(obj, 123, 10);
+                    lv_obj_set_pos(obj, 145, 135);
+                    lv_obj_set_size(obj, 155, 15);
                     lv_slider_set_range(obj, 0, 300);
                     lv_slider_set_value(obj, 120, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_e0_hybrid_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3545,8 +3546,8 @@ void create_screen_z_stepper_driver_screen() {
                     // Z1_RMS_CurrentSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z1_rms_current_slider = obj;
-                    lv_obj_set_pos(obj, 15, 113);
-                    lv_obj_set_size(obj, 225, 10);
+                    lv_obj_set_pos(obj, 8, 113);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, 100, 2000);
                     lv_slider_set_value(obj, 1200, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z1_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3563,7 +3564,7 @@ void create_screen_z_stepper_driver_screen() {
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z1_stallguard_threshold_slider = obj;
                     lv_obj_set_pos(obj, 8, 184);
-                    lv_obj_set_size(obj, 227, 10);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, -64, 64);
                     lv_slider_set_value(obj, -20, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z1_stallguard_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3579,8 +3580,8 @@ void create_screen_z_stepper_driver_screen() {
                     // Z1HybridThresholdSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z1_hybrid_threshold_slider = obj;
-                    lv_obj_set_pos(obj, 15, 299);
-                    lv_obj_set_size(obj, 225, 10);
+                    lv_obj_set_pos(obj, 8, 299);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, 0, 300);
                     lv_slider_set_value(obj, 120, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z1_hybrid_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3603,8 +3604,8 @@ void create_screen_z_stepper_driver_screen() {
                 {
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.obj146 = obj;
-                    lv_obj_set_pos(obj, 5, 338);
-                    lv_obj_set_size(obj, 242, 35);
+                    lv_obj_set_pos(obj, 5, 339);
+                    lv_obj_set_size(obj, 248, 35);
                     lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -3761,8 +3762,8 @@ void create_screen_z_stepper_driver_screen() {
                     // Z2_RMS_CurrentSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z2_rms_current_slider = obj;
-                    lv_obj_set_pos(obj, 15, 113);
-                    lv_obj_set_size(obj, 225, 10);
+                    lv_obj_set_pos(obj, 8, 113);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, 100, 2000);
                     lv_slider_set_value(obj, 1200, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z2_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3778,7 +3779,7 @@ void create_screen_z_stepper_driver_screen() {
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z2_stallguard_threshold_slider = obj;
                     lv_obj_set_pos(obj, 8, 184);
-                    lv_obj_set_size(obj, 227, 10);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, -64, 64);
                     lv_slider_set_value(obj, -25, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z2_stallguard_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3793,8 +3794,8 @@ void create_screen_z_stepper_driver_screen() {
                     // Z2HybridThresholdSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z2_hybrid_threshold_slider = obj;
-                    lv_obj_set_pos(obj, 15, 299);
-                    lv_obj_set_size(obj, 225, 10);
+                    lv_obj_set_pos(obj, 8, 299);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, 0, 300);
                     lv_slider_set_value(obj, 100, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z2_hybrid_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3817,8 +3818,8 @@ void create_screen_z_stepper_driver_screen() {
                 {
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.obj155 = obj;
-                    lv_obj_set_pos(obj, 5, 335);
-                    lv_obj_set_size(obj, 242, 35);
+                    lv_obj_set_pos(obj, 5, 339);
+                    lv_obj_set_size(obj, 248, 35);
                     lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -3970,8 +3971,8 @@ void create_screen_z_stepper_driver_screen() {
                     // Z3_RMS_CurrentSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z3_rms_current_slider = obj;
-                    lv_obj_set_pos(obj, 15, 113);
-                    lv_obj_set_size(obj, 225, 10);
+                    lv_obj_set_pos(obj, 8, 113);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, 100, 2000);
                     lv_slider_set_value(obj, 1200, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z3_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
@@ -3988,7 +3989,7 @@ void create_screen_z_stepper_driver_screen() {
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z3_stallguard_threshold_slider = obj;
                     lv_obj_set_pos(obj, 8, 184);
-                    lv_obj_set_size(obj, 227, 10);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, -64, 64);
                     lv_slider_set_value(obj, -10, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z3_stallguard_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -4003,8 +4004,8 @@ void create_screen_z_stepper_driver_screen() {
                     // Z3HybridThresholdSlider
                     lv_obj_t *obj = lv_slider_create(parent_obj);
                     objects.z3_hybrid_threshold_slider = obj;
-                    lv_obj_set_pos(obj, 15, 299);
-                    lv_obj_set_size(obj, 225, 10);
+                    lv_obj_set_pos(obj, 8, 299);
+                    lv_obj_set_size(obj, 240, 15);
                     lv_slider_set_range(obj, 0, 300);
                     lv_slider_set_value(obj, 150, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_z3_hybrid_threshold_slider, LV_EVENT_RELEASED, (void *)0);
@@ -4028,17 +4029,17 @@ void create_screen_z_stepper_driver_screen() {
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.obj165 = obj;
                     lv_obj_set_pos(obj, 5, 339);
-                    lv_obj_set_size(obj, 242, 35);
+                    lv_obj_set_size(obj, 248, 35);
                     lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_obj_set_style_border_color(obj, lv_color_hex(0xe0e0e0), LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_obj_set_style_border_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_obj_set_style_border_width(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_radius(obj, 3, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_border_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_border_width(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_border_color(obj, lv_color_lighten(lv_color_hex(0xf8f6f6), 64), LV_PART_MAIN | LV_STATE_DEFAULT);
                 }
                 {
                     // Z3_Status_Icon

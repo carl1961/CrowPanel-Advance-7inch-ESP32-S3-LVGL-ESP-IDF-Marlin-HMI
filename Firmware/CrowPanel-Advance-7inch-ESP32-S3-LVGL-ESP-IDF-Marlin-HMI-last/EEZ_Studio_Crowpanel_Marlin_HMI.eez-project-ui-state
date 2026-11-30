@@ -1,7 +1,7 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/7",
-    "selectedActionObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/actions/-1",
+    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/4",
+    "selectedActionObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/actions/276",
     "selectedStyleObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/lvglStyles/styles/12",
     "selectedFontObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/fonts/18",
     "selectedBitmapObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/bitmaps/5",
@@ -128,7 +128,6 @@
                   "type": "tabset",
                   "id": "#b08f76da-2958-41fe-8dc0-63e60a9a3540",
                   "weight": 0.9391304347826087,
-                  "selected": 2,
                   "enableClose": false,
                   "children": [
                     {
@@ -201,11 +200,11 @@
               "children": [
                 {
                   "type": "tab",
-                  "id": "#b0943b7d-2d27-4d34-8dad-3fb576e3d5c4",
-                  "name": "SettingScreen",
+                  "id": "#200d97f1-d908-449e-b20f-0af2be9900d8",
+                  "name": "JOG_Screen",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/7",
+                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/4",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -1172,6 +1171,9 @@
       "selectionBack": {
         "0": {
           "0": {},
+          "1": {
+            "$selected": true
+          },
           "2": {
             "0": {}
           },
@@ -1181,7 +1183,9 @@
           "8": {},
           "9": {},
           "10": {},
-          "11": {},
+          "11": {
+            "3": {}
+          },
           "12": {},
           "13": {},
           "14": {}
@@ -1208,16 +1212,20 @@
           "0": {},
           "1": {},
           "2": {},
+          "3": {
+            "2": {}
+          },
           "5": {},
           "6": {},
           "7": {},
-          "8": {}
+          "8": {},
+          "12": {}
         }
       },
       "transform": {
         "translate": {
           "x": -405.19091796875,
-          "y": -348.44902027455794
+          "y": -129.3600007215358
         },
         "scale": 1
       },
@@ -1233,6 +1241,7 @@
       "selectionBack": {
         "0": {
           "0": {},
+          "1": {},
           "3": {},
           "14": {},
           "19": {},
@@ -1377,8 +1386,14 @@
           },
           "6": {},
           "7": {},
+          "8": {},
+          "9": {},
+          "10": {},
           "12": {},
-          "27": {},
+          "26": {},
+          "27": {
+            "$selected": true
+          },
           "30": {},
           "31": {},
           "36": {
@@ -1387,9 +1402,8 @@
           "37": {
             "0": {}
           },
-          "39": {
-            "$selected": true
-          }
+          "39": {},
+          "41": {}
         }
       },
       "transform": {
@@ -1641,7 +1655,10 @@
   "selectedStylePropertyName": "",
   "lvglPart": "MAIN",
   "lvglState": "DEFAULT",
-  "lvglExpandedPropertiesGroup": [],
+  "lvglExpandedPropertiesGroup": [
+    "BACKGROUND",
+    "TEXT"
+  ],
   "showInactiveFlowsInDebugger": true,
   "globalFlowZoom": true,
   "flowZoom": 1,

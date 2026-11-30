@@ -38,7 +38,12 @@ extern "C" {
 #define SFM27_M500_BEEP_MS      600
 
 
-
+extern "C" {
+    extern float s_fade_height;
+    extern float s_home_x;
+    extern float s_home_y;
+    extern float s_home_z;
+}
 
 
 static const char *TAG = "MARLIN_HMI";
@@ -571,6 +576,93 @@ void parse_m503_line(const char *line)
             set_label_if_exists(objects.z_probe_offset_label_xtra_settings_screen, "%.2f", z);
         }
     }
+	
+	    // Z Fade Height  →  M420 ... Zxx
+    else if (strstr(line, "M420 ")) {
+        const char *zpos = strstr(line, "Z");
+        if (zpos) {
+            float z;
+            if (sscanf(zpos, "Z%f", &z) == 1) {
+                s_fade_height = z;
+                ESP_LOGI("M503", "Fade height = %.2f", z);
+            }
+        }
+    }
+    // Home Offset  →  M206
+    else if (strstr(line, "M206 ")) {
+        float x, y, z;
+        if (sscanf(line, "M206 X%f Y%f Z%f", &x, &y, &z) == 3 ||
+            sscanf(line, "echo:  M206 X%f Y%f Z%f", &x, &y, &z) == 3) {
+            s_home_x = x;
+            s_home_y = y;
+            s_home_z = z;
+            ESP_LOGI("M503", "Home offset X=%.2f Y=%.2f Z=%.2f", x, y, z);
+        }
+    }
+	
+	    // Stepper current  →  M906
+    else if (strstr(line, "M906 ")) {
+        int x = 0, y = 0, z = 0;
+        if (sscanf(line, "M906 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
+            sscanf(line, "echo:  M906 X%d Y%d Z%d", &x, &y, &z) >= 1) {
+            if (objects.x_rms_current) lv_label_set_text_fmt(objects.x_rms_current, "%d", x);
+            if (objects.y_rms_current) lv_label_set_text_fmt(objects.y_rms_current, "%d", y);
+            if (objects.z1_rms_current_label) lv_label_set_text_fmt(objects.z1_rms_current_label, "%d", z);
+            // also set the sliders
+            if (objects.x_rms_current_slider) lv_slider_set_value(objects.x_rms_current_slider, x, LV_ANIM_OFF);
+            if (objects.y_rms_current_slider) lv_slider_set_value(objects.y_rms_current_slider, y, LV_ANIM_OFF);
+        }
+        // E0 current (T0)
+        if (strstr(line, "T0") || strstr(line, "E")) {
+            int ecur = 0;
+            if (sscanf(line, "M906 T0 E%d", &ecur) == 1 ||
+                sscanf(line, "echo:  M906 T0 E%d", &ecur) == 1) {
+                if (objects.e0_rms_current) lv_label_set_text_fmt(objects.e0_rms_current, "%d", ecur);
+                if (objects.e0_rms_current_slider) lv_slider_set_value(objects.e0_rms_current_slider, ecur, LV_ANIM_OFF);
+            }
+        }
+    }
+
+    // Hybrid threshold  →  M913
+    else if (strstr(line, "M913 ")) {
+        int x = 0, y = 0, z = 0;
+        if (sscanf(line, "M913 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
+            sscanf(line, "echo:  M913 X%d Y%d Z%d", &x, &y, &z) >= 1) {
+            if (objects.x_hybrid_threshold) lv_label_set_text_fmt(objects.x_hybrid_threshold, "%d", x);
+            if (objects.y_hybrid_threshold) lv_label_set_text_fmt(objects.y_hybrid_threshold, "%d", y);
+            if (objects.z1_hybrid_threshold_label) lv_label_set_text_fmt(objects.z1_hybrid_threshold_label, "%d", z);
+            if (objects.x_hybrid_threshold_slider) lv_slider_set_value(objects.x_hybrid_threshold_slider, x, LV_ANIM_OFF);
+            if (objects.y_hybrid_threshold_slider) lv_slider_set_value(objects.y_hybrid_threshold_slider, y, LV_ANIM_OFF);
+        }
+    }
+
+    // StallGuard threshold  →  M914
+    else if (strstr(line, "M914 ")) {
+        int x = 0, y = 0, z = 0;
+        if (sscanf(line, "M914 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
+            sscanf(line, "echo:  M914 X%d Y%d Z%d", &x, &y, &z) >= 1) {
+            if (objects.x_stallguard_threshold) lv_label_set_text_fmt(objects.x_stallguard_threshold, "%d", x);
+            if (objects.y_stallguard_threshold) lv_label_set_text_fmt(objects.y_stallguard_threshold, "%d", y);
+            if (objects.x_stallguard_threshold_slider) lv_slider_set_value(objects.x_stallguard_threshold_slider, x, LV_ANIM_OFF);
+            if (objects.y_stallguard_threshold_slider) lv_slider_set_value(objects.y_stallguard_threshold_slider, y, LV_ANIM_OFF);
+        }
+    }
+
+    // StealthChop  →  M569
+    else if (strstr(line, "M569 ")) {
+        int s = 0;
+        if (sscanf(line, "M569 S%d", &s) == 1 ||
+            sscanf(line, "echo:  M569 S%d", &s) == 1) {
+            bool on = (s != 0);
+            if (objects.x_stealthchop_toggle) {
+                if (on) lv_obj_add_state(objects.x_stealthchop_toggle, LV_STATE_CHECKED);
+                else    lv_obj_clear_state(objects.x_stealthchop_toggle, LV_STATE_CHECKED);
+            }
+            // repeat for Y, Z1, Z2, Z3, E0 toggles
+        }
+    }
+	
+	
 }
 
 // ─── Marlin line parser ──────────────────────────────────────────────────────
@@ -685,23 +777,42 @@ if (s_homing_active) {
         if (strstr(line, "Error:") != NULL || strstr(line, "Homing Failed") != NULL) {
             s_g34_running = false;
             jog_screen_set_status("Z Auto-Align (G34) failed");
-        } else if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) {
+        } 
+        else if (strstr(line, "Accuracy") != NULL || 
+                 strstr(line, "Done") != NULL ||
+                 strstr(line, "ok") == line) {
             s_g34_running = false;
-            jog_screen_set_status("Z Auto-Align (G34) complete");
+            // Show the actual line Marlin sent
+            jog_screen_set_status(line);
             ui_show_save_eeprom_prompt("Z Auto-Align complete");
+        }
+        else if (strstr(line, "Z") != NULL && strstr(line, ".") != NULL) {
+            // Capture intermediate height lines if you want
+            jog_screen_set_status(line);
         }
     }
 
-    if (s_g29_running) {
+    
+	if (s_g29_running) {
         if (strstr(line, "Error:") != NULL || strstr(line, "Homing Failed") != NULL) {
             s_g29_running = false;
             jog_screen_set_status("Auto Bed Level (G29) failed");
-        } else if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) {
+        } 
+        else if (strstr(line, "Accuracy") != NULL || 
+                 strstr(line, "Done") != NULL ||
+                 strstr(line, "ok") == line) {
             s_g29_running = false;
-            jog_screen_set_status("Auto Bed Level (G29) complete");
-            ui_show_save_eeprom_prompt("Bed leveling complete");
+            // Show the actual line Marlin sent
+            jog_screen_set_status(line);
+            ui_show_save_eeprom_prompt("Auto Bed Level (G29) complete");
+        }
+        else if (strstr(line, "Z") != NULL && strstr(line, ".") != NULL) {
+            // Capture intermediate height lines if you want
+            jog_screen_set_status(line);
         }
     }
+
+
 
     // M20 file list parsing
     if (strcmp(line, "Begin file list") == 0) {
