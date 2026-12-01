@@ -44,10 +44,20 @@ Open source – feel free to fork and improve.
 
 ## Next Steps
 
-- [ ] Driver screens
+- Tweaking things
 
 
 *******************************************************************************************************************
+11-30-2026
+## Progress
+
+- Tweaked PID  popup pad. Added cancel button, popup now stays up, when start is pressed a blinking red indicator shows it running. When complete indicator turns solid green
+
+<img width="1225" height="702" alt="image" src="https://github.com/user-attachments/assets/0a46e44b-3208-4037-ada6-82daa7444a05" />
+
+<img width="1005" height="582" alt="Screenshot 2026-11-30 203531" src="https://github.com/user-attachments/assets/89b7f3a2-ffe1-4541-b373-bebc0964f8a7" />
+
+
 11-29-2026
 ## Progress
 
