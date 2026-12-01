@@ -2070,7 +2070,7 @@ static void pid_start_cb(lv_event_t *e)
     }
     send_gcode(buf);
     ui_report_marlin_status(buf);
-    pid_popup_close();
+    
 }
 
 static void pid_save_cb(lv_event_t *e)
@@ -2100,7 +2100,8 @@ void show_pid_popup(int extruder, float default_temp)
     if (pid_popup == NULL) {
         pid_popup = lv_obj_create(lv_scr_act());
         lv_obj_set_size(pid_popup, 380, 260);
-        lv_obj_align(pid_popup, LV_ALIGN_CENTER, 0, 0);
+        // Move to the right side
+        lv_obj_align(pid_popup, LV_ALIGN_RIGHT_MID, -20, 0);
         lv_obj_set_style_bg_color(pid_popup, lv_color_hex(0x1E242B), 0);
         lv_obj_set_style_border_color(pid_popup, lv_color_hex(0x00F4FF), 0);
         lv_obj_set_style_border_width(pid_popup, 2, 0);
@@ -2138,7 +2139,7 @@ void show_pid_popup(int extruder, float default_temp)
         lv_label_set_text(lbl_start, "START");
         lv_obj_center(lbl_start);
 
-        // SAVE button
+        // SAVE button (only this one closes the popup)
         lv_obj_t *btn_save = lv_btn_create(pid_popup);
         lv_obj_set_size(btn_save, 140, 48);
         lv_obj_align(btn_save, LV_ALIGN_BOTTOM_RIGHT, -20, -20);
@@ -2147,9 +2148,6 @@ void show_pid_popup(int extruder, float default_temp)
         lv_obj_t *lbl_save = lv_label_create(btn_save);
         lv_label_set_text(lbl_save, "SAVE");
         lv_obj_center(lbl_save);
-
-        // Cancel (tap outside or add a small X later if you want)
-        lv_obj_add_event_cb(pid_popup, pid_cancel_cb, LV_EVENT_CLICKED, NULL);
     }
 
     char buf[16];

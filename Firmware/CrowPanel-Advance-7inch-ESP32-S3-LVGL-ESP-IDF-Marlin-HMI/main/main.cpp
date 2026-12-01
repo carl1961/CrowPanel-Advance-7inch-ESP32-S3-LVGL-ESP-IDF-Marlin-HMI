@@ -45,9 +45,9 @@ extern "C" {
     extern float s_home_z;
 }
 
-
 static const char *TAG = "MARLIN_HMI";
 
+extern "C" void pid_indicator_done(void);
 extern "C" void parse_m503_line(const char *line);
 extern "C" void jog_reset_z_homed(const char *reason);
 extern "C" void ui_show_save_eeprom_prompt(const char *reason);
@@ -806,7 +806,11 @@ if (line == NULL || line[0] == '\0') return;
         ui_report_marlin_status(line);
     }
 	
-	
+	// When you see the finished PID line (Kp/Ki/Kd or "PID Autotune finished")
+	if (strstr(line, "Kp:") != NULL || strstr(line, "PID Autotune finished") != NULL) {
+		pid_indicator_done();
+	}
+
     if (strstr(line, "External Reset") != NULL) {
         s_boot_usb_synced = false;
         isPrinting = false;
