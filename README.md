@@ -48,6 +48,18 @@ Open source – feel free to fork and improve.
 
 
 *******************************************************************************************************************
+
+12-2-2026
+## Progress
+
+- Prevent M22/M21/M20 from interrupting an active print
+- if (ui_is_print_active()) {
+        return; // Prevent M22/M21/M20 from interrupting an active print
+    }
+
+
+
+
 11-30-2026
 ## Progress
 
