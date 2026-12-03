@@ -550,7 +550,7 @@ typedef struct _objects_t {
     lv_obj_t *obj288;
     lv_obj_t *z_fade_height_button_settings_screen;
     lv_obj_t *obj289;
-    lv_obj_t *advanced_ok_toggle_settings_screen;
+    lv_obj_t *motion_sensor_toggle_settings_screen;
     lv_obj_t *z_auto_align_switch_settings_screen;
     lv_obj_t *power_recovery_toggle_settings_screen;
     lv_obj_t *serial_always_on_toggle_settings_screen;

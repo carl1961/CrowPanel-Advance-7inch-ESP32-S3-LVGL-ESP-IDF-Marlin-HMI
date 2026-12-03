@@ -1,0 +1,2241 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5.4\tools/idf_monitor.py -p COM21 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI\build\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI.elf C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5.4\tools\idf.py' '-p' 'COM21'
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1668
+load:0x403c8700,len:0xec0
+load:0x403cb700,len:0x317c
+entry 0x403c894c
+[0;32mI (24) boot: ESP-IDF v5.5.4 2nd stage bootloader[0m
+[0;32mI (25) boot: compile time Dec  2 2026 13:05:05[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (28) boot: efuse block revision: v1.4[0m
+[0;32mI (31) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (36) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (40) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (43) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (47) boot: Enabling RNG early entropy source...[0m
+[0;32mI (52) boot: Partition Table:[0m
+[0;32mI (54) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (74) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (80) boot:  3 storage          Unknown data     01 81 00410000 00b00000[0m
+[0;32mI (87) boot: End of partition table[0m
+[0;32mI (90) esp_image: segment 0: paddr=00010020 vaddr=3c070020 size=160bach (1444780) map[0m
+[0;32mI (312) esp_image: segment 1: paddr=00170bd4 vaddr=3fc99200 size=03964h ( 14692) load[0m
+[0;32mI (315) esp_image: segment 2: paddr=00174540 vaddr=40374000 size=0bad8h ( 47832) load[0m
+[0;32mI (325) esp_image: segment 3: paddr=00180020 vaddr=42000020 size=6eb4ch (453452) map[0m
+[0;32mI (392) esp_image: segment 4: paddr=001eeb74 vaddr=4037fad8 size=09708h ( 38664) load[0m
+[0;32mI (400) esp_image: segment 5: paddr=001f8284 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (408) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (409) boot: Disabling RNG early entropy source...[0m
+[0;32mI (419) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (419) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (419) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (421) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (425) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (430) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (434) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (439) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (443) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (448) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (453) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (457) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (462) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (465) esp_psram: Speed: 80MHz[0m
+[0;32mI (577) mmu_psram: Read only data copied and mapped to SPIRAM[0m
+[0;32mI (612) mmu_psram: Instructions copied and mapped to SPIRAM[0m
+[0;32mI (613) cpu_start: Multicore app[0m
+[0;32mI (929) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (937) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (938) cpu_start: Pro cpu start user code[0m
+[0;32mI (938) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (940) app_init: Application information:[0m
+[0;32mI (943) app_init: Project name:     CrowPanel-Advance-7inch-ESP32-S[0m
+[0;32mI (949) app_init: App version:      1[0m
+[0;32mI (953) app_init: Compile time:     Dec  2 2026 13:04:54[0m
+[0;32mI (958) app_init: ELF file SHA256:  b8c263146...[0m
+[0;32mI (962) app_init: ESP-IDF:          v5.5.4[0m
+[0;32mI (966) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (970) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (974) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (978) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (984) heap_init: At 3FC9F838 len 00049ED8 (295 KiB): RAM[0m
+[0;32mI (989) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (994) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (999) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (1005) esp_psram: Adding pool of 6272K of PSRAM memory to heap allocator[0m
+[0;32mI (1011) esp_psram: Adding pool of 61K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator[0m
+[0;32mI (1023) spi_flash: detected chip: generic[0m
+[0;32mI (1026) spi_flash: flash io: qio[0m
+[0;32mI (1030) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (1036) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (1043) main_task: Started on CPU0[0m
+[0;32mI (1056) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (1056) main_task: Calling app_main()[0m
+[0;32mI (1061) DISPLAY: I2C Bus successfully initialized![0m
+[0;32mI (1062) STC8H1K28: stc8h1k28 initialized successfully[0m
+[0;32mI (1067) DISPLAY: stc8h1k28 successfully initialized[0m
+[0;32mI (1071) DISPLAY: Install Touch driver[0m
+[0;32mI (1075) DISPLAY: Create LCD panel IO handle[0m
+[0;32mI (1079) DISPLAY: Create a new GT911 touch driver[0m
+[0;32mI (1083) GT911: Start touch_gt911_read_cfg[0m
+[0;32mI (1088) GT911: TouchPad_ID:0x39,0x31,0x31[0m
+[0;32mI (1091) GT911: TouchPad_Config_Version:255[0m
+[0;32mI (1095) GT911: TouchPad X 1:3[0m
+[0;32mI (1098) GT911: TouchPad X 0:32[0m
+[0;32mI (1101) GT911: TouchPad X resolution:800[0m
+[0;32mI (1104) GT911: TouchPad Y resolution:480[0m
+[0;32mI (1108) BM8563: BM8563 initialized successfully[0m
+[0;32mI (1112) DISPLAY: bm8563 successfully initialized[0m
+[0;32mI (1117) DISPLAY: Install RGB LCD panel driver[0m
+[0;32mI (1121) DISPLAY: Create RGB LCD panel[0m
+[0;32mI (1169) DISPLAY: Register event callbacks[0m
+[0;32mI (1169) DISPLAY: Initialize RGB LCD panel[0m
+[0;32mI (1169) DISPLAY: RGB LCD panel driver completely initialized.[0m
+[0;32mI (1171) DISPLAY: Initialize LVGL library[0m
+[0;32mI (1175) DISPLAY: Use frame buffers as LVGL draw buffers[0m
+[0;32mI (1180) DISPLAY: Register display driver to LVGL[0m
+[0;32mI (1186) DISPLAY: Register input device driver to LVGL[0m
+[0;32mI (1189) DISPLAY: Start lv_timer_handler task[0m
+[0;32mI (1193) DISPLAY: Starting LVGL task[0m
+[0;32mI (1194) MARLIN_HMI: Start LVGL[0m
+[0;32mI (1200) MARLIN_HMI: RTC: 2026-12-02 13:40:24[0m
+[0;32mI (7673) NVS: Loaded z_auto_align=1 abl=1 brightness=66[0m
+[0;32mI (7976) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (7976) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (8003) MARLIN_HMI: UART1 RX: ok T:141.85 /0.00 B:58.50 /0.00 C:24.52 /0.00 @:0 B@:0[0m
+[0;32mI (8976) MARLIN_HMI: UART1 TX: M22 U[0m
+[0;32mI (9002) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (9002) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (9126) MARLIN_HMI: UART1 TX: M21 U[0m
+[0;32mI (9165) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (9265) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (9276) MARLIN_HMI: UART1 TX: M20 L[0m
+[0;32mI (9276) MARLIN_HMI: Watchdog timeout -> polling M105[0m
+[0;32mI (9276) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (9276) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (9281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (9326) MARLIN_HMI: UART1 RX: Begin file list[0m
+[0;32mI (9426) MARLIN_HMI: UART1 RX: 50X50T~1.GCO 159533 50x50testcube.gcode[0m
+[0;32mI (9488) MARLIN_HMI: UART1 RX: 50MM_O~1.GCO 1403778 50mm_open_Cube_PETG_1h39m.gcode[0m
+[0;32mI (9488) MARLIN_HMI: UART1 TX: M155 S2[0m
+[0;32mI (9488) MARLIN_HMI: UART1 RX: TEST_C~1.GCO 1241005 Test_calibration_cube.gcode[0m
+[0;32mI (9495) MARLIN_HMI: UART1 RX: TEST_C~2.GCO 399453 Test_calibration_cube_20x20mm.gcode[0m
+[0;32mI (9502) MARLIN_HMI: UART1 RX: End file list[0m
+[0;32mI (9506) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (9539) MARLIN_HMI: UART1 RX: ok T:140.97 /0.00 B:58.44 /0.00 C:24.54 /0.00 @:0 B@:0[0m
+[0;32mI (9627) DISPLAY: Executing LIST_CLEAR on file browser widget[0m
+[0;32mI (9639) MARLIN_HMI: UART1 RX: ok T:140.97 /0.00 B:58.44 /0.00 C:24.54 /0.00 @:0 B@:0[0m
+[0;32mI (9739) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (9788) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (9815) MARLIN_HMI: UART1 RX: X:0.00 Y:0.00 Z:0.00 E:0.00 Count A:0B:0 Z:0[0m
+[0;32mI (9915) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (10088) MARLIN_HMI: UART1 TX: M503[0m
+[0;32mI (10088) main_task: Returned from app_main()[0m
+[0;32mI (10120) MARLIN_HMI: UART1 RX: echo:; Linear Units:[0m
+[0;32mI (10220) MARLIN_HMI: UART1 RX: echo:  G21 ; (mm)[0m
+[0;32mI (10281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (10281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (10320) MARLIN_HMI: UART1 RX: echo:; Auto Temp Control:[0m
+[0;32mI (10361) MARLIN_HMI: UART1 RX: echo:  M104 S210 B250 F0.10[0m
+[0;32mI (10361) MARLIN_HMI: UART1 RX: echo:; Temperature Units:[0m
+[0;32mI (10361) MARLIN_HMI: UART1 RX: echo:  M149 C ; Units in Celsius[0m
+[0;32mI (10366) MARLIN_HMI: UART1 RX: echo:; Filament settings (Disabled):[0m
+[0;32mI (10372) MARLIN_HMI: UART1 RX: echo:  M200 S0 D1.75[0m
+[0;32mI (10377) MARLIN_HMI: UART1 RX: echo:; Steps per unit:[0m
+[0;32mI (10391) MARLIN_HMI: UART1 RX: echo:  M92 X80.00 Y80.00 Z1512.00 E668.00[0m
+[0;32mI (10391) M503: Found M92 line: echo:  M92 X80.00 Y80.00 Z1512.00 E668.00[0m
+[0;32mI (10394) M503: Parsed X=80.00 Y=80.00 Z=1512.00 E=668.00[0m
+[0;32mI (10400) MARLIN_HMI: UART1 RX: echo:; Max feedrates (units/s):[0m
+[0;32mI (10405) MARLIN_HMI: UART1 RX: echo:  M203 X300.00 Y300.00 Z5.00 E25.00[0m
+[0;32mI (10412) MARLIN_HMI: UART1 RX: echo:; Max Acceleration (units/s2):[0m
+[0;32mI (10418) MARLIN_HMI: UART1 RX: echo:  M201 X3000.00 Y3000.00 Z100.00 E10000.00[0m
+[0;32mI (10435) MARLIN_HMI: UART1 RX: echo:; Acceleration (units/s2) (P<print-accel> R<retract-accel> T<travel-accel>):[0m
+[0;32mI (10535) MARLIN_HMI: UART1 RX: echo:  M204 P3000.00 R3000.00 T3000.00[0m
+[0;32mI (10635) MARLIN_HMI: UART1 RX: echo:; Advanced (B<min_segment_time_us> S<min_feedrate> T<min_travel_feedrate> J<junc_dev>):[0m
+[0;32mI (10721) MARLIN_HMI: UART1 RX: echo:  M205 B20000.00 S0.00 T0.00 J0.01[0m
+[0;32mI (10722) MARLIN_HMI: UART1 RX: echo:; Home offset:[0m
+[0;32mI (10722) MARLIN_HMI: UART1 RX: echo:  M206 X0.00 Y0.00 Z0.00[0m
+[0;32mI (10727) M503: Home offset X=0.00 Y=0.00 Z=0.00[0m
+[0;32mI (10731) MARLIN_HMI: UART1 RX: echo:; Auto Bed Leveling:[0m
+[0;32mI (10746) MARLIN_HMI: UART1 RX: echo:  M420 S0 Z10.00 ; Leveling OFF[0m
+[0;32mI (10746) M503: Fade height = 10.00[0m
+[0;32mI (10746) MARLIN_HMI: UART1 RX: echo:; Z Auto-Align:[0m
+[0;32mI (10750) MARLIN_HMI: UART1 RX: echo:  M422 S1 X20.00 Y192.00[0m
+[0;32mI (10756) MARLIN_HMI: UART1 RX: echo:  M422 S2 X380.00 Y51.00[0m
+[0;32mI (10761) MARLIN_HMI: UART1 RX: echo:  M422 S3 X380.00 Y324.00[0m
+[0;32mI (10767) MARLIN_HMI: UART1 RX: echo:  M422 W1 X20.00 Y192.00[0m
+[0;32mI (10772) MARLIN_HMI: UART1 RX: echo:  M422 W2 X380.00 Y51.00[0m
+[0;32mI (10778) MARLIN_HMI: UART1 RX: echo:  M422 W3 X380.00 Y324.00[0m
+[0;32mI (10793) MARLIN_HMI: UART1 RX: echo:; Hotend PID:[0m
+[0;32mI (10893) MARLIN_HMI: UART1 RX: echo:  M301 P13.60 I0.69 D67.00[0m
+[0;32mI (10993) MARLIN_HMI: UART1 RX: echo:; Bed PID:[0m
+[0;32mI (11078) MARLIN_HMI: UART1 RX: echo:  M304 P29.20 I3.17 D179.00[0m
+[0;32mI (11139) MARLIN_HMI: UART1 RX: echo:; Power-loss recovery:[0m
+[0;32mI (11139) MARLIN_HMI: UART1 RX: echo:  M413 S1 ; ON[0m
+[0;32mI (11139) MARLIN_HMI: UART1 RX: echo:; Retract (S<length> F<feedrate> Z<lift>):[0m
+[0;32mI (11145) MARLIN_HMI: UART1 RX: echo:  M207 S2.00 F2700.00 W13.00 Z0.00[0m
+[0;32mI (11162) MARLIN_HMI: UART1 RX: echo:; Recover (S<length> F<feedrate>):[0m
+[0;32mI (11162) MARLIN_HMI: UART1 RX: echo:  M208 S0.00 F480.00 W0.00 R480.00[0m
+[0;32mI (11164) MARLIN_HMI: UART1 RX: echo:; Auto-Retract (S<enable>):[0m
+[0;32mI (11170) MARLIN_HMI: UART1 RX: echo:  M209 S0[0m
+[0;32mI (11174) MARLIN_HMI: UART1 RX: echo:; Z-Probe Offset:[0m
+[0;32mI (11179) MARLIN_HMI: UART1 RX: echo:  M851 X-3.00 Y16.00 Z0.00 ; (mm)[0m
+[0;32mI (11185) MARLIN_HMI: UART1 RX: echo:; Stepper driver current:[0m
+[0;32mI (11190) MARLIN_HMI: UART1 RX: echo:  M906 X1800 Y1800 Z1800[0m
+[0;32mI (11196) MARLIN_HMI: UART1 RX: echo:  M906 I1 Z1800[0m
+[0;32mI (11210) MARLIN_HMI: UART1 RX: echo:  M906 I2 Z1800[0m
+[0;32mI (11281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (11281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (11310) MARLIN_HMI: UART1 RX: echo:  M906 T0 E700[0m
+[0;32mI (11410) MARLIN_HMI: UART1 RX: echo:; Hybrid Threshold:[0m
+[0;32mI (11477) MARLIN_HMI: UART1 RX: echo:  M913 X0 Y0 Z52[0m
+[0;32mI (11478) MARLIN_HMI: UART1 RX: echo:  M913 I2 Z52[0m
+[0;32mI (11478) MARLIN_HMI: UART1 RX: echo:  M913 I3 Z52[0m
+[0;32mI (11480) MARLIN_HMI: UART1 RX: echo:  M913 T0 E0[0m
+[0;32mI (11484) MARLIN_HMI: UART1 RX: echo:; Driver stepping mode:[0m
+[0;32mI (11490) MARLIN_HMI: UART1 RX: echo:  M569 S1 X Y[0m
+[0;32mI (11495) MARLIN_HMI: UART1 RX: echo:; Filament load/unload:[0m
+[0;32mI (11500) MARLIN_HMI: UART1 RX: echo:  M603 L0.00 U20.00 ; (mm)[0m
+[0;32mI (11535) MARLIN_HMI: UART1 RX: echo:; Filament runout sensor:[0m
+[0;32mI (11635) MARLIN_HMI: UART1 RX: echo:  M412 S1 D25.00 L3.00 ; Sensor ON[0m
+[0;32mI (11735) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (11813) MARLIN_HMI: UART1 RX: ok T:140.32 /0.00 B:58.33 /0.00 C:24.53 /0.00 @:0 B@:0[0m
+[0;32mI (11815) MARLIN_HMI: UART1 RX: ok T:139.71 /0.00 B:58.30 /0.00 C:24.53 /0.00 @:0 B@:0[0m
+[0;32mI (11819) MARLIN_HMI: UART1 RX:  T:139.53 /0.00 B:58.26 /0.00 C:24.54 /0.00 @:0 B@:0[0m
+[0;32mI (12281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (12281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (12309) MARLIN_HMI: UART1 RX: ok T:139.07 /0.00 B:58.24 /0.00 C:24.52 /0.00 @:0 B@:0[0m
+[0;32mI (13281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (13281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (13309) MARLIN_HMI: UART1 RX: ok T:138.52 /0.00 B:58.25 /0.00 C:24.59 /0.00 @:0 B@:0[0m
+[0;32mI (13516) MARLIN_HMI: UART1 RX:  T:138.43 /0.00 B:58.20 /0.00 C:24.48 /0.00 @:0 B@:0[0m
+[0;32mI (14281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (14281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (14309) MARLIN_HMI: UART1 RX: ok T:137.96 /0.00 B:58.16 /0.00 C:24.57 /0.00 @:0 B@:0[0m
+[0;32mI (15281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (15281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (15309) MARLIN_HMI: UART1 RX: ok T:137.40 /0.00 B:58.07 /0.00 C:24.55 /0.00 @:0 B@:0[0m
+[0;32mI (15516) MARLIN_HMI: UART1 RX:  T:137.23 /0.00 B:58.04 /0.00 C:24.61 /0.00 @:0 B@:0[0m
+[0;32mI (16281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (16281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (16309) MARLIN_HMI: UART1 RX: ok T:136.75 /0.00 B:58.00 /0.00 C:24.56 /0.00 @:0 B@:0[0m
+[0;32mI (17281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (17281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (17309) MARLIN_HMI: UART1 RX: ok T:136.20 /0.00 B:57.99 /0.00 C:24.61 /0.00 @:0 B@:0[0m
+[0;32mI (17516) MARLIN_HMI: UART1 RX:  T:136.10 /0.00 B:57.96 /0.00 C:24.59 /0.00 @:0 B@:0[0m
+[0;32mI (18281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (18281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (18309) MARLIN_HMI: UART1 RX: ok T:135.62 /0.00 B:57.90 /0.00 C:24.69 /0.00 @:0 B@:0[0m
+[0;32mI (19281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (19281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (19309) MARLIN_HMI: UART1 RX: ok T:135.07 /0.00 B:57.83 /0.00 C:24.59 /0.00 @:0 B@:0[0m
+[0;32mI (19516) MARLIN_HMI: UART1 RX:  T:134.89 /0.00 B:57.80 /0.00 C:24.64 /0.00 @:0 B@:0[0m
+[0;32mI (20281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (20281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (20309) MARLIN_HMI: UART1 RX: ok T:134.41 /0.00 B:57.75 /0.00 C:24.66 /0.00 @:0 B@:0[0m
+[0;32mI (21281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (21281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (21309) MARLIN_HMI: UART1 RX: ok T:133.85 /0.00 B:57.75 /0.00 C:24.65 /0.00 @:0 B@:0[0m
+[0;32mI (21516) MARLIN_HMI: UART1 RX:  T:133.74 /0.00 B:57.75 /0.00 C:24.66 /0.00 @:0 B@:0[0m
+[0;32mI (22281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (22281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (22309) MARLIN_HMI: UART1 RX: ok T:133.27 /0.00 B:57.71 /0.00 C:24.69 /0.00 @:0 B@:0[0m
+[0;32mI (23281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (23281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (23309) MARLIN_HMI: UART1 RX: ok T:132.70 /0.00 B:57.63 /0.00 C:24.74 /0.00 @:0 B@:0[0m
+[0;32mI (23516) MARLIN_HMI: UART1 RX:  T:132.51 /0.00 B:57.60 /0.00 C:24.70 /0.00 @:0 B@:0[0m
+[0;32mI (24281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (24281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (24309) MARLIN_HMI: UART1 RX: ok T:132.04 /0.00 B:57.59 /0.00 C:24.71 /0.00 @:0 B@:0[0m
+[0;32mI (25281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (25281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (25309) MARLIN_HMI: UART1 RX: ok T:131.47 /0.00 B:57.59 /0.00 C:24.76 /0.00 @:0 B@:0[0m
+[0;32mI (25516) MARLIN_HMI: UART1 RX:  T:131.37 /0.00 B:57.59 /0.00 C:24.71 /0.00 @:0 B@:0[0m
+[0;32mI (26281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (26281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (26309) MARLIN_HMI: UART1 RX: ok T:130.88 /0.00 B:57.54 /0.00 C:24.73 /0.00 @:0 B@:0[0m
+[0;32mI (27281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (27281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (27309) MARLIN_HMI: UART1 RX: ok T:130.31 /0.00 B:57.43 /0.00 C:24.73 /0.00 @:0 B@:0[0m
+[0;32mI (27516) MARLIN_HMI: UART1 RX:  T:130.12 /0.00 B:57.46 /0.00 C:24.75 /0.00 @:0 B@:0[0m
+[0;32mI (28281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (28281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (28310) MARLIN_HMI: UART1 RX: ok T:129.68 /0.00 B:57.41 /0.00 C:24.77 /0.00 @:0 B@:0[0m
+[0;32mI (29281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (29281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (29310) MARLIN_HMI: UART1 RX: ok T:129.18 /0.00 B:57.36 /0.00 C:24.72 /0.00 @:0 B@:0[0m
+[0;32mI (29516) MARLIN_HMI: UART1 RX:  T:129.09 /0.00 B:57.37 /0.00 C:24.75 /0.00 @:0 B@:0[0m
+[0;32mI (30281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (30281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (30308) MARLIN_HMI: UART1 RX: ok T:128.65 /0.00 B:57.34 /0.00 C:24.77 /0.00 @:0 B@:0[0m
+[0;32mI (31281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (31281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (31308) MARLIN_HMI: UART1 RX: ok T:128.15 /0.00 B:57.22 /0.00 C:24.79 /0.00 @:0 B@:0[0m
+[0;32mI (31516) MARLIN_HMI: UART1 RX:  T:128.00 /0.00 B:57.22 /0.00 C:24.82 /0.00 @:0 B@:0[0m
+[0;32mI (32281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (32281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (32317) MARLIN_HMI: UART1 RX: ok T:127.58 /0.00 B:57.17 /0.00 C:24.79 /0.00 @:0 B@:0[0m
+[0;32mI (33281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (33281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (33317) MARLIN_HMI: UART1 RX: ok T:127.06 /0.00 B:57.15 /0.00 C:24.84 /0.00 @:0 B@:0[0m
+[0;32mI (33516) MARLIN_HMI: UART1 RX:  T:126.97 /0.00 B:57.16 /0.00 C:24.79 /0.00 @:0 B@:0[0m
+[0;32mI (34281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (34281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (34317) MARLIN_HMI: UART1 RX: ok T:126.55 /0.00 B:57.13 /0.00 C:24.80 /0.00 @:0 B@:0[0m
+[0;32mI (35281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (35281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (35317) MARLIN_HMI: UART1 RX: ok T:126.04 /0.00 B:57.01 /0.00 C:24.84 /0.00 @:0 B@:0[0m
+[0;32mI (35516) MARLIN_HMI: UART1 RX:  T:125.87 /0.00 B:57.05 /0.00 C:24.84 /0.00 @:0 B@:0[0m
+[0;32mI (36281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (36281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (36309) MARLIN_HMI: UART1 RX: ok T:125.43 /0.00 B:57.03 /0.00 C:24.84 /0.00 @:0 B@:0[0m
+[0;32mI (36845) MARLIN_HMI: UART1 TX: M22[0m
+[0;32mI (36868) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (36945) MARLIN_HMI: UART1 TX: M21[0m
+[0;32mI (36968) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (37045) MARLIN_HMI: UART1 TX: M20 L[0m
+[0;32mI (37105) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (37205) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (37281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (37281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (37305) MARLIN_HMI: UART1 RX: Begin file list[0m
+[0;32mI (37307) MARLIN_HMI: UART1 RX: 50X50T~1.GCO 159533 50x50testcube.gcode[0m
+[0;32mI (37307) MARLIN_HMI: UART1 RX: 50MM_O~1.GCO 1403778 50mm_open_Cube_PETG_1h39m.gcode[0m
+[0;32mI (37312) MARLIN_HMI: UART1 RX: TEST_C~1.GCO 1241005 Test_calibration_cube.gcode[0m
+[0;32mI (37319) MARLIN_HMI: UART1 RX: TEST_C~2.GCO 399453 Test_calibration_cube_20x20mm.gcode[0m
+[0;32mI (37327) MARLIN_HMI: UART1 RX: End file list[0m
+[0;32mI (37331) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (37364) MARLIN_HMI: UART1 RX: ok T:124.91 /0.00 B:56.97 /0.00 C:24.84 /0.00 @:0 B@:0[0m
+[0;32mI (37461) DISPLAY: Executing LIST_CLEAR on file browser widget[0m
+[0;32mI (37524) MARLIN_HMI: UART1 RX:  T:124.83 /0.00 B:56.99 /0.00 C:24.86 /0.00 @:0 B@:0[0m
+[0;32mI (38281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (38281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (38309) MARLIN_HMI: UART1 RX: ok T:124.41 /0.00 B:56.96 /0.00 C:24.81 /0.00 @:0 B@:0[0m
+[0;32mI (39281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (39281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (39309) MARLIN_HMI: UART1 RX: ok T:123.89 /0.00 B:56.88 /0.00 C:24.91 /0.00 @:0 B@:0[0m
+[0;32mI (39516) MARLIN_HMI: UART1 RX:  T:123.72 /0.00 B:56.91 /0.00 C:24.88 /0.00 @:0 B@:0[0m
+[0;32mI (39597) MARLIN_HMI: File browser clicked[0m
+[0;32mI (40281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (40281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (40309) MARLIN_HMI: UART1 RX: ok T:123.29 /0.00 B:56.88 /0.00 C:24.78 /0.00 @:0 B@:0[0m
+[0;32mI (41244) MARLIN_HMI: Start print selected: 'Test_calibration_cube.gcode'[0m
+[0;32mI (41244) MARLIN_HMI: UART1 TX: M23 Test_calibration_cube.gcode[0m
+[0;32mI (41279) MARLIN_HMI: UART1 RX: echo:Now fresh file: Test_calibration_cube.gcode[0m
+[0;32mI (41281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=0[0m
+[0;32mI (41379) MARLIN_HMI: UART1 RX: File opened: Test_calibration_cube.gcode Size: 1241005[0m
+[0;32mI (41398) MARLIN_HMI: UART1 TX: M24[0m
+[0;32mI (41398) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (41408) MARLIN_HMI: UART1 RX: File selected[0m
+[0;32mI (41438) MARLIN_HMI: UART1 RX: //action:notification Test_calibration_cube.gcode[0m
+[0;32mI (41538) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (41638) MARLIN_HMI: UART1 RX: //action:resume[0m
+[0;32mI (41672) MARLIN_HMI: UART1 RX: //action:prompt_end[0m
+[0;32mI (41672) PROMPT: Hiding pause popup[0m
+[0;32mI (41672) MARLIN_HMI: UART1 RX: //action:prompt_begin Resuming SD[0m
+[0;32mI (41675) PROMPT: Got prompt begin: //action:prompt_begin Resuming SD[0m
+[0;32mI (41681) MARLIN_HMI: UART1 RX: //action:prompt_button Dismiss[0m
+[0;32mI (41687) MARLIN_HMI: UART1 RX: //action:prompt_show[0m
+[0;32mI (41691) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (41724) MARLIN_HMI: UART1 RX:  T:122.68 /0.00 B:56.82 /0.00 C:24.90 /0.00 @:0 B@:0[0m
+[0;32mI (41824) MARLIN_HMI: UART1 RX: ok T:122.68 /0.00 B:56.82 /0.00 C:24.90 /0.00 @:0 B@:0[0m
+[0;32mI (41924) MARLIN_HMI: UART1 RX: //action:notification Bed Heating...[0m
+[0;32mI (42281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (42281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=1[0m
+[0;32mI (43281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (43281) MARLIN_HMI: Targets: nozzle=0 bed=0 heating=1[0m
+[0;32mI (43531) MARLIN_HMI: UART1 RX:  T:124.14 /245.00 B:56.78 /70.00 C:24.87 /0.00 @:127 B@:127[0m
+[0;32mI (43591) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (44039) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (45531) MARLIN_HMI: UART1 RX:  T:130.50 /245.00 B:57.28 /70.00 C:24.78 /0.00 @:127 B@:127[0m
+[0;32mI (45533) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (47134) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (47532) MARLIN_HMI: UART1 RX:  T:139.07 /245.00 B:58.54 /70.00 C:24.50 /0.00 @:127 B@:127[0m
+[0;32mI (47573) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (49532) MARLIN_HMI: UART1 RX:  T:147.30 /245.00 B:60.15 /70.00 C:24.31 /0.00 @:127 B@:127[0m
+[0;32mI (49534) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (50257) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (51532) MARLIN_HMI: UART1 RX:  T:155.73 /245.00 B:61.91 /70.00 C:24.03 /0.00 @:127 B@:127[0m
+[0;32mI (51534) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (53277) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (53532) MARLIN_HMI: UART1 RX:  T:162.99 /245.00 B:63.73 /70.00 C:23.94 /0.00 @:127 B@:127[0m
+[0;32mI (53581) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (55532) MARLIN_HMI: UART1 RX:  T:170.39 /245.00 B:65.94 /70.00 C:23.70 /0.00 @:127 B@:102[0m
+[0;32mI (55534) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (56322) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (57532) MARLIN_HMI: UART1 RX:  T:177.39 /245.00 B:68.01 /70.00 C:23.52 /0.00 @:127 B@:66[0m
+[0;32mI (57534) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (59330) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (59533) MARLIN_HMI: UART1 RX:  T:184.70 /245.00 B:70.19 /70.00 C:23.46 /0.00 @:127 B@:33[0m
+[0;32mI (59634) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (61532) MARLIN_HMI: UART1 RX:  T:190.90 /245.00 B:71.66 /70.00 C:23.37 /0.00 @:127 B@:19[0m
+[0;32mI (61534) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (62374) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (63532) MARLIN_HMI: UART1 RX:  T:197.38 /245.00 B:72.87 /70.00 C:23.38 /0.00 @:127 B@:8[0m
+[0;32mI (63534) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (65387) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (65532) MARLIN_HMI: UART1 RX:  T:203.34 /245.00 B:73.63 /70.00 C:23.30 /0.00 @:127 B@:1[0m
+[0;32mI (65632) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (67532) MARLIN_HMI: UART1 RX:  T:209.74 /245.00 B:74.16 /70.00 C:23.34 /0.00 @:127 B@:0[0m
+[0;32mI (67568) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (68424) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (69532) MARLIN_HMI: UART1 RX:  T:215.40 /245.00 B:74.38 /70.00 C:23.28 /0.00 @:127 B@:0[0m
+[0;32mI (69576) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (71430) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (71532) MARLIN_HMI: UART1 RX:  T:220.95 /245.00 B:74.47 /70.00 C:23.23 /0.00 @:127 B@:0[0m
+[0;32mI (71599) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (73532) MARLIN_HMI: UART1 RX:  T:226.16 /245.00 B:74.40 /70.00 C:23.22 /0.00 @:119 B@:0[0m
+[0;32mI (73594) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (74451) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (75532) MARLIN_HMI: UART1 RX:  T:231.00 /245.00 B:74.28 /70.00 C:23.19 /0.00 @:66 B@:0[0m
+[0;32mI (75582) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (77452) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (77532) MARLIN_HMI: UART1 RX:  T:233.93 /245.00 B:74.04 /70.00 C:23.16 /0.00 @:51 B@:0[0m
+[0;32mI (77601) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (78476) MARLIN_HMI: UART1 RX: //action:notification Bed Cooling...[0m
+[0;32mI (80479) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (80480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (82480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (83481) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (84490) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (86480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (86642) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (88490) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (89685) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (90480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (92481) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (92832) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (94480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (95860) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (96480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (98489) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (98897) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (100480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (101913) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (102480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (104480) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (105066) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (106490) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (107277) MARLIN_HMI: UART1 RX: ok T:245.94 /245.00 B:69.35 /70.00 C:23.32 /0.00 @:46 B@:22[0m
+[0;32mI (107279) MARLIN_HMI: UART1 RX: ok T:245.94 /245.00 B:69.35 /70.00 C:23.32 /0.00 @:46 B@:22[0m
+[0;32mI (107281) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (107284) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (107281) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (107391) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107491) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (107576) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107576) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (107576) MARLIN_HMI: M27 progress: 10898 / 1241005[0m
+[0;32mI (107578) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107591) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (107592) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107593) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (107599) MARLIN_HMI: M27 progress: 10898 / 1241005[0m
+[0;32mI (107603) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107606) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (107615) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107618) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (107623) MARLIN_HMI: M27 progress: 10898 / 1241005[0m
+[0;32mI (107628) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107631) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (107640) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107653) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (107753) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107853) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (107952) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107952) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (107952) MARLIN_HMI: M27 progress: 10898 / 1241005[0m
+[0;32mI (107955) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107958) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (107967) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107969) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (107975) MARLIN_HMI: M27 progress: 10898 / 1241005[0m
+[0;32mI (107979) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107993) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (107994) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (107994) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (108000) MARLIN_HMI: M27 progress: 10898 / 1241005[0m
+[0;32mI (108004) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (108008) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (108017) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (108019) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (108025) MARLIN_HMI: M27 progress: 10898 / 1241005[0m
+[0;32mI (108029) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (108032) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (108042) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (108074) MARLIN_HMI: UART1 RX: SD printing byte 10898/1241005[0m
+[0;32mI (108174) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (108275) MARLIN_HMI: UART1 RX: X:205.00 Y:186.00 Z:1.00 E:0.00 Count A:16400B:14880 Z:1512[0m
+[0;32mI (108297) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (108297) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (108343) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (108343) MARLIN_HMI: UART1 RX: SD printing byte 11004/1241005[0m
+[0;32mI (108343) MARLIN_HMI: M27 progress: 11004 / 1241005[0m
+[0;32mI (108345) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (108348) MARLIN_HMI: UART1 RX: ok T:245.78 /245.00 B:69.36 /70.00 C:23.32 /0.00 @:49 B@:21[0m
+[0;32mI (108358) MARLIN_HMI: UART1 RX:  T:245.94 /245.00 B:69.34 /70.00 C:23.28 /0.00 @:47 B@:22[0m
+[0;32mI (108376) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (109297) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (109297) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (109519) MARLIN_HMI: UART1 RX:  T:245.96 /245.00 B:69.26 /70.00 C:23.30 /0.00 @:48 B@:23[0m
+[0;32mI (110211) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (111519) MARLIN_HMI: UART1 RX:  T:245.94 /245.00 B:69.19 /70.00 C:23.28 /0.00 @:50 B@:25[0m
+[0;32mI (111674) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (112211) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (113519) MARLIN_HMI: UART1 RX:  T:246.04 /245.00 B:69.24 /70.00 C:23.23 /0.00 @:48 B@:24[0m
+[0;32mI (114211) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (114740) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (115528) MARLIN_HMI: UART1 RX:  T:246.25 /245.00 B:69.29 /70.00 C:23.21 /0.00 @:45 B@:24[0m
+[0;32mI (116220) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (116297) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (116297) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (117298) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (117298) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (117520) MARLIN_HMI: UART1 RX:  T:246.22 /245.00 B:69.33 /70.00 C:23.09 /0.00 @:45 B@:24[0m
+[0;32mI (117784) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (118220) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (119519) MARLIN_HMI: UART1 RX:  T:245.96 /245.00 B:69.41 /70.00 C:23.23 /0.00 @:49 B@:24[0m
+[0;32mI (120299) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (120299) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (120763) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (120838) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (121519) MARLIN_HMI: UART1 RX:  T:245.73 /245.00 B:69.50 /70.00 C:23.28 /0.00 @:52 B@:23[0m
+[0;32mI (122300) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (122300) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (123301) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (123301) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (123519) MARLIN_HMI: UART1 RX:  T:243.83 /245.00 B:69.61 /70.00 C:23.33 /0.00 @:79 B@:22[0m
+[0;32mI (123889) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (124025) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (124302) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (124302) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (125267) MARLIN_HMI: UART1 RX: ok T:242.47 /245.00 B:69.70 /70.00 C:23.27 /0.00 @:93 B@:21[0m
+[0;32mI (125269) MARLIN_HMI: UART1 RX: X:211.14 Y:211.14 Z:0.20 E:0.98 Count A:16891B:16891 Z:302[0m
+[0;32mI (125273) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (125275) MARLIN_HMI: UART1 RX: ok T:242.58 /245.00 B:69.72 /70.00 C:23.32 /0.00 @:90 B@:21[0m
+[0;32mI (125285) MARLIN_HMI: UART1 RX: SD printing byte 12091/1241005[0m
+[0;32mI (125289) MARLIN_HMI: M27 progress: 12091 / 1241005[0m
+[0;32mI (125294) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (125302) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (125302) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (125307) MARLIN_HMI: UART1 RX: X:211.14 Y:211.14 Z:0.20 E:0.98 Count A:16891B:16891 Z:302[0m
+[0;32mI (125414) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (125514) MARLIN_HMI: UART1 RX: ok T:242.58 /245.00 B:69.72 /70.00 C:23.32 /0.00 @:90 B@:21[0m
+[0;32mI (125587) MARLIN_HMI: UART1 RX: ok T:242.58 /245.00 B:69.72 /70.00 C:23.32 /0.00 @:90 B@:21[0m
+[0;32mI (125588) MARLIN_HMI: UART1 RX: SD printing byte 12091/1241005[0m
+[0;32mI (125590) MARLIN_HMI: M27 progress: 12091 / 1241005[0m
+[0;32mI (125594) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (125597) MARLIN_HMI: UART1 RX: ok T:242.58 /245.00 B:69.72 /70.00 C:23.32 /0.00 @:90 B@:21[0m
+[0;32mI (125617) MARLIN_HMI: UART1 RX: X:211.14 Y:211.14 Z:0.20 E:0.98 Count A:16891B:16891 Z:302[0m
+[0;32mI (125618) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (125618) MARLIN_HMI: UART1 RX: ok T:242.58 /245.00 B:69.72 /70.00 C:23.32 /0.00 @:90 B@:21[0m
+[0;32mI (125627) MARLIN_HMI: UART1 RX: ok T:242.58 /245.00 B:69.72 /70.00 C:23.32 /0.00 @:90 B@:21[0m
+[0;32mI (125635) MARLIN_HMI: UART1 RX: SD printing byte 12180/1241005[0m
+[0;32mI (125639) MARLIN_HMI: M27 progress: 12180 / 1241005[0m
+[0;32mI (125644) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (125677) MARLIN_HMI: UART1 RX: ok T:242.58 /245.00 B:69.72 /70.00 C:23.32 /0.00 @:90 B@:21[0m
+[0;32mI (125777) MARLIN_HMI: UART1 RX:  T:242.50 /245.00 B:69.70 /70.00 C:23.27 /0.00 @:91 B@:22[0m
+[0;32mI (126306) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (126306) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (127072) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (127307) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (127307) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (127527) MARLIN_HMI: UART1 RX:  T:242.63 /245.00 B:69.77 /70.00 C:23.34 /0.00 @:81 B@:22[0m
+[0;32mI (128227) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (129524) MARLIN_HMI: UART1 RX:  T:244.32 /245.00 B:69.83 /70.00 C:23.27 /0.00 @:53 B@:23[0m
+[0;32mI (130092) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (130221) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (130544) MARLIN_HMI: UART1 RX: ok T:245.13 /245.00 B:69.89 /70.00 C:23.14 /0.00 @:43 B@:21[0m
+[0;32mI (131307) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (131307) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (131519) MARLIN_HMI: UART1 RX:  T:245.63 /245.00 B:69.92 /70.00 C:23.13 /0.00 @:39 B@:21[0m
+[0;32mI (131717) MARLIN_HMI: UART1 RX: ok T:245.81 /245.00 B:69.96 /70.00 C:23.16 /0.00 @:37 B@:20[0m
+[0;32mI (131757) MARLIN_HMI: UART1 RX: X:193.86 Y:210.69 Z:0.20 E:1.51 Count A:15509B:16855 Z:302[0m
+[0;32mI (131758) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (131758) MARLIN_HMI: UART1 RX: ok T:245.81 /245.00 B:69.96 /70.00 C:23.16 /0.00 @:37 B@:20[0m
+[0;32mI (131766) MARLIN_HMI: UART1 RX: SD printing byte 12388/1241005[0m
+[0;32mI (131771) MARLIN_HMI: M27 progress: 12388 / 1241005[0m
+[0;32mI (131776) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (131809) MARLIN_HMI: UART1 RX: ok T:245.81 /245.00 B:69.96 /70.00 C:23.16 /0.00 @:37 B@:20[0m
+[0;32mI (132307) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (132307) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (132781) MARLIN_HMI: UART1 RX: ok T:246.04 /245.00 B:69.97 /70.00 C:23.13 /0.00 @:37 B@:20[0m
+[0;32mI (133240) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (133307) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (133307) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (133519) MARLIN_HMI: UART1 RX: X:196.40 Y:193.86 Z:0.20 E:1.25 Count A:15712B:15509 Z:302[0m
+[0;32mI (133531) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (133531) MARLIN_HMI: UART1 RX: ok T:246.12 /245.00 B:70.00 /70.00 C:23.16 /0.00 @:38 B@:20[0m
+[0;32mI (133532) MARLIN_HMI: UART1 RX:  T:246.12 /245.00 B:70.00 /70.00 C:23.16 /0.00 @:38 B@:20[0m
+[0;32mI (134307) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (134307) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (134745) MARLIN_HMI: UART1 RX: ok T:245.91 /245.00 B:70.06 /70.00 C:23.26 /0.00 @:45 B@:19[0m
+[0;32mI (135307) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (135307) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (135519) MARLIN_HMI: UART1 RX:  T:245.86 /245.00 B:70.06 /70.00 C:23.21 /0.00 @:47 B@:19[0m
+[0;32mI (135604) MARLIN_HMI: UART1 RX: ok T:245.86 /245.00 B:70.06 /70.00 C:23.21 /0.00 @:47 B@:19[0m
+[0;32mI (136290) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (136308) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (136308) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (137309) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (137309) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (137519) MARLIN_HMI: UART1 RX:  T:245.70 /245.00 B:70.11 /70.00 C:23.23 /0.00 @:50 B@:19[0m
+[0;32mI (138053) MARLIN_HMI: UART1 RX: SD printing byte 13284/1241005[0m
+[0;32mI (138053) MARLIN_HMI: M27 progress: 13284 / 1241005[0m
+[0;32mI (138053) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (138056) MARLIN_HMI: UART1 RX: ok T:245.73 /245.00 B:70.15 /70.00 C:23.20 /0.00 @:50 B@:17[0m
+[0;32mI (138065) MARLIN_HMI: UART1 RX: ok T:245.57 /245.00 B:70.15 /70.00 C:23.19 /0.00 @:52 B@:17[0m
+[0;32mI (138310) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (138310) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (139310) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (139310) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (139348) MARLIN_HMI: UART1 RX: ok T:245.65 /245.00 B:70.16 /70.00 C:23.32 /0.00 @:50 B@:18[0m
+[0;32mI (139519) MARLIN_HMI: UART1 RX:  T:245.65 /245.00 B:70.16 /70.00 C:23.32 /0.00 @:50 B@:18[0m
+[0;32mI (139565) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (140035) MARLIN_HMI: UART1 RX: ok T:245.63 /245.00 B:70.19 /70.00 C:23.27 /0.00 @:51 B@:17[0m
+[0;32mI (140310) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (140310) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (141307) MARLIN_HMI: UART1 RX: X:194.24 Y:195.56 Z:0.20 E:8.82 Count A:15539B:15645 Z:302[0m
+[0;32mI (141311) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (141311) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (141407) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (141537) MARLIN_HMI: UART1 RX: ok T:245.70 /245.00 B:70.18 /70.00 C:23.30 /0.00 @:49 B@:17[0m
+[0;32mI (141596) MARLIN_HMI: UART1 RX:  T:245.70 /245.00 B:70.17 /70.00 C:23.25 /0.00 @:49 B@:18[0m
+[0;32mI (142313) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (142313) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (142615) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (142617) PAUSE: Pause/Resume triggered (code=7), state=0[0m
+[0;32mI (142617) MARLIN_HMI: UART1 TX: M25[0m
+[0;32mI (142737) MARLIN_HMI: UART1 RX: ok T:245.81 /245.00 B:70.20 /70.00 C:23.34 /0.00 @:47 B@:17[0m
+[0;32mI (143314) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (143314) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (143527) MARLIN_HMI: UART1 RX:  T:245.70 /245.00 B:70.19 /70.00 C:23.27 /0.00 @:49 B@:17[0m
+[0;32mI (144109) MARLIN_HMI: UART1 RX: ok T:245.65 /245.00 B:70.22 /70.00 C:23.30 /0.00 @:50 B@:16[0m
+[0;32mI (144111) MARLIN_HMI: UART1 RX: SD printing byte 13669/1241005[0m
+[0;32mI (144112) MARLIN_HMI: M27 progress: 13669 / 1241005[0m
+[0;32mI (144117) MARLIN_HMI: UART1 RX: ok[0m
+[0;32mI (144120) MARLIN_HMI: UART1 RX: //action:paused[0m
+[0;32mI (144154) MARLIN_HMI: UART1 RX: Writing to file: /PLR[0m
+[0;32mI (144315) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (144315) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (145315) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (145315) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (145519) MARLIN_HMI: UART1 RX:  T:245.63 /245.00 B:70.18 /70.00 C:23.26 /0.00 @:50 B@:17[0m
+[0;32mI (145795) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (146106) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (146315) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (146315) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (147316) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (147316) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (147526) MARLIN_HMI: UART1 RX:  T:245.78 /245.00 B:70.19 /70.00 C:23.27 /0.00 @:47 B@:17[0m
+[0;32mI (148106) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (148949) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (149519) MARLIN_HMI: UART1 RX:  T:246.04 /245.00 B:70.17 /70.00 C:23.23 /0.00 @:43 B@:17[0m
+[0;32mI (150110) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (151520) MARLIN_HMI: UART1 RX:  T:246.30 /245.00 B:70.17 /70.00 C:23.27 /0.00 @:39 B@:16[0m
+[0;32mI (151979) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (152105) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (152758) MARLIN_HMI: UART1 RX: X:10.00 Y:10.00 Z:20.00 E:6.29 Count A:1600B:0 Z:30240[0m
+[0;32mI (152888) MARLIN_HMI: UART1 RX: echo:Send M108 to resume[0m
+[0;32mI (152888) MARLIN_HMI: UART1 RX: //action:prompt_end[0m
+[0;32mI (152888) PROMPT: Hiding pause popup[0m
+[0;32mI (152890) MARLIN_HMI: UART1 RX: //action:prompt_begin Nozzle Parked[0m
+[0;32mI (152896) PROMPT: Got prompt begin: //action:prompt_begin Nozzle Parked[0m
+[0;32mI (152903) MARLIN_HMI: UART1 RX: //action:prompt_button Continue[0m
+[0;32mI (152909) MARLIN_HMI: UART1 RX: //action:prompt_show[0m
+[0;32mI (153519) MARLIN_HMI: UART1 RX:  T:246.25 /245.00 B:70.15 /70.00 C:23.30 /0.00 @:41 B@:17[0m
+[0;32mI (154106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (154316) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (154316) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (155295) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (155317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (155317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (155519) MARLIN_HMI: UART1 RX:  T:245.96 /245.00 B:70.16 /70.00 C:23.27 /0.00 @:45 B@:15[0m
+[0;32mI (156106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (156317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (156317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (157208) PAUSE: Pause/Resume triggered (code=7), state=1[0m
+[0;32mI (157208) MARLIN_HMI: UART1 TX: M108[0m
+[0;32mI (157209) MARLIN_HMI: UART1 TX: M24[0m
+[0;32mI (157317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (157317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (157519) MARLIN_HMI: UART1 RX:  T:245.91 /245.00 B:70.09 /70.00 C:23.30 /0.00 @:45 B@:17[0m
+[0;32mI (158105) MARLIN_HMI: UART1 RX: echo:busy: processing[0m
+[0;32mI (158317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (158317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (158344) MARLIN_HMI: UART1 RX: //action:prompt_end[0m
+[0;32mI (158444) MARLIN_HMI: UART1 RX: //action:prompt_begin Paused[0m
+[0;32mI (158475) PROMPT: Got prompt begin: //action:prompt_begin Paused[0m
+[0;32mI (158475) PROMPT: Showing pause popup[0m
+[0;32mI (158475) MARLIN_HMI: UART1 RX: //action:prompt_button PurgeMore[0m
+[0;32mI (158479) MARLIN_HMI: UART1 RX: //action:prompt_button Continue[0m
+[0;32mI (158484) MARLIN_HMI: UART1 RX: //action:prompt_show[0m
+[0;32mI (158509) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (159317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (159317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (159519) MARLIN_HMI: UART1 RX:  T:245.91 /245.00 B:70.07 /70.00 C:23.33 /0.00 @:43 B@:17[0m
+[0;32mI (160106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (160317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (160317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (161317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (161317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (161526) MARLIN_HMI: UART1 RX:  T:245.60 /245.00 B:70.04 /70.00 C:23.40 /0.00 @:47 B@:18[0m
+[0;32mI (161767) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (162106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (162317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (162317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (163317) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (163317) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (163518) MARLIN_HMI: UART1 RX:  T:245.63 /245.00 B:70.04 /70.00 C:23.38 /0.00 @:45 B@:17[0m
+[0;32mI (164106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (164318) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (164318) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (164863) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (165319) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (165319) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (165518) MARLIN_HMI: UART1 RX:  T:245.65 /245.00 B:70.00 /70.00 C:23.32 /0.00 @:43 B@:18[0m
+[0;32mI (166106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (166320) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (166320) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (167321) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (167321) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (167518) MARLIN_HMI: UART1 RX:  T:245.83 /245.00 B:69.96 /70.00 C:23.26 /0.00 @:40 B@:19[0m
+[0;32mI (168002) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (168106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (168321) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (168321) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (169322) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (169322) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (169526) MARLIN_HMI: UART1 RX:  T:245.70 /245.00 B:69.96 /70.00 C:23.27 /0.00 @:42 B@:18[0m
+[0;32mI (170106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (170322) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (170322) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (171089) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (171322) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (171322) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (171527) MARLIN_HMI: UART1 RX:  T:245.55 /245.00 B:69.96 /70.00 C:23.22 /0.00 @:44 B@:18[0m
+[0;32mI (172107) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (172322) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (172322) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (173322) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (173322) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (173518) MARLIN_HMI: UART1 RX:  T:245.55 /245.00 B:69.95 /70.00 C:23.18 /0.00 @:43 B@:18[0m
+[0;32mI (174106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (174297) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (174322) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (174322) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (175323) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (175323) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (175518) MARLIN_HMI: UART1 RX:  T:245.65 /245.00 B:69.95 /70.00 C:23.10 /0.00 @:40 B@:18[0m
+[0;32mI (176113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (176324) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (176324) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (177324) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (177324) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (177499) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (177518) MARLIN_HMI: UART1 RX:  T:245.47 /245.00 B:69.92 /70.00 C:23.07 /0.00 @:43 B@:19[0m
+[0;32mI (178106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (178324) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (178324) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (179324) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (179324) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (179526) MARLIN_HMI: UART1 RX:  T:245.34 /245.00 B:69.95 /70.00 C:23.15 /0.00 @:44 B@:18[0m
+[0;32mI (180106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (180324) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (180324) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (180730) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (181324) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (181324) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (181518) MARLIN_HMI: UART1 RX:  T:245.44 /245.00 B:69.93 /70.00 C:23.18 /0.00 @:42 B@:19[0m
+[0;32mI (182106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (182325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (182325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (183325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (183325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (183518) MARLIN_HMI: UART1 RX:  T:245.34 /245.00 B:69.93 /70.00 C:23.27 /0.00 @:43 B@:19[0m
+[0;32mI (183837) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (184114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (184325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (184325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (185325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (185325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (185524) MARLIN_HMI: UART1 RX:  T:245.21 /245.00 B:69.96 /70.00 C:23.29 /0.00 @:44 B@:18[0m
+[0;32mI (186106) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (186325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (186325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (187058) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (187325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (187325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (187525) MARLIN_HMI: UART1 RX:  T:245.26 /245.00 B:69.98 /70.00 C:23.26 /0.00 @:42 B@:18[0m
+[0;32mI (188105) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (188325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (188325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (189325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (189325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (189525) MARLIN_HMI: UART1 RX:  T:245.26 /245.00 B:70.00 /70.00 C:23.23 /0.00 @:42 B@:17[0m
+[0;32mI (190085) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (190105) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (190325) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (190325) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (191326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (191326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (191525) MARLIN_HMI: UART1 RX:  T:245.26 /245.00 B:69.97 /70.00 C:23.16 /0.00 @:41 B@:19[0m
+[0;32mI (192115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (192326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (192326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (193117) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (193326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (193326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (193525) MARLIN_HMI: UART1 RX:  T:245.36 /245.00 B:70.01 /70.00 C:23.17 /0.00 @:39 B@:17[0m
+[0;32mI (194115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (194326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (194326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (195326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (195326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (195525) MARLIN_HMI: UART1 RX:  T:245.23 /245.00 B:70.02 /70.00 C:23.15 /0.00 @:41 B@:17[0m
+[0;32mI (196115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (196153) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (196326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (196326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (197326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (197326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (197523) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.03 /70.00 C:23.16 /0.00 @:43 B@:17[0m
+[0;32mI (198115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (198326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (198326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (199194) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (199326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (199326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (199522) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.02 /70.00 C:23.18 /0.00 @:44 B@:17[0m
+[0;32mI (200115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (200326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (200326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (201326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (201326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (201520) MARLIN_HMI: UART1 RX:  T:245.21 /245.00 B:70.03 /70.00 C:23.10 /0.00 @:40 B@:17[0m
+[0;32mI (202115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (202216) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (202326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (202326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (203326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (203326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (203526) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.01 /70.00 C:23.11 /0.00 @:42 B@:17[0m
+[0;32mI (204115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (204326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (204326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (205233) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (205326) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (205326) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (205520) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.99 /70.00 C:23.12 /0.00 @:43 B@:18[0m
+[0;32mI (206125) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (206327) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (206327) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (207328) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (207328) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (207520) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.98 /70.00 C:23.16 /0.00 @:43 B@:18[0m
+[0;32mI (208115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (208252) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (208329) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (208329) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (209329) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (209329) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (209520) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.95 /70.00 C:23.08 /0.00 @:43 B@:19[0m
+[0;32mI (210115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (210329) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (210329) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (211256) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (211329) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (211329) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (211520) MARLIN_HMI: UART1 RX:  T:245.13 /245.00 B:69.96 /70.00 C:23.10 /0.00 @:41 B@:19[0m
+[0;32mI (212115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (212329) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (212329) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (213329) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (213329) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (213520) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.96 /70.00 C:23.02 /0.00 @:42 B@:18[0m
+[0;32mI (214115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (214329) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (214329) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (214594) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (215330) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (215330) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (215525) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.98 /70.00 C:23.05 /0.00 @:43 B@:18[0m
+[0;32mI (216115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (216331) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (216331) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (217332) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (217332) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (217525) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.99 /70.00 C:23.10 /0.00 @:42 B@:18[0m
+[0;32mI (217798) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (218115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (218332) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (218332) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (219332) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (219332) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (219520) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.04 /70.00 C:23.14 /0.00 @:44 B@:16[0m
+[0;32mI (220115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (220332) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (220332) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (221028) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (221333) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (221333) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (221525) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.03 /70.00 C:23.09 /0.00 @:42 B@:17[0m
+[0;32mI (222115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (222333) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (222333) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (223333) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (223333) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (223520) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.05 /70.00 C:23.09 /0.00 @:42 B@:16[0m
+[0;32mI (224115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (224205) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (224333) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (224333) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (225333) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (225333) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (225520) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.00 /70.00 C:23.09 /0.00 @:43 B@:18[0m
+[0;32mI (226115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (226334) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (226334) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (227334) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (227334) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (227513) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (227526) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.99 /70.00 C:23.07 /0.00 @:42 B@:18[0m
+[0;32mI (228115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (228334) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (228334) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (229334) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (229334) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (229529) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.94 /70.00 C:23.09 /0.00 @:43 B@:20[0m
+[0;32mI (230115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (230334) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (230334) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (230715) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (231335) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (231335) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (231525) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.98 /70.00 C:23.07 /0.00 @:42 B@:18[0m
+[0;32mI (232115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (232336) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (232336) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (233337) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (233337) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (233525) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.95 /70.00 C:23.01 /0.00 @:42 B@:19[0m
+[0;32mI (233740) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (234115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (234338) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (234338) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (235338) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (235338) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (235519) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.98 /70.00 C:23.08 /0.00 @:42 B@:18[0m
+[0;32mI (236115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (236338) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (236338) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (236869) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (237339) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (237339) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (237525) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:69.96 /70.00 C:23.05 /0.00 @:44 B@:18[0m
+[0;32mI (238115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (238339) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (238339) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (239340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (239340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (239525) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.99 /70.00 C:23.03 /0.00 @:42 B@:17[0m
+[0;32mI (240021) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (240115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (240340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (240340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (241340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (241340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (241529) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:22.98 /0.00 @:43 B@:17[0m
+[0;32mI (242115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (242340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (242340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (243112) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (243340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (243340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (243526) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:22.94 /0.00 @:42 B@:17[0m
+[0;32mI (244115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (244340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (244340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (245340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (245340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (245519) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.01 /70.00 C:22.91 /0.00 @:44 B@:17[0m
+[0;32mI (246121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (246155) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (246340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (246340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (247340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (247340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (247525) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.03 /70.00 C:22.95 /0.00 @:43 B@:16[0m
+[0;32mI (248115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (248340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (248340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (249208) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (249340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (249340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (249521) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.04 /70.00 C:22.92 /0.00 @:41 B@:16[0m
+[0;32mI (250115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (250340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (250340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (251340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (251340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (251519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.04 /70.00 C:22.96 /0.00 @:42 B@:16[0m
+[0;32mI (252121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (252258) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (252340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (252340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (253340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (253340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (253519) MARLIN_HMI: UART1 RX:  T:245.13 /245.00 B:70.01 /70.00 C:23.09 /0.00 @:40 B@:17[0m
+[0;32mI (254115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (254340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (254340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (255340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (255340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (255525) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:23.09 /0.00 @:43 B@:17[0m
+[0;32mI (255532) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (256115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (256340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (256340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (257340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (257340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (257525) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:23.15 /0.00 @:43 B@:17[0m
+[0;32mI (258114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (258340) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (258340) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (258715) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (258739) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (259035) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (259226) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (259314) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (259341) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (259341) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (259524) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:23.04 /0.00 @:42 B@:17[0m
+[0;32mI (260114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (260342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (260342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (261342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (261342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (261519) MARLIN_HMI: UART1 RX:  T:244.90 /245.00 B:70.02 /70.00 C:23.00 /0.00 @:44 B@:17[0m
+[0;32mI (262088) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (262114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (262342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (262342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (263342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (263342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (263519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.03 /70.00 C:23.02 /0.00 @:42 B@:16[0m
+[0;32mI (264114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (264342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (264342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (265103) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (265342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (265342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (265519) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.99 /70.00 C:23.00 /0.00 @:43 B@:17[0m
+[0;32mI (266115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (266342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (266342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (267342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (267342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (267525) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.97 /70.00 C:22.94 /0.00 @:42 B@:18[0m
+[0;32mI (268114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (268131) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (268342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (268342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (269342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (269342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (269519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.93 /70.00 C:22.91 /0.00 @:42 B@:19[0m
+[0;32mI (270114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (270342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (270342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (271158) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (271342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (271342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (271519) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.95 /70.00 C:22.88 /0.00 @:43 B@:18[0m
+[0;32mI (272114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (272342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (272342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (273342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (273342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (273483) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (273502) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (273532) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.95 /70.00 C:22.87 /0.00 @:41 B@:18[0m
+[0;32mI (273993) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (274082) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (274114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (274342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (274342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (274392) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (275342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (275342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (275519) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:69.99 /70.00 C:22.93 /0.00 @:43 B@:16[0m
+[0;32mI (276121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (276342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (276342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (277342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (277342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (277519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:22.94 /0.00 @:42 B@:16[0m
+[0;32mI (277804) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (278121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (278342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (278342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (279342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (279342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (279519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:22.99 /0.00 @:42 B@:16[0m
+[0;32mI (280114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (280342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (280342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (280889) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (281342) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (281342) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (281524) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.04 /70.00 C:22.95 /0.00 @:41 B@:16[0m
+[0;32mI (282114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (282343) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (282343) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (283344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (283344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (283524) MARLIN_HMI: UART1 RX:  T:244.87 /245.00 B:70.05 /70.00 C:22.99 /0.00 @:44 B@:16[0m
+[0;32mI (284018) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (284114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (284344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (284344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (285344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (285344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (285519) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.05 /70.00 C:22.95 /0.00 @:42 B@:16[0m
+[0;32mI (286114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (286344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (286344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (287149) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (287344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (287344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (287524) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.03 /70.00 C:22.95 /0.00 @:43 B@:17[0m
+[0;32mI (288114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (288344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (288344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (289344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (289344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (289527) MARLIN_HMI: UART1 RX:  T:244.87 /245.00 B:70.02 /70.00 C:23.05 /0.00 @:44 B@:17[0m
+[0;32mI (290114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (290282) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (290344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (290344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (291344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (291344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (291524) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.02 /70.00 C:22.91 /0.00 @:40 B@:17[0m
+[0;32mI (292114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (292344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (292344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (293320) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (293344) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (293344) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (293526) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:22.88 /0.00 @:43 B@:17[0m
+[0;32mI (294114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (294345) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (294345) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (295346) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (295346) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (295519) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.00 /70.00 C:22.93 /0.00 @:43 B@:17[0m
+[0;32mI (295890) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (295902) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (296114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (296347) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (296347) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (296402) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (296488) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (296498) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (297347) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (297347) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (297519) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:23.00 /0.00 @:43 B@:17[0m
+[0;32mI (298121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (298347) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (298347) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (299348) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (299348) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (299519) MARLIN_HMI: UART1 RX:  T:244.87 /245.00 B:70.02 /70.00 C:22.98 /0.00 @:44 B@:16[0m
+[0;32mI (299621) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (300121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (300349) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (300349) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (301349) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (301349) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (301519) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.02 /70.00 C:22.91 /0.00 @:42 B@:16[0m
+[0;32mI (302121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (302349) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (302349) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (302882) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (303350) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (303350) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (303519) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:22.95 /0.00 @:43 B@:17[0m
+[0;32mI (304119) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (304318) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (304351) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (304351) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (304418) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (304829) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (304861) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (305351) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (305351) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (305521) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:22.91 /0.00 @:43 B@:16[0m
+[0;32mI (305637) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (305737) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (306083) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (306183) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (306206) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (306226) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (306351) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (306351) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (307236) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (307351) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (307351) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (307526) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.00 /70.00 C:22.95 /0.00 @:41 B@:17[0m
+[0;32mI (308114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (308351) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (308351) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (309352) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (309352) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (309524) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.99 /70.00 C:22.96 /0.00 @:43 B@:17[0m
+[0;32mI (310114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (310353) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (310353) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (310609) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (311354) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (311354) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (311524) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.00 /70.00 C:23.03 /0.00 @:43 B@:17[0m
+[0;32mI (312114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (312354) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (312354) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (313354) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (313354) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (313524) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:23.02 /0.00 @:42 B@:17[0m
+[0;32mI (313826) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (314114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (314354) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (314354) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (315354) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (315354) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (315518) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.03 /70.00 C:23.04 /0.00 @:43 B@:16[0m
+[0;32mI (316114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (316354) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (316354) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (316995) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (317354) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (317354) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (317524) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.04 /70.00 C:22.98 /0.00 @:43 B@:16[0m
+[0;32mI (318114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (318355) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (318355) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (319356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (319356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (319518) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.07 /70.00 C:22.99 /0.00 @:43 B@:15[0m
+[0;32mI (320038) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (320114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (320356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (320356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (321356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (321356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (321518) MARLIN_HMI: UART1 RX:  T:244.90 /245.00 B:70.08 /70.00 C:22.99 /0.00 @:44 B@:14[0m
+[0;32mI (322120) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (322356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (322356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (323107) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (323356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (323356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (323518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.06 /70.00 C:22.89 /0.00 @:42 B@:15[0m
+[0;32mI (324114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (324356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (324356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (325356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (325356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (325518) MARLIN_HMI: UART1 RX:  T:245.16 /245.00 B:70.05 /70.00 C:22.90 /0.00 @:40 B@:16[0m
+[0;32mI (326120) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (326124) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (326356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (326356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (327356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (327356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (327518) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:22.86 /0.00 @:43 B@:17[0m
+[0;32mI (328120) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (328356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (328356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (329171) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (329356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (329356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (329518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.05 /70.00 C:22.89 /0.00 @:42 B@:15[0m
+[0;32mI (330114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (330356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (330356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (331356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (331356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (331522) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.04 /70.00 C:22.92 /0.00 @:41 B@:15[0m
+[0;32mI (332113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (332223) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (332356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (332356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (333356) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (333356) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (333518) MARLIN_HMI: UART1 RX:  T:244.90 /245.00 B:70.02 /70.00 C:22.87 /0.00 @:44 B@:16[0m
+[0;32mI (334113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (334357) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (334357) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (335357) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (335357) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (335523) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:22.85 /0.00 @:43 B@:17[0m
+[0;32mI (335527) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (336113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (336357) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (336357) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (337357) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (337357) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (337518) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.98 /70.00 C:22.90 /0.00 @:42 B@:17[0m
+[0;32mI (338113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (338357) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (338357) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (338603) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (339357) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (339357) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (339523) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.99 /70.00 C:22.91 /0.00 @:43 B@:16[0m
+[0;32mI (340113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (340358) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (340358) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (341358) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (341358) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (341523) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.99 /70.00 C:22.93 /0.00 @:42 B@:17[0m
+[0;32mI (341814) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (342113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (342358) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (342358) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (343358) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (343358) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (343523) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:69.97 /70.00 C:22.94 /0.00 @:44 B@:17[0m
+[0;32mI (344113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (344358) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (344358) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (345022) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (345358) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (345358) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (345523) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:22.88 /0.00 @:42 B@:16[0m
+[0;32mI (346113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (346359) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (346359) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (347359) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (347359) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (347518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.03 /70.00 C:22.88 /0.00 @:42 B@:15[0m
+[0;32mI (348113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (348130) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (348359) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (348359) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (349359) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (349359) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (349518) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:22.82 /0.00 @:43 B@:16[0m
+[0;32mI (350113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (350359) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (350359) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (351222) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (351359) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (351359) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (351524) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.06 /70.00 C:22.84 /0.00 @:42 B@:15[0m
+[0;32mI (352113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (352359) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (352359) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (353360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (353360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (353518) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.05 /70.00 C:22.83 /0.00 @:42 B@:15[0m
+[0;32mI (354113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (354360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (354360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (354401) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (355360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (355360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (355523) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.06 /70.00 C:22.83 /0.00 @:42 B@:15[0m
+[0;32mI (356113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (356360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (356360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (357360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (357360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (357523) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.03 /70.00 C:22.78 /0.00 @:42 B@:16[0m
+[0;32mI (357826) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (358113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (358360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (358360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (359360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (359360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (359518) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.02 /70.00 C:22.87 /0.00 @:43 B@:16[0m
+[0;32mI (360113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (360360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (360360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (361008) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (361360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (361360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (361518) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:22.91 /0.00 @:43 B@:17[0m
+[0;32mI (362121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (362360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (362360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (363360) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (363360) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (363523) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.97 /70.00 C:22.88 /0.00 @:43 B@:17[0m
+[0;32mI (364062) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (364113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (364361) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (364361) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (365362) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (365362) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (365518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.94 /70.00 C:22.86 /0.00 @:43 B@:18[0m
+[0;32mI (366113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (366363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (366363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (367097) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (367363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (367363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (367522) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:69.96 /70.00 C:22.91 /0.00 @:41 B@:17[0m
+[0;32mI (368113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (368363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (368363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (369363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (369363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (369518) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.99 /70.00 C:22.86 /0.00 @:42 B@:16[0m
+[0;32mI (370113) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (370120) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (370363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (370363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (370447) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (370547) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (370958) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (370981) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (371363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (371363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (371521) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:69.99 /70.00 C:22.88 /0.00 @:41 B@:16[0m
+[0;32mI (372117) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (372363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (372363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (373311) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (373363) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (373363) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (373527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.97 /70.00 C:22.84 /0.00 @:43 B@:17[0m
+[0;32mI (374116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (374364) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (374364) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (375364) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (375364) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (375526) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.98 /70.00 C:22.91 /0.00 @:42 B@:17[0m
+[0;32mI (375587) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (375667) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (376092) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (376113) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (376143) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (376364) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (376364) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (376728) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (377364) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (377364) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (377521) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.99 /70.00 C:22.92 /0.00 @:42 B@:17[0m
+[0;32mI (378118) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (378365) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (378365) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (379366) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (379366) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (379521) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.99 /70.00 C:22.90 /0.00 @:42 B@:17[0m
+[0;32mI (379828) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (380116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (380366) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (380366) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (381366) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (381366) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (381520) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.01 /70.00 C:22.85 /0.00 @:43 B@:16[0m
+[0;32mI (382116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (382366) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (382366) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (383031) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (383366) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (383366) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (383526) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.06 /70.00 C:22.86 /0.00 @:42 B@:15[0m
+[0;32mI (384116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (384367) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (384367) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (385367) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (385367) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (385520) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.06 /70.00 C:22.86 /0.00 @:41 B@:15[0m
+[0;32mI (386122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (386126) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (386367) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (386367) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (387367) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (387367) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (387520) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.05 /70.00 C:22.81 /0.00 @:44 B@:16[0m
+[0;32mI (388122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (388367) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (388367) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (389287) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (389368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (389368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (389520) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:22.81 /0.00 @:42 B@:17[0m
+[0;32mI (390116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (390368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (390368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (391368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (391368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (391526) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:22.83 /0.00 @:42 B@:17[0m
+[0;32mI (392116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (392368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (392368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (392709) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (393368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (393368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (393526) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:22.82 /0.00 @:42 B@:16[0m
+[0;32mI (394116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (394368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (394368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (395368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (395368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (395520) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.97 /70.00 C:22.88 /0.00 @:43 B@:18[0m
+[0;32mI (395814) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (396122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (396368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (396368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (397368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (397368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (397520) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.02 /70.00 C:22.91 /0.00 @:43 B@:16[0m
+[0;32mI (398116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (398368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (398368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (398962) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (399368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (399368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (399520) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.96 /70.00 C:22.93 /0.00 @:43 B@:18[0m
+[0;32mI (400116) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (400368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (400368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (401368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (401368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (401526) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.98 /70.00 C:22.96 /0.00 @:42 B@:17[0m
+[0;32mI (402014) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (402124) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (402368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (402368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (403368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (403368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (403520) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.97 /70.00 C:22.97 /0.00 @:43 B@:18[0m
+[0;32mI (404115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (404368) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (404368) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (405069) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (405369) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (405369) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (405520) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.00 /70.00 C:22.96 /0.00 @:42 B@:17[0m
+[0;32mI (406115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (406370) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (406370) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (407370) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (407370) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (407520) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.99 /70.00 C:22.98 /0.00 @:42 B@:17[0m
+[0;32mI (408115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (408117) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (408370) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (408370) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (409370) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (409370) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (409525) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.03 /70.00 C:23.03 /0.00 @:43 B@:16[0m
+[0;32mI (410115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (410370) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (410370) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (411286) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (411370) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (411370) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (411525) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:23.00 /0.00 @:43 B@:17[0m
+[0;32mI (412115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (412370) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (412370) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (413371) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (413371) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (413527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.03 /70.00 C:22.99 /0.00 @:42 B@:16[0m
+[0;32mI (414118) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (414371) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (414371) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (414603) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (415348) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (415348) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (415371) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (415371) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (415529) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.99 /70.00 C:22.98 /0.00 @:43 B@:18[0m
+[0;32mI (415850) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (415950) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (416115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (416371) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (416371) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (417372) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (417372) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (417520) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.98 /70.00 C:22.93 /0.00 @:41 B@:18[0m
+[0;32mI (417881) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (418115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (418372) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (418372) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (419372) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (419372) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (419520) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:69.98 /70.00 C:22.91 /0.00 @:44 B@:18[0m
+[0;32mI (420117) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (420372) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (420372) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (421039) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (421372) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (421372) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (421527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.97 /70.00 C:22.90 /0.00 @:42 B@:18[0m
+[0;32mI (422115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (422373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (422373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (423373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (423373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (423520) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.98 /70.00 C:22.80 /0.00 @:43 B@:18[0m
+[0;32mI (424081) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (424122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (424373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (424373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (425373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (425373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (425520) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.99 /70.00 C:22.87 /0.00 @:42 B@:17[0m
+[0;32mI (426122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (426373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (426373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (427104) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (427373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (427373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (427520) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.98 /70.00 C:22.83 /0.00 @:43 B@:18[0m
+[0;32mI (428115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (428373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (428373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (429373) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (429373) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (429520) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:22.77 /0.00 @:43 B@:17[0m
+[0;32mI (430115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (430261) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (430374) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (430374) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (431374) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (431374) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (431520) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.97 /70.00 C:22.90 /0.00 @:42 B@:18[0m
+[0;32mI (432122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (432374) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (432374) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (433374) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (433374) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (433520) MARLIN_HMI: UART1 RX:  T:244.84 /245.00 B:70.02 /70.00 C:22.95 /0.00 @:45 B@:16[0m
+[0;32mI (433538) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (434115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (434374) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (434374) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (435374) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (435374) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (435520) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:22.93 /0.00 @:42 B@:16[0m
+[0;32mI (436118) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (436374) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (436374) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (436576) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (437375) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (437375) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (437528) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.04 /70.00 C:22.94 /0.00 @:42 B@:15[0m
+[0;32mI (438115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (438375) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (438375) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (439375) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (439375) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (439525) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.02 /70.00 C:22.95 /0.00 @:43 B@:17[0m
+[0;32mI (439608) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (440115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (440375) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (440375) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (441375) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (441375) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (441526) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.04 /70.00 C:22.92 /0.00 @:43 B@:16[0m
+[0;32mI (442115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (442375) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (442375) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (442861) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (443376) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (443376) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (443525) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:22.84 /0.00 @:42 B@:16[0m
+[0;32mI (444124) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (444376) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (444376) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (445376) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (445376) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (445520) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.01 /70.00 C:22.90 /0.00 @:41 B@:16[0m
+[0;32mI (445991) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (446118) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (446376) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (446376) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (447376) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (447376) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (447520) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.00 /70.00 C:22.86 /0.00 @:42 B@:16[0m
+[0;32mI (448121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (448376) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (448376) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (449071) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (449377) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (449377) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (449520) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.95 /70.00 C:22.89 /0.00 @:43 B@:18[0m
+[0;32mI (450115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (450378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (450378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (451378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (451378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (451520) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.98 /70.00 C:22.88 /0.00 @:42 B@:17[0m
+[0;32mI (452115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (452129) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (452378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (452378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (453378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (453378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (453529) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:69.98 /70.00 C:22.84 /0.00 @:44 B@:17[0m
+[0;32mI (454115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (454378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (454378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (455206) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (455378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (455378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (455519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.95 /70.00 C:22.92 /0.00 @:43 B@:18[0m
+[0;32mI (456115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (456378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (456378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (457378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (457378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (457519) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.00 /70.00 C:22.94 /0.00 @:41 B@:16[0m
+[0;32mI (458115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (458248) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (458378) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (458378) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (459379) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (459379) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (459519) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.02 /70.00 C:22.88 /0.00 @:43 B@:16[0m
+[0;32mI (460115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (460379) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (460379) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (461379) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (461379) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (461525) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.02 /70.00 C:22.88 /0.00 @:43 B@:16[0m
+[0;32mI (461564) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (462124) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (462379) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (462379) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (463379) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (463379) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (463524) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.00 /70.00 C:22.86 /0.00 @:42 B@:17[0m
+[0;32mI (464115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (464379) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (464379) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (464898) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (465379) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (465379) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (465525) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.02 /70.00 C:22.90 /0.00 @:42 B@:16[0m
+[0;32mI (466115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (466380) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (466380) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (467381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (467381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (467525) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.03 /70.00 C:22.91 /0.00 @:44 B@:16[0m
+[0;32mI (467991) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (468115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (468381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (468381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (469381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (469381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (469519) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.02 /70.00 C:22.97 /0.00 @:41 B@:17[0m
+[0;32mI (470115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (470381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (470381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (471246) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (471381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (471381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (471519) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:22.95 /0.00 @:42 B@:17[0m
+[0;32mI (472115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (472381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (472381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (473381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (473381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (473519) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.03 /70.00 C:22.89 /0.00 @:43 B@:16[0m
+[0;32mI (474114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (474381) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (474381) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (474551) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (475382) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (475382) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (475519) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.02 /70.00 C:22.95 /0.00 @:42 B@:16[0m
+[0;32mI (476114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (476382) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (476382) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (477383) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (477383) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (477524) MARLIN_HMI: UART1 RX:  T:245.16 /245.00 B:70.01 /70.00 C:22.88 /0.00 @:40 B@:17[0m
+[0;32mI (477581) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (478114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (478383) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (478383) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (479383) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (479383) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (479523) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:22.91 /0.00 @:43 B@:17[0m
+[0;32mI (480119) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (480383) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (480383) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (480862) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (481384) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (481384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (481529) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:22.86 /0.00 @:42 B@:16[0m
+[0;32mI (482119) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (482384) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (482384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (483384) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (483384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (483529) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:22.81 /0.00 @:43 B@:17[0m
+[0;32mI (483983) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (484114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (484384) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (484384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (485384) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (485384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (485519) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:22.83 /0.00 @:43 B@:16[0m
+[0;32mI (486117) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (486384) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (486384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (487048) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (487384) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (487384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (487524) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.01 /70.00 C:22.81 /0.00 @:41 B@:17[0m
+[0;32mI (488114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (488385) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (488385) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (489386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (489386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (489519) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:22.83 /0.00 @:43 B@:16[0m
+[0;32mI (490115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (490117) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (490386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (490386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (491386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (491386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (491525) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:22.84 /0.00 @:43 B@:17[0m
+[0;32mI (492124) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (492386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (492386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (493188) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (493386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (493386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (493519) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.00 /70.00 C:22.85 /0.00 @:41 B@:17[0m
+[0;32mI (494114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (494386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (494386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (495386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (495386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (495522) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.99 /70.00 C:22.90 /0.00 @:43 B@:17[0m
+[0;32mI (496114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (496386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (496386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (496417) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (497386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (497386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (497524) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.00 /70.00 C:22.89 /0.00 @:44 B@:17[0m
+[0;32mI (498124) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (498386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (498386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (499386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (499386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (499519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:22.95 /0.00 @:42 B@:17[0m
+[0;32mI (499639) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (500114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (500386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (500386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (501386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (501386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (501519) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:22.93 /0.00 @:42 B@:16[0m
+[0;32mI (502114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (502386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (502386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (502897) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (503386) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (503386) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (503524) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.99 /70.00 C:22.87 /0.00 @:42 B@:17[0m
+[0;32mI (504114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (504387) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (504387) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (505104) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (505169) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (505388) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (505388) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (505519) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.98 /70.00 C:22.80 /0.00 @:42 B@:18[0m
+[0;32mI (505649) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (505749) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (506058) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (506122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (506388) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (506388) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (507389) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (507389) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (507519) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.01 /70.00 C:22.89 /0.00 @:42 B@:16[0m
+[0;32mI (508114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (508389) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (508389) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (509273) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (509389) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (509389) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (509519) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.00 /70.00 C:22.85 /0.00 @:42 B@:16[0m
+[0;32mI (510114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (510389) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (510389) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (511390) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (511390) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (511526) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.03 /70.00 C:22.87 /0.00 @:42 B@:16[0m
+[0;32mI (512122) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (512304) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (512391) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (512391) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (513392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (513392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (513519) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.02 /70.00 C:22.81 /0.00 @:43 B@:16[0m
+[0;32mI (514114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (514392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (514392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (515392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (515392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (515524) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.06 /70.00 C:22.90 /0.00 @:42 B@:15[0m
+[0;32mI (515699) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (516118) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (516392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (516392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (517392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (517392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (517519) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.04 /70.00 C:22.82 /0.00 @:42 B@:16[0m
+[0;32mI (518114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (518392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (518392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (518864) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (519392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (519392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (519524) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.06 /70.00 C:22.84 /0.00 @:44 B@:15[0m
+[0;32mI (520114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (520392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (520392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (521392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (521392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (521524) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:22.75 /0.00 @:42 B@:17[0m
+[0;32mI (522008) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (522114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (522392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (522392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (523392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (523392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (523519) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.03 /70.00 C:22.79 /0.00 @:44 B@:16[0m
+[0;32mI (524115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (524392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (524392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (525125) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (525392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (525392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (525519) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.98 /70.00 C:22.81 /0.00 @:43 B@:18[0m
+[0;32mI (526115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (526392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (526392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (527392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (527392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (527518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:22.92 /0.00 @:42 B@:17[0m
+[0;32mI (528115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (528301) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (528392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (528392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (529392) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (529392) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (529525) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:69.96 /70.00 C:22.89 /0.00 @:44 B@:18[0m
+[0;32mI (530123) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (530393) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (530393) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (531393) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (531393) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (531518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:22.90 /0.00 @:42 B@:16[0m
+[0;32mI (531725) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (532115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (532393) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (532393) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (533393) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (533393) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (533518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.98 /70.00 C:22.85 /0.00 @:42 B@:17[0m
+[0;32mI (534115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (534393) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (534393) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (534896) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (535393) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (535393) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (535525) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.00 /70.00 C:22.87 /0.00 @:41 B@:16[0m
+[0;32mI (536115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (536394) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (536394) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (537395) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (537395) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (537525) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.01 /70.00 C:22.84 /0.00 @:41 B@:16[0m
+[0;32mI (538037) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (538115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (538395) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (538395) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (539396) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (539396) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (539518) MARLIN_HMI: UART1 RX:  T:244.90 /245.00 B:70.02 /70.00 C:22.80 /0.00 @:44 B@:16[0m
+[0;32mI (540115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (540396) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (540396) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (541057) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (541397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (541397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (541518) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.97 /70.00 C:22.82 /0.00 @:41 B@:18[0m
+[0;32mI (542115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (542397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (542397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (543397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (543397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (543518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.98 /70.00 C:22.88 /0.00 @:42 B@:17[0m
+[0;32mI (544115) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (544145) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (544397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (544397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (545397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (545397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (545518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.01 /70.00 C:22.86 /0.00 @:42 B@:16[0m
+[0;32mI (546114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (546397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (546397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (547289) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (547397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (547397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (547524) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.02 /70.00 C:22.89 /0.00 @:43 B@:15[0m
+[0;32mI (548114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (548397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (548397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (549397) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (549397) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (549524) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.00 /70.00 C:22.79 /0.00 @:43 B@:17[0m
+[0;32mI (550114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (550398) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (550398) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (550572) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (551398) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (551398) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (551524) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.02 /70.00 C:22.84 /0.00 @:43 B@:15[0m
+[0;32mI (552114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (552398) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (552398) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (553398) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (553398) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (553524) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.01 /70.00 C:22.80 /0.00 @:42 B@:16[0m
+[0;32mI (553718) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (554114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (554398) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (554398) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (555047) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (555147) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (555398) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (555398) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (555520) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.05 /70.00 C:22.81 /0.00 @:42 B@:14[0m
+[0;32mI (555662) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (555762) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (555776) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (555777) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (556114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (556364) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (556364) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (556399) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (556399) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (556814) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (557400) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (557400) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (557518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.03 /70.00 C:22.78 /0.00 @:42 B@:16[0m
+[0;32mI (558114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (558401) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (558401) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (559402) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (559402) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (559524) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.04 /70.00 C:22.84 /0.00 @:42 B@:15[0m
+[0;32mI (559943) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (559998) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (560008) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (560118) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (560402) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (560402) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (560458) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (560558) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (561402) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (561402) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (561518) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.06 /70.00 C:22.81 /0.00 @:43 B@:15[0m
+[0;32mI (562118) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (562402) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (562402) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (562918) MARLIN_HMI: UART1 RX: echo:SD card released[0m
+[0;32mI (562987) MARLIN_HMI: UART1 RX: //action:notification SD Card Removed[0m
+[0;32mI (563283) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (563402) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (563402) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (563437) MARLIN_HMI: UART1 RX: echo:SD card ok[0m
+[0;32mI (563537) MARLIN_HMI: UART1 RX: //action:notification SD Card Inserted[0m
+[0;32mI (563590) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:22.88 /0.00 @:43 B@:16[0m
+[0;32mI (564114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (564403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (564403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (565403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (565403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (565518) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.03 /70.00 C:22.84 /0.00 @:41 B@:15[0m
+[0;32mI (566123) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (566403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (566403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (566584) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (567403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (567403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (567518) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:22.80 /0.00 @:43 B@:16[0m
+[0;32mI (568114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (568403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (568403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (569403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (569403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (569527) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.01 /70.00 C:22.81 /0.00 @:42 B@:16[0m
+[0;32mI (569720) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (570114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (570403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (570403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (571403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (571403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (571527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.99 /70.00 C:22.90 /0.00 @:43 B@:16[0m
+[0;32mI (572114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (572403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (572403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (572868) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (573403) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (573403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (573527) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.02 /70.00 C:22.79 /0.00 @:42 B@:15[0m
+[0;32mI (574114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (574404) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (574404) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (575404) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (575404) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (575527) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.01 /70.00 C:22.86 /0.00 @:44 B@:16[0m
+[0;32mI (576001) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (576114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (576404) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (576404) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (577017) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (577404) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (577404) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (577534) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:22.87 /0.00 @:43 B@:16[0m
+[0;32mI (578114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (578404) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (578404) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (579404) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (579404) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (579527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.96 /70.00 C:22.84 /0.00 @:43 B@:18[0m
+[0;32mI (580073) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (580114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (580404) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (580404) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (581405) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (581405) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (581534) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.97 /70.00 C:22.86 /0.00 @:42 B@:17[0m
+[0;32mI (582114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (582405) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (582405) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (583090) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (583405) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (583405) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (583534) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.94 /70.00 C:22.86 /0.00 @:42 B@:18[0m
+[0;32mI (584114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (584406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (584406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (585406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (585406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (585527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.97 /70.00 C:22.88 /0.00 @:42 B@:17[0m
+[0;32mI (586117) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (586302) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (586406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (586406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (587406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (587406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (587527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:22.89 /0.00 @:42 B@:16[0m
+[0;32mI (588114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (588406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (588406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (589406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (589406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (589527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.01 /70.00 C:22.85 /0.00 @:42 B@:16[0m
+[0;32mI (589733) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (590121) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (590406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (590406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (591406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (591406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (591527) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.97 /70.00 C:22.87 /0.00 @:42 B@:18[0m
+[0;32mI (592117) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (592406) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (592406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (592980) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (593407) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (593407) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (593527) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.95 /70.00 C:22.84 /0.00 @:42 B@:18[0m
+[0;32mI (594123) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (594407) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (594407) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (595407) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (595407) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (595526) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.95 /70.00 C:22.81 /0.00 @:42 B@:18[0m
+[0;32mI (596095) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (596114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (596408) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (596408) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (597409) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (597409) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (597534) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.95 /70.00 C:22.84 /0.00 @:43 B@:18[0m
+[0;32mI (598114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (598409) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (598409) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (599154) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (599409) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (599409) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (599526) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.97 /70.00 C:22.80 /0.00 @:43 B@:17[0m
+[0;32mI (600114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (600409) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (600409) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (601409) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (601409) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (601526) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.99 /70.00 C:22.70 /0.00 @:43 B@:17[0m
+[0;32mI (602114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (602410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (602410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (602414) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (603410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (603410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (603526) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.01 /70.00 C:22.83 /0.00 @:42 B@:16[0m
+[0;32mI (604114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (604410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (604410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (605410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (605410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (605534) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.98 /70.00 C:22.85 /0.00 @:41 B@:18[0m
+[0;32mI (605724) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (606114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (606410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (606410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (607410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (607410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (607526) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.98 /70.00 C:22.88 /0.00 @:41 B@:18[0m
+[0;32mI (608114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (608410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (608410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (608919) MARLIN_HMI: UART1 TX: M114[0m
+[0;32mI (609410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (609410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (609526) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:69.96 /70.00 C:22.78 /0.00 @:41 B@:18[0m
+[0;32mI (610114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (610410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (610410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (611410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (611410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (611526) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:22.80 /0.00 @:43 B@:17[0m
+[0;32mI (612019) MARLIN_HMI: UART1 TX: M27[0m
+[0;32mI (612114) MARLIN_HMI: UART1 RX: echo:busy: paused for user[0m
+[0;32mI (612410) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (612410) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (613411) MARLIN_HMI: UART1 TX: M105[0m
+[0;32mI (613411) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0[0m
+[0;32mI (613534) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.97 /70.00 C:22.77 /0.00 @:43 B@:18[0m

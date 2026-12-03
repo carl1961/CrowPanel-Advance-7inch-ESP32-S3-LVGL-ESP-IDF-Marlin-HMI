@@ -56,6 +56,7 @@ extern "C" void filament_screen_update_temps(float current_t, float target_t);
 extern "C" void ui_report_marlin_status(const char *msg);
 extern "C" void settings_load_from_nvs(void);
 
+
 static bool s_marlin_busy = false;
 static bool s_g34_running = false;
 static bool s_g29_running = false;
@@ -156,6 +157,17 @@ static lv_obj_t *modal_overlay = NULL;
 // ─── Forward declarations ────────────────────────────────────────────────────
 extern "C" void update_clock_labels_timer(lv_timer_t *timer);
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void create_pause_popup(void);
+void show_pause_popup(bool show);
+
+#ifdef __cplusplus
+}
+#endif
+
 
 // ─── Log queue ───────────────────────────────────────────────────────────────
 void log_queue_init(void) {
@@ -180,6 +192,11 @@ void ui_set_print_active(bool active) {
         s_printing = false;
     }
 }
+
+extern "C" bool ui_is_print_active(void) {
+    return s_printing;
+}
+
 
 void ui_update_print_times(uint32_t cur_bytes, uint32_t total_bytes) {
     if (!s_printing || total_bytes == 0) {
@@ -794,8 +811,7 @@ if (line == NULL || line[0] == '\0') return;
         trigger_m500_success_beep();
     }
 }
-	
-	
+
 	// Show PID autotune results on the Settings screen
     if (strstr(line, "PID Autotune") != NULL ||
         strstr(line, "Kp:") != NULL ||
@@ -810,7 +826,18 @@ if (line == NULL || line[0] == '\0') return;
 	if (strstr(line, "Kp:") != NULL || strstr(line, "PID Autotune finished") != NULL) {
 		pid_indicator_done();
 	}
+	
+	// Pause/resume filament change
+	if (strstr(line, "//action:prompt_begin FilamentRunout")) {
+		ESP_LOGI("PROMPT", "Filament runout detected");
+		show_pause_popup(true);
+	}
 
+    
+	if (strstr(line, "//action:prompt_begin Paused")) {
+		show_pause_popup(true);
+	}
+	
     if (strstr(line, "External Reset") != NULL) {
         s_boot_usb_synced = false;
         isPrinting = false;
@@ -1371,7 +1398,7 @@ extern "C" void app_main(void) {
     init_display();
     ESP_LOGI(TAG, "Start LVGL");
 	
-    // 1. Initialize SFM-27 control pin low before display/LVGL/Marlin startup
+    //  Initialize SFM-27 control pin low before display/LVGL/Marlin startup
     sfm27_gpio_init();
     struct tm rtc_time = {};
     if (bm8563_get_time(rtc_handle, &rtc_time) == ESP_OK) {
@@ -1405,9 +1432,13 @@ extern "C" void app_main(void) {
 	
 // UI Init Display Screens
 
-    if (lvgl_port_lock(portMAX_DELAY)) {
-        ui_init();
-		
+if (lvgl_port_lock(portMAX_DELAY)) {
+    ui_init();
+    create_pause_popup();
+    lvgl_port_unlock();
+}
+
+
     // Load saved settings into the HMI labels
     vTaskDelay(pdMS_TO_TICKS(500));
     settings_load_from_nvs();
@@ -1423,8 +1454,8 @@ extern "C" void app_main(void) {
     }
         lv_timer_create(update_clock_labels_timer, 1000, NULL);
         lv_timer_create(update_print_screen_timer, 1000, NULL);
-        lvgl_port_unlock();
-    }
+        
+    
 //  Short boot confirmation chirp on the 5V SFM-27
     sfm27_pulse_ms(SFM27_BOOT_BEEP_MS);
     xTaskCreate(marlin_rx_task, "rx", 4096, NULL, 5, NULL);

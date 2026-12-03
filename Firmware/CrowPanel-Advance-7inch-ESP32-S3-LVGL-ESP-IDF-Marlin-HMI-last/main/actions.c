@@ -22,7 +22,11 @@
 
 extern void send_gcode(const char *cmd);
 extern void jog_screen_set_status(const char *msg);
+extern void pid_indicator_done(void);
 
+static lv_obj_t *pid_indicator = NULL;
+static lv_timer_t *pid_blink_timer = NULL;
+static bool pid_running = false;
 static lv_obj_t *s_save_prompt_box = NULL;
 static bool s_z_auto_align_enabled = false;
 static bool s_abl_enabled = false;
@@ -2051,6 +2055,38 @@ static void pid_popup_close(void)
     }
 }
 
+static void pid_blink_cb(lv_timer_t *t)
+{
+    (void)t;
+    if (pid_indicator == NULL) return;
+    if (lv_obj_has_flag(pid_indicator, LV_OBJ_FLAG_HIDDEN)) {
+        lv_obj_clear_flag(pid_indicator, LV_OBJ_FLAG_HIDDEN);
+    } else {
+        lv_obj_add_flag(pid_indicator, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
+static void pid_indicator_start(void)
+{
+    pid_running = true;
+    if (pid_blink_timer == NULL) {
+        pid_blink_timer = lv_timer_create(pid_blink_cb, 400, NULL);
+    }
+    lv_obj_clear_flag(pid_indicator, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void pid_indicator_stop(void)
+{
+    pid_running = false;
+    if (pid_blink_timer) {
+        lv_timer_del(pid_blink_timer);
+        pid_blink_timer = NULL;
+    }
+    if (pid_indicator) {
+        lv_obj_add_flag(pid_indicator, LV_OBJ_FLAG_HIDDEN);
+    }
+}
+
 static void pid_start_cb(lv_event_t *e)
 {
     (void)e;
@@ -2070,7 +2106,7 @@ static void pid_start_cb(lv_event_t *e)
     }
     send_gcode(buf);
     ui_report_marlin_status(buf);
-    
+    pid_indicator_start();
 }
 
 static void pid_save_cb(lv_event_t *e)
@@ -2079,13 +2115,17 @@ static void pid_save_cb(lv_event_t *e)
     send_gcode("M500");
     ui_report_marlin_status("PID values saved (M500)");
     pid_popup_close();
+	pid_indicator_stop();
 }
+
 
 static void pid_cancel_cb(lv_event_t *e)
 {
     (void)e;
     pid_popup_close();
+	pid_indicator_stop();
 }
+
 
 static void pid_temp_click_cb(lv_event_t *e)
 {
@@ -2116,23 +2156,43 @@ void show_pid_popup(int extruder, float default_temp)
         lv_obj_t *temp_title = lv_label_create(pid_popup);
         lv_label_set_text(temp_title, "Target Temp:");
         lv_obj_set_style_text_color(temp_title, lv_color_white(), 0);
-        lv_obj_align(temp_title, LV_ALIGN_TOP_LEFT, 30, 70);
+        lv_obj_align(temp_title, LV_ALIGN_TOP_LEFT, 30, 55);
 
         pid_temp_label = lv_label_create(pid_popup);
         lv_obj_set_size(pid_temp_label, 120, 40);
-        lv_obj_align(pid_temp_label, LV_ALIGN_TOP_RIGHT, -30, 65);
+        lv_obj_align(pid_temp_label, LV_ALIGN_TOP_RIGHT, -30, 52);
         lv_obj_set_style_bg_color(pid_temp_label, lv_color_hex(0x333333), 0);
         lv_obj_set_style_bg_opa(pid_temp_label, LV_OPA_COVER, 0);
         lv_obj_set_style_text_align(pid_temp_label, LV_TEXT_ALIGN_CENTER, 0);
-        lv_obj_set_style_text_font(pid_temp_label, &lv_font_montserrat_22, 0);
+		lv_obj_set_style_pad_top(pid_temp_label, 6, 0);   // tweak this value
+        lv_obj_set_style_text_font(pid_temp_label, &lv_font_montserrat_24, 0);
 		lv_obj_set_style_text_color(pid_temp_label, lv_color_white(), 0);
         lv_obj_add_flag(pid_temp_label, LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(pid_temp_label, pid_temp_click_cb, LV_EVENT_CLICKED, NULL);
 
+        // Red indicator (hidden until PID starts)
+        pid_indicator = lv_obj_create(pid_popup);
+        lv_obj_set_size(pid_indicator, 18, 18);
+        lv_obj_align(pid_indicator, LV_ALIGN_TOP_RIGHT, -15, 12);
+        lv_obj_set_style_radius(pid_indicator, LV_RADIUS_CIRCLE, 0);
+        lv_obj_set_style_bg_color(pid_indicator, lv_color_hex(0xFF3333), 0);
+        lv_obj_set_style_border_width(pid_indicator, 0, 0);
+        lv_obj_add_flag(pid_indicator, LV_OBJ_FLAG_HIDDEN);
+		
+		        // CANCEL button
+        lv_obj_t *btn_cancel = lv_btn_create(pid_popup);
+        lv_obj_set_size(btn_cancel, 140, 48);
+        lv_obj_align(btn_cancel, LV_ALIGN_BOTTOM_LEFT, 20, -65);
+        lv_obj_set_style_bg_color(btn_cancel, lv_color_hex(0xCC6600), 0);  // orange
+        lv_obj_add_event_cb(btn_cancel, pid_cancel_cb, LV_EVENT_CLICKED, NULL);
+        lv_obj_t *lbl_cancel = lv_label_create(btn_cancel);
+        lv_label_set_text(lbl_cancel, "CANCEL");
+        lv_obj_center(lbl_cancel);
+		
         // START button
         lv_obj_t *btn_start = lv_btn_create(pid_popup);
         lv_obj_set_size(btn_start, 140, 48);
-        lv_obj_align(btn_start, LV_ALIGN_BOTTOM_LEFT, 20, -20);
+        lv_obj_align(btn_start, LV_ALIGN_BOTTOM_LEFT, 20, -5);
         lv_obj_set_style_bg_color(btn_start, lv_color_hex(0x008855), 0);
         lv_obj_add_event_cb(btn_start, pid_start_cb, LV_EVENT_CLICKED, NULL);
         lv_obj_t *lbl_start = lv_label_create(btn_start);
@@ -2142,7 +2202,7 @@ void show_pid_popup(int extruder, float default_temp)
         // SAVE button (only this one closes the popup)
         lv_obj_t *btn_save = lv_btn_create(pid_popup);
         lv_obj_set_size(btn_save, 140, 48);
-        lv_obj_align(btn_save, LV_ALIGN_BOTTOM_RIGHT, -20, -20);
+        lv_obj_align(btn_save, LV_ALIGN_BOTTOM_RIGHT, -20, -5);
         lv_obj_set_style_bg_color(btn_save, lv_color_hex(0x0066AA), 0);
         lv_obj_add_event_cb(btn_save, pid_save_cb, LV_EVENT_CLICKED, NULL);
         lv_obj_t *lbl_save = lv_label_create(btn_save);
@@ -2807,4 +2867,13 @@ void action_disable_steppers_button_stepper_driver_screen(lv_event_t *e) {
 void action_save_button_z_stepper_driver_screen(lv_event_t *e) {
     (void)e;
     send_gcode("M500\n");
+}
+
+void pid_indicator_done(void)
+{
+    pid_indicator_stop();   // stop blinking
+    if (pid_indicator) {
+        lv_obj_set_style_bg_color(pid_indicator, lv_color_hex(0x00CC66), 0);  // green
+        lv_obj_clear_flag(pid_indicator, LV_OBJ_FLAG_HIDDEN);
+    }
 }

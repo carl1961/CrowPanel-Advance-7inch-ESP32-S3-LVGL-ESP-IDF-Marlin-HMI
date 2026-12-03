@@ -1,0 +1,717 @@
+Command: ninja all
+[1/9] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI\build\bootloader\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5700 bytes. 0x2900 bytes (32%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/actions.c.obj
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/actions.c.obj 
+ccache C:\Espressif\tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32s3-elf-gcc.exe -DESP_PLATFORM -DIDF_VER=\"v5.5.4\" -DLV_CONF_INCLUDE_SIMPLE -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/build/config -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/ui -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/display -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/newlib/platform_include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos/config/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos/config/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos/config/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos/FreeRTOS-Kernel/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/freertos/esp_additions/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/include/soc -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/include/soc/esp32s3 -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/dma/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/ldo/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/debug_probe/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/mspi_timing_tuning/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/power_supply/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/port/esp32s3/. -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/port/esp32s3/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/mspi_timing_tuning/port/esp32s3/. -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_hw_support/mspi_timing_tuning/port/esp32s3/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/heap/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/heap/tlsf -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/log/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/soc/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/soc/esp32s3 -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/soc/esp32s3/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/soc/esp32s3/register -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/hal/platform_port/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/hal/esp32s3/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/hal/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32s3/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32s3/include/esp32s3 -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_rom/esp32s3 -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_common/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_system/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_system/port/soc -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_system/port/include/private -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/xtensa/esp32s3/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/xtensa/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/xtensa/deprecated_include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/include/apps -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/include/apps/sntp -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/lwip/src/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/port/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/port/freertos/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/port/esp32xx/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/port/esp32xx/include/arch -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/lwip/port/esp32xx/include/sys -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/lvgl -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/lvgl/src -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/lvgl/examples -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/lvgl/demos -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_timer/include -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/stc8h1k28/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/driver/deprecated -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/driver/i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/driver/touch_sensor/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/driver/twai/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/driver/touch_sensor/esp32s3/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_pm/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_ringbuf/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_gpio/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_pcnt/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_gptimer/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_spi/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_mcpwm/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_ana_cmpr/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_i2s/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/sdmmc/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_sdspi/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_sdio/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_dac/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_rmt/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_tsens/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_sdm/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_i2c/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_uart/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/vfs/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_ledc/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_parlio/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_usb_serial_jtag/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_driver_twai/include -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/bm8563/include -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/esp_lcd_touch/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_lcd/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_lcd/interface -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_lcd/rgb/include -IC:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/components/esp_lcd_touch_gt911/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/nvs_flash/include -IC:/Espressif/frameworks/esp-idf-v5.5.4/components/esp_partition/include @"C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/build/toolchain/cflags" -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -O2 -fmacro-prefix-map=C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI=. -fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5.4=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu17 -Wno-old-style-declaration -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/actions.c.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\actions.c.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/actions.c.obj -c C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c: In function 'settings_screen_sync_toggles':
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:182:13: error: invalid storage class for function 'nvs_save_bool'
+  182 | static void nvs_save_bool(const char *key, bool value)
+      |             ^~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:196:13: error: invalid storage class for function 'nvs_load_bool'
+  196 | static bool nvs_load_bool(const char *key, bool default_val)
+      |             ^~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:207:13: error: invalid storage class for function 'nvs_save_u8'
+  207 | static void nvs_save_u8(const char *key, uint8_t value)
+      |             ^~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:217:16: error: invalid storage class for function 'nvs_load_u8'
+  217 | static uint8_t nvs_load_u8(const char *key, uint8_t default_val)
+      |                ^~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:258:13: error: invalid storage class for function 'numpad_event_cb'
+  258 | static void numpad_event_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:329:13: error: invalid storage class for function 'append_and_scroll_textarea'
+  329 | static void append_and_scroll_textarea(lv_obj_t *ta, const char *msg) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:361:13: error: invalid storage class for function 'save_prompt_btn_cb'
+  361 | static void save_prompt_btn_cb(lv_event_t *e) {
+      |             ^~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:426:13: error: invalid storage class for function 'jog_update_z_up_state'
+  426 | static void jog_update_z_up_state(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:592:13: error: invalid storage class for function 'solve3'
+  592 | static bool solve3(const float m[9], const float r[3], float out[3]) {
+      |             ^~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:619:13: error: invalid storage class for function 'affine_from_3'
+  619 | static bool affine_from_3(const cal_point_t *pts, affine_t *m) {
+      |             ^~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:640:13: error: invalid storage class for function 'affine_apply'
+  640 | static void affine_apply(const affine_t *m, float rx, float ry, float *sx, float *sy) {
+      |             ^~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:645:13: error: invalid storage class for function 'show_only_crosshair'
+  645 | static void show_only_crosshair(int index) {
+      |             ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:825:13: error: invalid storage class for function 'keyboard_event_cb'
+  825 | static void keyboard_event_cb(lv_event_t * e) {
+      |             ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:983:13: error: invalid storage class for function 'lift_z_before_home'
+  983 | static void lift_z_before_home(void) {
+      |             ^~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1130:13: error: invalid storage class for function 'apply_pause_resume_visuals'
+ 1130 | static void apply_pause_resume_visuals(bool paused) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1225:13: error: invalid storage class for function 'tune_refresh_labels'
+ 1225 | static void tune_refresh_labels(void) {
+      |             ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1329:13: error: invalid storage class for function 'filament_set_status'
+ 1329 | static void filament_set_status(const char *msg) {
+      |             ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1335:13: error: invalid storage class for function 'filament_highlight_step_buttons'
+ 1335 | static void filament_highlight_step_buttons(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1400:13: error: invalid storage class for function 'filament_check_temp_ready'
+ 1400 | static bool filament_check_temp_ready(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1549:13: error: invalid storage class for function 'jog_update_step_highlights'
+ 1549 | static void jog_update_step_highlights(void) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1590:13: error: invalid storage class for function 'jog_axis_relative'
+ 1590 | static void jog_axis_relative(char axis, float delta, int feedrate) {
+      |             ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2117:13: error: invalid storage class for function 'pid_popup_close'
+ 2117 | static void pid_popup_close(void)
+      |             ^~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2124:13: error: invalid storage class for function 'pid_blink_cb'
+ 2124 | static void pid_blink_cb(lv_timer_t *t)
+      |             ^~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2135:13: error: invalid storage class for function 'pid_indicator_start'
+ 2135 | static void pid_indicator_start(void)
+      |             ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2144:13: error: invalid storage class for function 'pid_indicator_stop'
+ 2144 | static void pid_indicator_stop(void)
+      |             ^~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2156:13: error: invalid storage class for function 'pid_start_cb'
+ 2156 | static void pid_start_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2178:13: error: invalid storage class for function 'pid_save_cb'
+ 2178 | static void pid_save_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2188:13: error: invalid storage class for function 'pid_cancel_cb'
+ 2188 | static void pid_cancel_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2196:13: error: invalid storage class for function 'pid_temp_click_cb'
+ 2196 | static void pid_temp_click_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2375:13: error: invalid storage class for function 'fade_popup_close'
+ 2375 | static void fade_popup_close(void)
+      |             ^~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2380:13: error: invalid storage class for function 'fade_save_cb'
+ 2380 | static void fade_save_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2395:13: error: invalid storage class for function 'fade_value_click_cb'
+ 2395 | static void fade_value_click_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2450:13: error: invalid storage class for function 'home_popup_close'
+ 2450 | static void home_popup_close(void)
+      |             ^~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2455:13: error: invalid storage class for function 'home_save_cb'
+ 2455 | static void home_save_cb(lv_event_t *e)
+      |             ^~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2470:13: error: invalid storage class for function 'home_x_click_cb'
+ 2470 | static void home_x_click_cb(lv_event_t *e) { (void)e; show_numpad_for(home_x_label); }
+      |             ^~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2471:13: error: invalid storage class for function 'home_y_click_cb'
+ 2471 | static void home_y_click_cb(lv_event_t *e) { (void)e; show_numpad_for(home_y_label); }
+      |             ^~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2472:13: error: invalid storage class for function 'home_z_click_cb'
+ 2472 | static void home_z_click_cb(lv_event_t *e) { (void)e; show_numpad_for(home_z_label); }
+      |             ^~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2567:13: error: invalid storage class for function 'purge_more_event_cb'
+ 2567 | static void purge_more_event_cb(lv_event_t *e) {
+      |             ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2574:13: error: invalid storage class for function 'continue_event_cb'
+ 2574 | static void continue_event_cb(lv_event_t *e) {
+      |             ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:3041:1: error: expected declaration or statement at end of input
+ 3041 | }
+      | ^
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1327:14: warning: variable 's_filament_nozzle_tgt' set but not used [-Wunused-but-set-variable]
+ 1327 | static float s_filament_nozzle_tgt = 0.0f;
+      |              ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:457:22: warning: unused variable 'log_queue' [-Wunused-variable]
+  457 | extern QueueHandle_t log_queue;
+      |                      ^~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c: At top level:
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:33:13: warning: 'nvs_load_bool' used but never defined
+   33 | static bool nvs_load_bool(const char *key, bool default_val);
+      |             ^~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:3034:6: warning: 'pid_indicator_done' defined but not used [-Wunused-function]
+ 3034 | void pid_indicator_done(void)
+      |      ^~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:3029:6: warning: 'action_save_button_z_stepper_driver_screen' defined but not used [-Wunused-function]
+ 3029 | void action_save_button_z_stepper_driver_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:3023:6: warning: 'action_disable_steppers_button_stepper_driver_screen' defined but not used [-Wunused-function]
+ 3023 | void action_disable_steppers_button_stepper_driver_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:3017:6: warning: 'action_bed_level_button_stepper_driver_screen' defined but not used [-Wunused-function]
+ 3017 | void action_bed_level_button_stepper_driver_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:3011:6: warning: 'action_z_auto_align_button_stepper_driver_screen' defined but not used [-Wunused-function]
+ 3011 | void action_z_auto_align_button_stepper_driver_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:3006:6: warning: 'action_save_settings_button_stepper_driver_screen' defined but not used [-Wunused-function]
+ 3006 | void action_save_settings_button_stepper_driver_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2996:6: warning: 'action_z3_stealthchop_toggle' defined but not used [-Wunused-function]
+ 2996 | void action_z3_stealthchop_toggle(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2982:6: warning: 'action_z3_hybrid_threshold_slider' defined but not used [-Wunused-function]
+ 2982 | void action_z3_hybrid_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2968:6: warning: 'action_z3_stallguard_threshold_slider' defined but not used [-Wunused-function]
+ 2968 | void action_z3_stallguard_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2954:6: warning: 'action_z3_rms_current_slider' defined but not used [-Wunused-function]
+ 2954 | void action_z3_rms_current_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2944:6: warning: 'action_z2_stealthchop_toggle' defined but not used [-Wunused-function]
+ 2944 | void action_z2_stealthchop_toggle(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2930:6: warning: 'action_z2_hybrid_threshold_slider' defined but not used [-Wunused-function]
+ 2930 | void action_z2_hybrid_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2916:6: warning: 'action_z2_stallguard_threshold_slider' defined but not used [-Wunused-function]
+ 2916 | void action_z2_stallguard_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2902:6: warning: 'action_z2_rms_current_slider' defined but not used [-Wunused-function]
+ 2902 | void action_z2_rms_current_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2892:6: warning: 'action_z1_stealthchop_toggle' defined but not used [-Wunused-function]
+ 2892 | void action_z1_stealthchop_toggle(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2878:6: warning: 'action_z1_hybrid_threshold_slider' defined but not used [-Wunused-function]
+ 2878 | void action_z1_hybrid_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2864:6: warning: 'action_z1_stallguard_threshold_slider' defined but not used [-Wunused-function]
+ 2864 | void action_z1_stallguard_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2850:6: warning: 'action_z1_rms_current_slider' defined but not used [-Wunused-function]
+ 2850 | void action_z1_rms_current_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2840:6: warning: 'action_e0_stealthchop_toggle' defined but not used [-Wunused-function]
+ 2840 | void action_e0_stealthchop_toggle(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2826:6: warning: 'action_e0_hybrid_threshold_slider' defined but not used [-Wunused-function]
+ 2826 | void action_e0_hybrid_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2812:6: warning: 'action_e0_stallguard_threshold_slider' defined but not used [-Wunused-function]
+ 2812 | void action_e0_stallguard_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2798:6: warning: 'action_e0_rms_current_slider' defined but not used [-Wunused-function]
+ 2798 | void action_e0_rms_current_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2788:6: warning: 'action_y_stealthchop_toggle' defined but not used [-Wunused-function]
+ 2788 | void action_y_stealthchop_toggle(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2774:6: warning: 'action_y_hybrid_threshold_slider' defined but not used [-Wunused-function]
+ 2774 | void action_y_hybrid_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2760:6: warning: 'action_y_stallguard_threshold_slider' defined but not used [-Wunused-function]
+ 2760 | void action_y_stallguard_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2746:6: warning: 'action_y_rms_current_slider' defined but not used [-Wunused-function]
+ 2746 | void action_y_rms_current_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2736:6: warning: 'action_x_stealthchop_toggle' defined but not used [-Wunused-function]
+ 2736 | void action_x_stealthchop_toggle(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2722:6: warning: 'action_x_hybrid_threshold_slider' defined but not used [-Wunused-function]
+ 2722 | void action_x_hybrid_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2708:6: warning: 'action_x_stallguard_threshold_slider' defined but not used [-Wunused-function]
+ 2708 | void action_x_stallguard_threshold_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2694:6: warning: 'action_x_rms_current_slider' defined but not used [-Wunused-function]
+ 2694 | void action_x_rms_current_slider(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2670:6: warning: 'action_display_brightness_slider_settings_screen' defined but not used [-Wunused-function]
+ 2670 | void action_display_brightness_slider_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2662:6: warning: 'action_disable_stepper_button_settings_screen' defined but not used [-Wunused-function]
+ 2662 | void action_disable_stepper_button_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2655:6: warning: 'action_home_offset_button_settings_screen' defined but not used [-Wunused-function]
+ 2655 | void action_home_offset_button_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2649:6: warning: 'action_z_fade_height_button_settings_screen' defined but not used [-Wunused-function]
+ 2649 | void action_z_fade_height_button_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2624:6: warning: 'show_pause_popup' defined but not used [-Wunused-function]
+ 2624 | void show_pause_popup(bool show) {
+      |      ^~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2355:6: warning: 'action_z_auto_align_switch_settings_screen' defined but not used [-Wunused-function]
+ 2355 | void action_z_auto_align_switch_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2346:6: warning: 'action_serial_always_on_toggle_settings_screen' defined but not used [-Wunused-function]
+ 2346 | void action_serial_always_on_toggle_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2331:6: warning: 'action_abl_toggle_settings_screen' defined but not used [-Wunused-function]
+ 2331 | void action_abl_toggle_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2321:6: warning: 'action_filament_sensor_toggle_settings_screen' defined but not used [-Wunused-function]
+ 2321 | void action_filament_sensor_toggle_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2312:6: warning: 'action_power_recovery_toggle_settings_screen' defined but not used [-Wunused-function]
+ 2312 | void action_power_recovery_toggle_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2303:6: warning: 'action_advanced_ok_toggle_settings_screen' defined but not used [-Wunused-function]
+ 2303 | void action_advanced_ok_toggle_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2294:6: warning: 'action_manual_bed_pid_button_settings_screen' defined but not used [-Wunused-function]
+ 2294 | void action_manual_bed_pid_button_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2288:6: warning: 'action_manual_hotend_pid_button_settings_screen' defined but not used [-Wunused-function]
+ 2288 | void action_manual_hotend_pid_button_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2108:6: warning: 'action_z_probe_offset_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2108 | void action_z_probe_offset_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.z_probe_offset_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2107:6: warning: 'action_y_probe_offset_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2107 | void action_y_probe_offset_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.y_probe_offset_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2106:6: warning: 'action_x_probe_offset_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2106 | void action_x_probe_offset_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.x_probe_offset_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2104:6: warning: 'action_bed_kd_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2104 | void action_bed_kd_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.bed_kd_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2103:6: warning: 'action_bed_ki_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2103 | void action_bed_ki_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.bed_ki_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2102:6: warning: 'action_bed_kp_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2102 | void action_bed_kp_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.bed_kp_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2100:6: warning: 'action_hotend_kd_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2100 | void action_hotend_kd_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.hotend_kd_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2099:6: warning: 'action_hotend_ki_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2099 | void action_hotend_ki_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.hotend_ki_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2098:6: warning: 'action_hotend_kp_label_xtra_settings_screen' defined but not used [-Wunused-function]
+ 2098 | void action_hotend_kp_label_xtra_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.hotend_kp_label_xtra_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2095:6: warning: 'action_swap_recovery_feedrate_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2095 | void action_swap_recovery_feedrate_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.swap_recovery_feedrate_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2094:6: warning: 'action_recovery_feedrate_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2094 | void action_recovery_feedrate_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.recovery_feedrate_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2093:6: warning: 'action_xtra_swap_length_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2093 | void action_xtra_swap_length_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.xtra_swap_length_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2092:6: warning: 'action_xtra_length_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2092 | void action_xtra_length_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.xtra_length_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2090:6: warning: 'action_z_lift_on_retraction_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2090 | void action_z_lift_on_retraction_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.z_lift_on_retraction_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2089:6: warning: 'action_retract_feed_rate_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2089 | void action_retract_feed_rate_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.retract_feed_rate_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2088:6: warning: 'action_retract_swap_length_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2088 | void action_retract_swap_length_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.retract_swap_length_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2087:6: warning: 'action_retract_length_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2087 | void action_retract_length_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.retract_length_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2085:6: warning: 'action_travel_acceleration_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2085 | void action_travel_acceleration_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.travel_acceleration_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2084:6: warning: 'action_e_retraction_acceleration_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2084 | void action_e_retraction_acceleration_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.e_retraction_acceleration_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2083:6: warning: 'action_print_acceleration_label_more_settings_screen' defined but not used [-Wunused-function]
+ 2083 | void action_print_acceleration_label_more_settings_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.print_acceleration_label_more_settings_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2080:6: warning: 'action_junction_deviation_label_motion_screen' defined but not used [-Wunused-function]
+ 2080 | void action_junction_deviation_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.junction_deviation_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2078:6: warning: 'action_e_jerk_label_motion_screen' defined but not used [-Wunused-function]
+ 2078 | void action_e_jerk_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.e_jerk_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2077:6: warning: 'action_z_jerk_label_motion_screen' defined but not used [-Wunused-function]
+ 2077 | void action_z_jerk_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.z_jerk_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2076:6: warning: 'action_y_jerk_label_motion_screen' defined but not used [-Wunused-function]
+ 2076 | void action_y_jerk_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.y_jerk_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2075:6: warning: 'action_x_jerk_label_motion_screen' defined but not used [-Wunused-function]
+ 2075 | void action_x_jerk_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.x_jerk_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2073:6: warning: 'action_e_max_feed_rate_label_motion_screen' defined but not used [-Wunused-function]
+ 2073 | void action_e_max_feed_rate_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.e_max_feed_rate_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2072:6: warning: 'action_z_max_feed_rate_label_motion_screen' defined but not used [-Wunused-function]
+ 2072 | void action_z_max_feed_rate_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.z_max_feed_rate_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2071:6: warning: 'action_y_max_feed_rate_label_motion_screen' defined but not used [-Wunused-function]
+ 2071 | void action_y_max_feed_rate_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.y_max_feed_rate_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2070:6: warning: 'action_x_max_feed_rate_label_motion_screen' defined but not used [-Wunused-function]
+ 2070 | void action_x_max_feed_rate_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.x_max_feed_rate_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2068:6: warning: 'action_e_max_acceleration_label_motion_screen' defined but not used [-Wunused-function]
+ 2068 | void action_e_max_acceleration_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.e_max_acceleration_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2067:6: warning: 'action_z_max_acceleration_label_motion_screen' defined but not used [-Wunused-function]
+ 2067 | void action_z_max_acceleration_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.z_max_acceleration_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2066:6: warning: 'action_y_max_acceleration_label_motion_screen' defined but not used [-Wunused-function]
+ 2066 | void action_y_max_acceleration_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.y_max_acceleration_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2065:6: warning: 'action_x_max_acceleration_label_motion_screen' defined but not used [-Wunused-function]
+ 2065 | void action_x_max_acceleration_label_motion_screen(lv_event_t *e) { (void)e; show_numpad_for(objects.x_max_acceleration_label_motion_screen); }
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2052:6: warning: 'action_e_steps_label_motion_screen' defined but not used [-Wunused-function]
+ 2052 | void action_e_steps_label_motion_screen(lv_event_t * e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2046:6: warning: 'action_z_steps_label_motion_screen' defined but not used [-Wunused-function]
+ 2046 | void action_z_steps_label_motion_screen(lv_event_t * e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2040:6: warning: 'action_y_steps_label_motion_screen' defined but not used [-Wunused-function]
+ 2040 | void action_y_steps_label_motion_screen(lv_event_t * e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:2032:6: warning: 'action_x_steps_label_motion_screen' defined but not used [-Wunused-function]
+ 2032 | void action_x_steps_label_motion_screen(lv_event_t * e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1984:6: warning: 'action_save_button_xtra_settings_screen' defined but not used [-Wunused-function]
+ 1984 | void action_save_button_xtra_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1942:6: warning: 'action_save_button_more_settings_screen' defined but not used [-Wunused-function]
+ 1942 | void action_save_button_more_settings_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1887:6: warning: 'action_save_button_motion_screen' defined but not used [-Wunused-function]
+ 1887 | void action_save_button_motion_screen(lv_event_t *e)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1878:6: warning: 'action_info_screen' defined but not used [-Wunused-function]
+ 1878 | void action_info_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1872:6: warning: 'action_z_stepper_driver_screen' defined but not used [-Wunused-function]
+ 1872 | void action_z_stepper_driver_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1865:6: warning: 'action_stepper_driver_screen' defined but not used [-Wunused-function]
+ 1865 | void action_stepper_driver_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1857:6: warning: 'action_xtra_settings_screen' defined but not used [-Wunused-function]
+ 1857 | void action_xtra_settings_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1850:6: warning: 'action_more_settings_screen' defined but not used [-Wunused-function]
+ 1850 | void action_more_settings_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1843:6: warning: 'action_motion_screen' defined but not used [-Wunused-function]
+ 1843 | void action_motion_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1838:6: warning: 'action_print_screen' defined but not used [-Wunused-function]
+ 1838 | void action_print_screen(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1833:6: warning: 'action_main_screen' defined but not used [-Wunused-function]
+ 1833 | void action_main_screen(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1828:6: warning: 'action_screen_calibrate' defined but not used [-Wunused-function]
+ 1828 | void action_screen_calibrate(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1822:6: warning: 'action_setting_screen' defined but not used [-Wunused-function]
+ 1822 | void action_setting_screen(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1816:6: warning: 'action_load_defaults_button_motion_screen' defined but not used [-Wunused-function]
+ 1816 | void action_load_defaults_button_motion_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1810:6: warning: 'action_load_defaults_button_xtra_settings_screen' defined but not used [-Wunused-function]
+ 1810 | void action_load_defaults_button_xtra_settings_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1805:6: warning: 'action_load_defaults_button_more_settings_screen' defined but not used [-Wunused-function]
+ 1805 | void action_load_defaults_button_more_settings_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1799:6: warning: 'action_default_printer_settings_button_settings_screen' defined but not used [-Wunused-function]
+ 1799 | void action_default_printer_settings_button_settings_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1793:6: warning: 'action_restore_printer_settings_button_settings_screen' defined but not used [-Wunused-function]
+ 1793 | void action_restore_printer_settings_button_settings_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1787:6: warning: 'action_save_settings_button_settings_screen' defined but not used [-Wunused-function]
+ 1787 | void action_save_settings_button_settings_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1781:6: warning: 'action_jog_screen' defined but not used [-Wunused-function]
+ 1781 | void action_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1744:6: warning: 'action_back_main_button_jog_screen' defined but not used [-Wunused-function]
+ 1744 | void action_back_main_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1735:6: warning: 'action_motors_off_button_jog_screen' defined but not used [-Wunused-function]
+ 1735 | void action_motors_off_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1729:6: warning: 'action_save_button_jog_screen' defined but not used [-Wunused-function]
+ 1729 | void action_save_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1721:6: warning: 'action_auto_bed_level_button_jog_screen' defined but not used [-Wunused-function]
+ 1721 | void action_auto_bed_level_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1714:6: warning: 'action_z_auto_align_button_jog_screen' defined but not used [-Wunused-function]
+ 1714 | void action_z_auto_align_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1705:6: warning: 'action_all_home_button_jog_screen' defined but not used [-Wunused-function]
+ 1705 | void action_all_home_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1696:6: warning: 'action_z_home_button_jog_screen' defined but not used [-Wunused-function]
+ 1696 | void action_z_home_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1689:6: warning: 'action_y_home_button_jog_screen' defined but not used [-Wunused-function]
+ 1689 | void action_y_home_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1682:6: warning: 'action_x_home_button_jog_screen' defined but not used [-Wunused-function]
+ 1682 | void action_x_home_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1673:6: warning: 'action_z_down_button_jog_screen' defined but not used [-Wunused-function]
+ 1673 | void action_z_down_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1662:6: warning: 'action_z_up_button_jog_screen' defined but not used [-Wunused-function]
+ 1662 | void action_z_up_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1642:6: warning: 'action_y_down_button_jog_screen' defined but not used [-Wunused-function]
+ 1642 | void action_y_down_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1637:6: warning: 'action_y_up_button_jog_screen' defined but not used [-Wunused-function]
+ 1637 | void action_y_up_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1632:6: warning: 'action_x_right_button_jog_screen' defined but not used [-Wunused-function]
+ 1632 | void action_x_right_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1627:6: warning: 'action_x_left_button_jog_screen' defined but not used [-Wunused-function]
+ 1627 | void action_x_left_button_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1619:6: warning: 'action_step_size_button_100mm_jog_screen' defined but not used [-Wunused-function]
+ 1619 | void action_step_size_button_100mm_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1613:6: warning: 'action_step_size_button_10mm_jog_screen' defined but not used [-Wunused-function]
+ 1613 | void action_step_size_button_10mm_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1607:6: warning: 'action_step_size_button_1mm_jog_screen' defined but not used [-Wunused-function]
+ 1607 | void action_step_size_button_1mm_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1601:6: warning: 'action_step_size_button_01_jog_screen' defined but not used [-Wunused-function]
+ 1601 | void action_step_size_button_01_jog_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1572:6: warning: 'jog_screen_update_positions' defined but not used [-Wunused-function]
+ 1572 | void jog_screen_update_positions(float x, float y, float z) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1536:6: warning: 'action_stop_extrude_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1536 | void action_stop_extrude_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1519:6: warning: 'action_filament_unload_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1519 | void action_filament_unload_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1504:6: warning: 'action_filament_load_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1504 | void action_filament_load_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1488:6: warning: 'action_retract_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1488 | void action_retract_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1474:6: warning: 'action_extrude_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1474 | void action_extrude_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1466:6: warning: 'action_cooldown_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1466 | void action_cooldown_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1460:6: warning: 'action_petg_temp_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1460 | void action_petg_temp_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1454:6: warning: 'action_pla_temp_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1454 | void action_pla_temp_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1445:6: warning: 'action_steps_per_100mm_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1445 | void action_steps_per_100mm_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1438:6: warning: 'action_steps_per_50mm_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1438 | void action_steps_per_50mm_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1431:6: warning: 'action_steps_per_5mm_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1431 | void action_steps_per_5mm_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1424:6: warning: 'action_steps_per_1mm_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1424 | void action_steps_per_1mm_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1417:6: warning: 'action_back_print_screen_button_filament_change_screen' defined but not used [-Wunused-function]
+ 1417 | void action_back_print_screen_button_filament_change_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1410:6: warning: 'action_change_filament_button_print_screen' defined but not used [-Wunused-function]
+ 1410 | void action_change_filament_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1363:6: warning: 'filament_screen_update_temps' defined but not used [-Wunused-function]
+ 1363 | void filament_screen_update_temps(float current_t, float target_t) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1309:6: warning: 'action_save_tune_popup_button' defined but not used [-Wunused-function]
+ 1309 | void action_save_tune_popup_button(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1298:6: warning: 'action_speed_down' defined but not used [-Wunused-function]
+ 1298 | void action_speed_down(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1287:6: warning: 'action_speed_up' defined but not used [-Wunused-function]
+ 1287 | void action_speed_up(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1276:6: warning: 'action_flow_down' defined but not used [-Wunused-function]
+ 1276 | void action_flow_down(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1265:6: warning: 'action_flow_up' defined but not used [-Wunused-function]
+ 1265 | void action_flow_up(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1260:6: warning: 'action_babystep_down' defined but not used [-Wunused-function]
+ 1260 | void action_babystep_down(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1255:6: warning: 'action_babystep_up' defined but not used [-Wunused-function]
+ 1255 | void action_babystep_up(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1248:6: warning: 'action_close_tune_popup_button' defined but not used [-Wunused-function]
+ 1248 | void action_close_tune_popup_button(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1242:6: warning: 'action_tune_button_print_screen' defined but not used [-Wunused-function]
+ 1242 | void action_tune_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1196:6: warning: 'action_cool_button_print_screen' defined but not used [-Wunused-function]
+ 1196 | void action_cool_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1166:6: warning: 'action_preheat_button_print_screen' defined but not used [-Wunused-function]
+ 1166 | void action_preheat_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1150:6: warning: 'action_pause_resume_button_label' defined but not used [-Wunused-function]
+ 1150 | void action_pause_resume_button_label(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1083:6: warning: 'action_bed_arc_print_screen' defined but not used [-Wunused-function]
+ 1083 | void action_bed_arc_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1039:6: warning: 'action_nozzle_arc_print_screen' defined but not used [-Wunused-function]
+ 1039 | void action_nozzle_arc_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1035:6: warning: 'ui_should_ignore_bed_sync' defined but not used [-Wunused-function]
+ 1035 | bool ui_should_ignore_bed_sync(void) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1031:6: warning: 'ui_should_ignore_nozzle_sync' defined but not used [-Wunused-function]
+ 1031 | bool ui_should_ignore_nozzle_sync(void) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1013:6: warning: 'action_home_z_button_print_screen' defined but not used [-Wunused-function]
+ 1013 | void action_home_z_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:1005:6: warning: 'action_home_y_button_print_screen' defined but not used [-Wunused-function]
+ 1005 | void action_home_y_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:997:6: warning: 'action_home_x_button_print_screen' defined but not used [-Wunused-function]
+  997 | void action_home_x_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:989:6: warning: 'action_home_all_button_print_screen' defined but not used [-Wunused-function]
+  989 | void action_home_all_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:969:6: warning: 'action_stop_button_print_screen' defined but not used [-Wunused-function]
+  969 | void action_stop_button_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:965:6: warning: 'action_fan_speed_percentage' defined but not used [-Wunused-function]
+  965 | void action_fan_speed_percentage(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:945:6: warning: 'action_fan_speed_slider_print_screen' defined but not used [-Wunused-function]
+  945 | void action_fan_speed_slider_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:941:6: warning: 'action_job_label_print_screen' defined but not used [-Wunused-function]
+  941 | void action_job_label_print_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:933:6: warning: 'action_usb_mount_button_main_screen' defined but not used [-Wunused-function]
+  933 | void action_usb_mount_button_main_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:904:6: warning: 'action_sort_files' defined but not used [-Wunused-function]
+  904 | void action_sort_files(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:895:6: warning: 'action_reboot_button_main_screen' defined but not used [-Wunused-function]
+  895 | void action_reboot_button_main_screen(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:891:6: warning: 'action_go_back_folder' defined but not used [-Wunused-function]
+  891 | void action_go_back_folder(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:886:6: warning: 'action_power_off_button_main_screen' defined but not used [-Wunused-function]
+  886 | void action_power_off_button_main_screen(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:880:6: warning: 'action_clear_log' defined but not used [-Wunused-function]
+  880 | void action_clear_log(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:862:6: warning: 'action_refresh_file_list_button' defined but not used [-Wunused-function]
+  862 | void action_refresh_file_list_button(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:846:6: warning: 'action_show_keyboard' defined but not used [-Wunused-function]
+  846 | void action_show_keyboard(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:820:6: warning: 'action_clear_custom_gcode' defined but not used [-Wunused-function]
+  820 | void action_clear_custom_gcode(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:811:6: warning: 'action_send_custom_gcode' defined but not used [-Wunused-function]
+  811 | void action_send_custom_gcode(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:809:6: warning: 'action_send_btn_m112' defined but not used [-Wunused-function]
+  809 | void action_send_btn_m112(lv_event_t * e) { send_gcode("M112"); }
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:808:6: warning: 'action_send_btn_m84' defined but not used [-Wunused-function]
+  808 | void action_send_btn_m84(lv_event_t * e) { send_gcode("M84"); }
+      |      ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:807:6: warning: 'action_send_btn_g29' defined but not used [-Wunused-function]
+  807 | void action_send_btn_g29(lv_event_t * e) { send_gcode("G29"); }
+      |      ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:806:6: warning: 'action_send_btn_g28' defined but not used [-Wunused-function]
+  806 | void action_send_btn_g28(lv_event_t * e) { send_gcode("G28"); }
+      |      ^~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:805:6: warning: 'action_send_btn_m503' defined but not used [-Wunused-function]
+  805 | void action_send_btn_m503(lv_event_t * e) { send_gcode("M503"); }
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:804:6: warning: 'action_send_btn_m105' defined but not used [-Wunused-function]
+  804 | void action_send_btn_m105(lv_event_t * e) { send_gcode("M105"); }
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:803:6: warning: 'action_send_btn_m122' defined but not used [-Wunused-function]
+  803 | void action_send_btn_m122(lv_event_t * e) { send_gcode("M122"); }
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:802:6: warning: 'action_send_btn_m114' defined but not used [-Wunused-function]
+  802 | void action_send_btn_m114(lv_event_t * e) { send_gcode("M114"); }
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:801:6: warning: 'action_send_btn_m119' defined but not used [-Wunused-function]
+  801 | void action_send_btn_m119(lv_event_t * e) { send_gcode("M119"); }
+      |      ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:797:6: warning: 'action_hide_gcode_popup' defined but not used [-Wunused-function]
+  797 | void action_hide_gcode_popup(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:793:6: warning: 'action_show_gcode_popup' defined but not used [-Wunused-function]
+  793 | void action_show_gcode_popup(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:785:6: warning: 'action_on_cancel_calibration' defined but not used [-Wunused-function]
+  785 | void action_on_cancel_calibration(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:776:6: warning: 'action_start_calibration_clicked' defined but not used [-Wunused-function]
+  776 | void action_start_calibration_clicked(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:664:6: warning: 'action_on_calibration_touch' defined but not used [-Wunused-function]
+  664 | void action_on_calibration_touch(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:545:6: warning: 'update_clock_labels_timer' defined but not used [-Wunused-function]
+  545 | void update_clock_labels_timer(lv_timer_t * timer) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:536:6: warning: 'action_time_date_setting_screen' defined but not used [-Wunused-function]
+  536 | void action_time_date_setting_screen(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:530:6: warning: 'action_cancel_time_settings' defined but not used [-Wunused-function]
+  530 | void action_cancel_time_settings(lv_event_t *e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:524:6: warning: 'action_save_time_button_time_date_setting_screen' defined but not used [-Wunused-function]
+  524 | void action_save_time_button_time_date_setting_screen(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:518:6: warning: 'action_return_to_main' defined but not used [-Wunused-function]
+  518 | void action_return_to_main(lv_event_t * e) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:447:6: warning: 'jog_reset_z_homed' defined but not used [-Wunused-function]
+  447 | void jog_reset_z_homed(const char *reason) {
+      |      ^~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:442:6: warning: 'jog_mark_z_homed' defined but not used [-Wunused-function]
+  442 | void jog_mark_z_homed(bool homed) {
+      |      ^~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:376:6: warning: 'ui_show_save_eeprom_prompt' defined but not used [-Wunused-function]
+  376 | void ui_show_save_eeprom_prompt(const char *reason) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cmshe/eez-projects/CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI/main/actions.c:228:6: warning: 'settings_load_from_nvs' defined but not used [-Wunused-function]
+  228 | void settings_load_from_nvs(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.

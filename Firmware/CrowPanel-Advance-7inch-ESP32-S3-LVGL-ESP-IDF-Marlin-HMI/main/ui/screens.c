@@ -1311,7 +1311,7 @@ void create_screen_print_screen() {
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             add_style_cyan(obj);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf7f7), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_46, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_font(obj, &lv_font_montserrat_40, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_label_set_text_static(obj, "215");
         }
         {
@@ -1343,7 +1343,7 @@ void create_screen_print_screen() {
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             add_style_cyan(obj);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf7f7), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_font(obj, &lv_font_montserrat_46, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_font(obj, &lv_font_montserrat_40, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_label_set_text_static(obj, "60");
         }
         {
@@ -6469,7 +6469,7 @@ void create_screen_setting_screen() {
             lv_obj_set_style_text_color(obj, lv_color_darken(lv_color_hex(0xfbf6f6), 64), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &ui_font_montserrat_bold_14, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "Advanced OK");
+            lv_label_set_text_static(obj, "Motion Sensor");
         }
         {
             lv_obj_t *obj = lv_label_create(parent_obj);
@@ -6626,12 +6626,12 @@ void create_screen_setting_screen() {
             }
         }
         {
-            // AdvancedOkToggleSettingsScreen
+            // MotionSensorToggleSettingsScreen
             lv_obj_t *obj = lv_switch_create(parent_obj);
-            objects.advanced_ok_toggle_settings_screen = obj;
+            objects.motion_sensor_toggle_settings_screen = obj;
             lv_obj_set_pos(obj, 435, 93);
             lv_obj_set_size(obj, 50, 25);
-            lv_obj_add_event_cb(obj, action_advanced_ok_toggle_settings_screen, LV_EVENT_VALUE_CHANGED, (void *)0);
+            lv_obj_add_event_cb(obj, action_motion_sensor_toggle_settings_screen, LV_EVENT_VALUE_CHANGED, (void *)0);
             lv_obj_set_style_bg_color(obj, lv_color_hex(0xf90d03), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_color(obj, lv_color_darken(lv_color_hex(0xf8f7f7), 64), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -6727,7 +6727,7 @@ void create_screen_setting_screen() {
         {
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.obj293 = obj;
-            lv_obj_set_pos(obj, 533, 73);
+            lv_obj_set_pos(obj, 523, 73);
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             lv_obj_set_style_text_color(obj, lv_color_darken(lv_color_hex(0xfbf6f6), 64), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);

@@ -214,7 +214,6 @@ extern void action_y_probe_offset_label_xtra_settings_screen(lv_event_t * e);
 extern void action_z_probe_offset_label_xtra_settings_screen(lv_event_t * e);
 extern void action_disable_stepper_button_settings_screen(lv_event_t * e);
 extern void action_print_status_log_setting_screen(lv_event_t * e);
-extern void action_advanced_ok_toggle_settings_screen(lv_event_t * e);
 extern void action_serial_always_on_toggle_settings_screen(lv_event_t * e);
 extern void action_filament_sensor_toggle_settings_screen(lv_event_t * e);
 extern void action_power_recovery_toggle_settings_screen(lv_event_t * e);
@@ -284,6 +283,7 @@ extern void action_z3_hybrid_threshold_slider(lv_event_t * e);
 extern void action_z3_staus_label(lv_event_t * e);
 extern void action_stepper_driver_button_settings_screen(lv_event_t * e);
 extern void action_save_button_z_stepper_driver_screen(lv_event_t * e);
+extern void action_motion_sensor_toggle_settings_screen(lv_event_t * e);
 
 #ifdef __cplusplus
 }
