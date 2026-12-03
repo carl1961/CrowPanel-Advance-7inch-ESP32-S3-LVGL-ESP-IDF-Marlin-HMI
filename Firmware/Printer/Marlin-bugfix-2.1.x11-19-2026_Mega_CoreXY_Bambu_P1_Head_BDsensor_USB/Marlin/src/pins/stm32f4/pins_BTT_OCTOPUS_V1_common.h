@@ -55,13 +55,6 @@
 #define  I2C_BD_DELAY  30      // default value is 20, should be in the range [10,30].
 
 //
-// SLOT A USB
-//
-
-//#define USB_CS_PIN    SD_SS_PIN
-//#define USB_INTR_PIN  SD_DETECT_PIN
-
-//
 // Trinamic Stallguard pins
 //
 #define X_DIAG_PIN                          PG6   // X-STOP
