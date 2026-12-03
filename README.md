@@ -28,6 +28,7 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Working toggles with NVS persistence, PID popup, numpad, and settings screens
 - All Driver screens
 - temperature beeps, when temp reaches target
+- Marlin Advanced Pause support  Purge More / Continue
 ## Hardware
 
 - Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
@@ -48,7 +49,35 @@ Open source – feel free to fork and improve.
 
 
 *******************************************************************************************************************
+12-3-2026
 
+## Pause / Resume & Settings Improvements
+
+<img width="4080" height="3060" alt="20261202_153530 1" src="https://github.com/user-attachments/assets/0472df1d-b1a5-4cfc-b06b-34495fed7d95" />
+
+
+### Pause & Resume
+- Implemented Marlin Advanced Pause support with host prompts (`HOST_PROMPT_SUPPORT`).
+- Pause button sends `M25` (park nozzle). After 5 seconds a popup appears with **PurgeMore** and **Continue**.
+- Continue sends `M876 S1` to resume; PurgeMore sends `M876 S0`.
+- Filament runout (`//action:prompt_begin FilamentRunout`) also triggers the same popup.
+- Removed dependency on a physical LCD; uses `EMERGENCY_PARSER` for headless operation.
+
+### Settings Toggles
+- Toggles now persist across reboots (NVS) and sync to Marlin on startup.
+- Power-loss recovery (`M413`), filament sensor (`M412`), and motion sensor settings are saved and restored.
+- Motion sensor and filament sensor are linked for BTT smart filament sensor:
+  - Motion ON → automatically enables filament sensor (`M412 S1 L10`)
+  - Filament OFF → automatically disables motion sensor (`M412 S0`)
+  - Motion OFF → switch-only mode (`M412 S1 L0`)
+- Settings are also written to Marlin EEPROM (`M500`).
+
+### Other
+- Fixed LVGL lock misuse that was breaking the file browser and UI updates.
+- Disabled false SD-card-detect triggers that were aborting prints after resume.
+
+
+********************************
 12-2-2026
 ## Progress
 
@@ -57,7 +86,7 @@ Open source – feel free to fork and improve.
         return; // Prevent M22/M21/M20 from interrupting an active print
     }
 
-
+*********************************
 
 
 11-30-2026
@@ -69,6 +98,7 @@ Open source – feel free to fork and improve.
 
 <img width="1005" height="582" alt="Screenshot 2026-11-30 203531" src="https://github.com/user-attachments/assets/89b7f3a2-ffe1-4541-b373-bebc0964f8a7" />
 
+********************************
 
 11-29-2026
 ## Progress
@@ -88,7 +118,7 @@ Z2 (second)	M906 Z<val> I1	M914 Z<val> I1	M913 Z<val> I1	M569 S1 Z I1
 Z3 (third)	M906 Z<val> I2	M914 Z<val> I2	M913 Z<val> I2	M569 S1 Z I2
 
 
-
+********************************
 
 11-29-2026
 
@@ -96,7 +126,7 @@ Z3 (third)	M906 Z<val> I2	M914 Z<val> I2	M913 Z<val> I2	M569 S1 Z I2
 
 - "Working toggles with NVS persistence, PID popup, numpad, and settings screens"
 
-
+********************************
 
 11-28-2026
 ### 1. Grok Updates
@@ -111,11 +141,7 @@ Z3 (third)	M906 Z<val> I2	M914 Z<val> I2	M913 Z<val> I2	M569 S1 Z I2
 <img width="742" height="450" alt="Screenshot 2026-11-28 194123" src="https://github.com/user-attachments/assets/ca08ba8a-733e-42de-bad8-1d2368fc4e96" />
 
 
-
-
-
-
-
+********************************
 
 11-28-2026
 
@@ -142,16 +168,14 @@ Z3 (third)	M906 Z<val> I2	M914 Z<val> I2	M913 Z<val> I2	M569 S1 Z I2
 <img width="822" height="589" alt="image" src="https://github.com/user-attachments/assets/39ee67d2-8010-46f6-80d7-02cfee6ce0cc" />
 
 
-
+********************************
 
 11-23-2026  Gemini Finished FILAMENT MANAGEMENT Screen
 
 <img width="743" height="452" alt="image" src="https://github.com/user-attachments/assets/ae5f052f-5c1c-4231-8c24-3fb3e1467281" />
 
 
-
-
-
+********************************
 
 11-22-2026   Progess
 
@@ -168,9 +192,6 @@ Gemini fixed and wired in the POPUP tune screen
 <img width="743" height="458" alt="image" src="https://github.com/user-attachments/assets/f311a8b6-225c-401d-8e3b-93ee0179a769" />
 
 every button worked!
-
-
-
 
 
 Prints! Lots of work to yet do to tie things together.
