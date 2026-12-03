@@ -28,6 +28,7 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Working toggles with NVS persistence, PID popup, numpad, and settings screens
 - All Driver screens
 - temperature beeps, when temp reaches target
+- Marlin Advanced Pause support  Purge More / Continue
 ## Hardware
 
 - Elecrow CrowPanel Advance 7-inch (ESP32-S3, GT911 touch)
@@ -51,6 +52,9 @@ Open source – feel free to fork and improve.
 12-3-2026
 
 ## Pause / Resume & Settings Improvements
+
+<img width="4080" height="3060" alt="20261202_153530 1" src="https://github.com/user-attachments/assets/0472df1d-b1a5-4cfc-b06b-34495fed7d95" />
+
 
 ### Pause & Resume
 - Implemented Marlin Advanced Pause support with host prompts (`HOST_PROMPT_SUPPORT`).
