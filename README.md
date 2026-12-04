@@ -61,11 +61,6 @@ Previously, incoming `T:` and `B:` telemetry lines in `main.cpp` set the LVGL ar
 - **Target vs. Current Telemetry (`main.cpp`):** Update current temperature labels from `hcur` / `bcur`, and only sync arc values and target labels from `hset` / `bset` when `!ui_should_ignore_*_sync()`.
 - **C / C++ Linkage:** Include C headers from `main.cpp` inside an `extern "C"` block so C++ symbol name mangling does not cause `undefined reference` linker errors:
 
-```cpp
-extern "C" {
-#include "hmi_ui_sync.h"
-}
-
 
 *******************************************************************************************************************
 12-3-2026
