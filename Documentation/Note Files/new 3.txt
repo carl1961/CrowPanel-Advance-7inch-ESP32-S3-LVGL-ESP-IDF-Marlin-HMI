@@ -1,0 +1,33 @@
+#define PINS_DEBUGGING
+
+//#define USE_OTG_USB_HOST
+#define MULTI_VOLUME
+
+
+#elif SD_CONNECTION_IS(CUSTOM_CABLE)
+  // Custom SPI on J69 (WiFi Header) - SPI2
+  #define SD_SS_PIN     PB12
+  #define SD_SCK_PIN    PB13
+  #define SD_MISO_PIN   PC2
+  #define SD_MOSI_PIN   PC3
+  #define SD_DETECT_PIN PD7
+#endif 
+  
+  
+  
+  /*
+// Now test the popup outside the lock
+vTaskDelay(pdMS_TO_TICKS(2000));   // let UI finish loading
+
+if (lvgl_port_lock(portMAX_DELAY)) {
+    show_pause_popup(true);
+    lvgl_port_unlock();
+}
+
+vTaskDelay(pdMS_TO_TICKS(10000));
+
+if (lvgl_port_lock(portMAX_DELAY)) {
+    show_pause_popup(false);
+    lvgl_port_unlock();
+}
+// 

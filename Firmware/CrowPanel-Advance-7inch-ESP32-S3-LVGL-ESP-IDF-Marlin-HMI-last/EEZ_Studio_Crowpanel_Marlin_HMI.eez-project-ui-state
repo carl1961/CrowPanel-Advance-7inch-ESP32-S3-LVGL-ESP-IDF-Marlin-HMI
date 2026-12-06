@@ -1,7 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/4",
-    "selectedActionObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/actions/276",
+    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/0",
     "selectedStyleObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/lvglStyles/styles/12",
     "selectedFontObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/fonts/18",
     "selectedBitmapObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/bitmaps/5",
@@ -75,7 +74,7 @@
           {
             "type": "border",
             "selected": 0,
-            "size": 163.93619918823242,
+            "size": 52.70182418823242,
             "location": "bottom",
             "children": [
               {
@@ -154,8 +153,7 @@
                       "enableClose": false,
                       "icon": "material:code"
                     }
-                  ],
-                  "active": true
+                  ]
                 },
                 {
                   "type": "tabset",
@@ -201,10 +199,10 @@
                 {
                   "type": "tab",
                   "id": "#200d97f1-d908-449e-b20f-0af2be9900d8",
-                  "name": "JOG_Screen",
+                  "name": "MainScreen",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/4",
+                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/0",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -229,7 +227,8 @@
                       "enableClose": false,
                       "icon": "svg:properties"
                     }
-                  ]
+                  ],
+                  "active": true
                 },
                 {
                   "type": "tabset",
@@ -1085,7 +1084,9 @@
           "8": {},
           "11": {},
           "12": {},
-          "13": {},
+          "13": {
+            "$selected": true
+          },
           "15": {},
           "16": {},
           "17": {},
@@ -1136,19 +1137,22 @@
           "23": {},
           "32": {},
           "37": {},
-          "44": {},
+          "44": {
+            "$selected": true
+          },
           "45": {},
           "46": {},
           "47": {},
           "48": {},
-          "49": {
-            "$selected": true
-          },
+          "49": {},
           "50": {},
           "53": {},
           "54": {},
           "58": {
-            "2": {}
+            "2": {},
+            "3": {
+              "0": {}
+            }
           }
         }
       },
@@ -1171,9 +1175,7 @@
       "selectionBack": {
         "0": {
           "0": {},
-          "1": {
-            "$selected": true
-          },
+          "1": {},
           "2": {
             "0": {}
           },
@@ -1182,7 +1184,9 @@
           "7": {},
           "8": {},
           "9": {},
-          "10": {},
+          "10": {
+            "11": {}
+          },
           "11": {
             "3": {}
           },
@@ -1213,7 +1217,10 @@
           "1": {},
           "2": {},
           "3": {
-            "2": {}
+            "2": {},
+            "11": {
+              "$selected": true
+            }
           },
           "5": {},
           "6": {},
@@ -1225,7 +1232,7 @@
       "transform": {
         "translate": {
           "x": -405.19091796875,
-          "y": -129.3600007215358
+          "y": -238.90451049804688
         },
         "scale": 1
       },
@@ -1245,9 +1252,7 @@
           "3": {},
           "14": {},
           "19": {},
-          "20": {
-            "$selected": true
-          },
+          "20": {},
           "31": {},
           "44": {},
           "47": {},
@@ -1391,9 +1396,7 @@
           "10": {},
           "12": {},
           "26": {},
-          "27": {
-            "$selected": true
-          },
+          "27": {},
           "30": {},
           "31": {},
           "36": {
@@ -1403,12 +1406,13 @@
             "0": {}
           },
           "39": {},
+          "40": {},
           "41": {}
         }
       },
       "transform": {
         "translate": {
-          "x": -336.04131591796875,
+          "x": -338.23223388671875,
           "y": -240.00000000000006
         },
         "scale": 1
@@ -1657,7 +1661,10 @@
   "lvglState": "DEFAULT",
   "lvglExpandedPropertiesGroup": [
     "BACKGROUND",
-    "TEXT"
+    "TEXT",
+    "BORDER",
+    "SHADOW",
+    "MISCELLANEOUS"
   ],
   "showInactiveFlowsInDebugger": true,
   "globalFlowZoom": true,

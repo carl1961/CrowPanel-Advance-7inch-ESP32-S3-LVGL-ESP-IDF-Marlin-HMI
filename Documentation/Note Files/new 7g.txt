@@ -1,0 +1,249 @@
+// ========== Popup ==========
+
+static lv_obj_t *pause_popup = NULL;
+static lv_obj_t *btn_resume = NULL;
+
+static lv_obj_t *filament_popup = NULL;
+static lv_obj_t *btn_purge = NULL;
+static lv_obj_t *btn_continue = NULL;
+
+static lv_obj_t *insert_filament_popup = NULL;
+static lv_obj_t *btn_ok = NULL;
+
+// ========== Pause Resume Popup ==========
+
+static void resume_event_cb(lv_event_t *e) {
+    if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
+        if (s_pause_timer != NULL) {
+            lv_timer_del(s_pause_timer);
+            s_pause_timer = NULL;
+        }
+        send_gcode("M24");
+        send_gcode("M108");
+        show_pause_popup(false);
+        print_state_set_paused(false);
+    }
+}
+
+void create_pause_popup(void) {
+    pause_popup = lv_obj_create(lv_layer_top());
+    lv_obj_set_size(pause_popup, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_color(pause_popup, lv_color_hex(0x000000), 0);
+    lv_obj_set_style_bg_opa(pause_popup, LV_OPA_70, 0);
+    lv_obj_set_style_border_width(pause_popup, 0, 0);
+    lv_obj_add_flag(pause_popup, LV_OBJ_FLAG_HIDDEN);
+
+    lv_obj_t *box = lv_obj_create(pause_popup);
+    lv_obj_set_size(box, 300, 200);
+    lv_obj_center(box);
+    lv_obj_set_style_bg_color(box, lv_color_hex(0x2c2c2c), 0);
+    lv_obj_set_style_radius(box, 12, 0);
+
+    lv_obj_t *label = lv_label_create(box);
+    lv_label_set_text(label, "Paused");
+    lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 15);
+    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), 0);
+
+    btn_resume = lv_btn_create(box);
+    lv_obj_set_size(btn_resume, 130, 45);
+    lv_obj_align(btn_resume, LV_ALIGN_BOTTOM_MID, 0, -15);
+    lv_obj_set_style_bg_color(btn_resume, lv_color_hex(0x08ed05), 0);
+    lv_obj_add_event_cb(btn_resume, resume_event_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *lbl_resume = lv_label_create(btn_resume);
+    lv_label_set_text(lbl_resume, "Resume");
+    lv_obj_center(lbl_resume);
+    lv_obj_set_style_text_color(lbl_resume, lv_color_hex(0x000000), 0);
+}
+
+void show_pause_popup(bool show) {
+    if (s_pause_timer != NULL) {
+        lv_timer_del(s_pause_timer);
+        s_pause_timer = NULL;
+    }
+
+    if (show) {
+        if (pause_popup) {
+            lv_obj_del(pause_popup);
+            pause_popup = NULL;
+        }
+        create_pause_popup();
+
+        if (pause_popup) {
+            lv_obj_clear_flag(pause_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_move_foreground(pause_popup);
+            lv_obj_invalidate(pause_popup);
+        }
+    } else {
+        if (pause_popup) {
+            lv_obj_add_flag(pause_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_invalidate(pause_popup);
+        }
+    }
+}
+
+
+// ========== Insert Filament Popup ==========
+
+static void insert_filament_event_cb(lv_event_t *e) {
+    if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
+        if (s_pause_timer != NULL) {
+            lv_timer_del(s_pause_timer);
+            s_pause_timer = NULL;
+        }
+        send_gcode("M24");
+        send_gcode("M108");
+        show_insert_filament_popup(false);
+        print_state_set_insert(false);
+    }
+}
+
+void create_insert_filament_popup(void) {
+    insert_filament_popup = lv_obj_create(lv_layer_top());
+    lv_obj_set_size(insert_filament_popup, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_color(insert_filament_popup, lv_color_hex(0x000000), 0);
+    lv_obj_set_style_bg_opa(insert_filament_popup, LV_OPA_70, 0);
+    lv_obj_set_style_border_width(insert_filament_popup, 0, 0);
+    lv_obj_add_flag(insert_filament_popup, LV_OBJ_FLAG_HIDDEN);
+
+    lv_obj_t *box = lv_obj_create(insert_filament_popup);
+    lv_obj_set_size(box, 320, 200);
+    lv_obj_center(box);
+    lv_obj_set_style_bg_color(box, lv_color_hex(0x2c2c2c), 0);
+    lv_obj_set_style_radius(box, 12, 0);
+
+    lv_obj_t *label = lv_label_create(box);
+    lv_label_set_text(label, "Insert Filament");
+    lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 15);
+    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), 0);
+
+    btn_ok = lv_btn_create(box);
+    lv_obj_set_size(btn_ok, 130, 45);
+    lv_obj_align(btn_ok, LV_ALIGN_BOTTOM_MID, 0, -15);
+    lv_obj_set_style_bg_color(btn_ok, lv_color_hex(0x08ed05), 0);
+    lv_obj_add_event_cb(btn_ok, ok_event_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *lbl_ok = lv_label_create(btn_ok);
+    lv_label_set_text(lbl_ok, "OK");
+    lv_obj_center(lbl_ok);
+    lv_obj_set_style_text_color(lbl_ok, lv_color_hex(0x000000), 0);
+}
+
+void show_insert_filament_popup(bool show) {
+    if (s_pause_timer != NULL) {
+        lv_timer_del(s_pause_timer);
+        s_pause_timer = NULL;
+    }
+
+    if (show) {
+        if (insert_filament_popup) {
+            lv_obj_del(insert_filament_popup);
+            insert_filament_popup = NULL;
+        }
+        create_insert_filament_popup();
+
+        if (insert_filament_popup) {
+            lv_obj_clear_flag(insert_filament_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_move_foreground(insert_filament_popup);
+            lv_obj_invalidate(insert_filament_popup);
+        }
+    } else {
+        if (insert_filament_popup) {
+            lv_obj_add_flag(insert_filament_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_invalidate(insert_filament_popup);
+        }
+    }
+}
+
+
+
+// ========== Filament change Popup ==========
+
+
+
+static void purge_more_event_cb(lv_event_t *e) {
+    if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
+        send_gcode("M876 S0");
+    }
+}
+
+static void continue_event_cb(lv_event_t *e) {
+    if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
+        if (s_pause_timer != NULL) {
+            lv_timer_del(s_pause_timer);
+            s_pause_timer = NULL;
+        }
+        send_gcode("M876 S1");
+        send_gcode("M108");
+        show_filament_popup(false);
+        print_state_set_paused(false);
+    }
+}
+
+void create_filament_popup(void) {
+    filament_popup = lv_obj_create(lv_layer_top());
+    lv_obj_set_size(filament_popup, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_color(filament_popup, lv_color_hex(0x000000), 0);
+    lv_obj_set_style_bg_opa(filament_popup, LV_OPA_70, 0);
+    lv_obj_set_style_border_width(filament_popup, 0, 0);
+    lv_obj_add_flag(filament_popup, LV_OBJ_FLAG_HIDDEN);
+
+    lv_obj_t *box = lv_obj_create(filament_popup);
+    lv_obj_set_size(box, 300, 200);
+    lv_obj_center(box);
+    lv_obj_set_style_bg_color(box, lv_color_hex(0x2c2c2c), 0);
+    lv_obj_set_style_radius(box, 12, 0);
+
+    lv_obj_t *label = lv_label_create(box);
+    lv_label_set_text(label, "Filament Change");
+    lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 15);
+    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), 0);
+
+    btn_purge = lv_btn_create(box);
+    lv_obj_set_size(btn_purge, 110, 45);
+    lv_obj_align(btn_purge, LV_ALIGN_BOTTOM_LEFT, 5, -15);
+    lv_obj_set_style_bg_color(btn_purge, lv_color_hex(0xfba002), 0);
+    lv_obj_add_event_cb(btn_purge, purge_more_event_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *lbl_purge = lv_label_create(btn_purge);
+    lv_label_set_text(lbl_purge, "PurgeMore");
+    lv_obj_center(lbl_purge);
+    lv_obj_set_style_text_color(lbl_purge, lv_color_hex(0x000000), 0);
+
+    btn_continue = lv_btn_create(box);
+    lv_obj_set_size(btn_continue, 110, 45);
+    lv_obj_align(btn_continue, LV_ALIGN_BOTTOM_RIGHT, -5, -15);
+    lv_obj_set_style_bg_color(btn_continue, lv_color_hex(0x08ed05), 0);
+    lv_obj_add_event_cb(btn_continue, continue_event_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *lbl_cont = lv_label_create(btn_continue);
+    lv_label_set_text(lbl_cont, "Continue");
+    lv_obj_center(lbl_cont);
+    lv_obj_set_style_text_color(lbl_cont, lv_color_hex(0x000000), 0);
+}
+
+void show_filament_popup(bool show) {
+    if (s_pause_timer != NULL) {
+        lv_timer_del(s_pause_timer);
+        s_pause_timer = NULL;
+    }
+
+    if (show) {
+        if (filament_popup) {
+            lv_obj_del(filament_popup);
+            filament_popup = NULL;
+        }
+        create_filament_popup();
+
+        if (filament_popup) {
+            lv_obj_clear_flag(filament_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_move_foreground(filament_popup);
+            lv_obj_invalidate(filament_popup);
+        }
+    } else {
+        if (filament_popup) {
+            lv_obj_add_flag(filament_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_invalidate(filament_popup);
+        }
+    }
+}

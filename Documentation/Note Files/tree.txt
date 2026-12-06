@@ -1,0 +1,18 @@
+The CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI repo is actively under development, with updates as recent as today (Dec 6, 2026).Project OverviewThis is a custom touchscreen HMI (human-machine interface) for Marlin 3D printers, running on the Elecrow CrowPanel Advance 7" (ESP32-S3, 800×480 RGB IPS, GT911 touch, BM8563 RTC, STC8H1K28 I2C extender/buzzer). It uses ESP-IDF v5.5.4 + LVGL 8.4 + EEZ Studio. Communication with Marlin is over UART (G-code + telemetry parsing for temps, positions, progress, //action: prompts, etc.). Tested with Marlin bugfix-2.1.x.The author (carl1961) notes he is not a professional programmer and relies heavily on AI assistance. There is also an older related repo: 3D-Printer-Controller-CrowPanel-HMI.Current Features (as of the README)
+Main, Print, Jog, Settings, Driver, Filament management, and related screens
+Live temperatures, coordinates, print progress
+Motion/settings editing (steps/mm, accel, PID, probe offset, retraction, etc.) with numeric keypad
+PID autotune popup
+File browser (dark theme)
+Auto bed leveling / Z stepper auto-align
+Z babystepping
+NVS-persisted toggles (synced to Marlin + M500)
+Temperature beeps, external buzzer option (SFM-27 on IO8)
+Marlin Advanced Pause / filament change support (M25 / M876 / M108 host prompts)
+Power-off / reboot confirmation modals
+Recent Updates (from README + commits)Dec 6, 2026 — Active print safety & pause/filament handling:
+File browser locked (dimmed + disabled) during an active print; blocks M20/M21/M22 etc.
+Stop print confirmation dialog + safe abort sequence (M524, cool down, Z lift, park X)
+Improved pause/resume handshake and filament runout / M600 popups (Insert Filament → Filament Change with PurgeMore/Continue), including external buzzer alert
+Cleaner Marlin //action:prompt_begin parsing so popups don’t overlap or miss state resets
+Dec 3, 2026 — Pause/resume refinements, NVS-persisted settings toggles (power-loss recovery, filament/motion sensors with BTT smart sensor linking), LVGL lock fixes, and false SD-detect abort prevention.Earlier (late Nov) — Homing status persistence, M500 long beep, telemetry filtering for cleaner logs, temperature arc sync holdoff (so knobs don’t snap back), driver screens (M906/M914/M913/M569 for multiple Z axes), filament management screen, etc.Latest commits today include an “updates” commit and a README update describing the new safety features.The project is still a work-in-progress (roughly ~80% as noted on EEVblog around Nov 28). Next steps in the README include further cleanup of warnings and refinements.Firmware, EEZ Studio screens, documentation, and a sample Marlin config are in the repo under Firmware/ and related folders. Clone and build with ESP-IDF 5.5.4 if you want to try or contribute.
