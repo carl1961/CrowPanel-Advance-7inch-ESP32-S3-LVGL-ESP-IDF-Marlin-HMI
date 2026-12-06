@@ -1994,15 +1994,6 @@
       "name": "print_status_log_setting_screen"
     },
     {
-      "objID": "897a9e57-1667-48d1-d229-8cbb8b9042f5",
-      "components": [],
-      "connectionLines": [],
-      "localVariables": [],
-      "componentGroups": [],
-      "userProperties": [],
-      "name": "advanced_ok_toggle_settings_screen"
-    },
-    {
       "objID": "a577df66-071b-4726-d788-20405aae7a32",
       "components": [],
       "connectionLines": [],
@@ -2622,6 +2613,15 @@
       "componentGroups": [],
       "userProperties": [],
       "name": "save_button_z_stepper_driver_screen"
+    },
+    {
+      "objID": "b77386bf-851c-4be5-a488-90266ac24be7",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "motion_sensor_toggle_settings_screen"
     }
   ],
   "userPages": [
@@ -8419,8 +8419,8 @@
               "type": "LVGLLabelWidget",
               "left": 152,
               "top": 135,
-              "width": 69,
-              "height": 50,
+              "width": 61,
+              "height": 44,
               "customInputs": [],
               "customOutputs": [],
               "style": {
@@ -8455,7 +8455,7 @@
                   "MAIN": {
                     "DEFAULT": {
                       "text_color": "#FBF7F7",
-                      "text_font": "MONTSERRAT_46"
+                      "text_font": "MONTSERRAT_40"
                     }
                   }
                 }
@@ -8580,8 +8580,8 @@
               "type": "LVGLLabelWidget",
               "left": 157,
               "top": 324,
-              "width": 59,
-              "height": 50,
+              "width": 52,
+              "height": 44,
               "customInputs": [],
               "customOutputs": [],
               "style": {
@@ -8616,7 +8616,7 @@
                   "MAIN": {
                     "DEFAULT": {
                       "text_color": "#FBF7F7",
-                      "text_font": "MONTSERRAT_46"
+                      "text_font": "MONTSERRAT_40"
                     }
                   }
                 }
@@ -32483,7 +32483,7 @@
               "type": "LVGLLabelWidget",
               "left": 404,
               "top": 72,
-              "width": 101,
+              "width": 105,
               "height": 16,
               "customInputs": [],
               "customOutputs": [],
@@ -32524,7 +32524,7 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "Advanced OK",
+              "text": "Motion Sensor",
               "textType": "literal",
               "longMode": "WRAP",
               "recolor": false,
@@ -33271,11 +33271,11 @@
                   "objID": "cf9af012-d5ee-4218-8298-886b767111b9",
                   "eventName": "VALUE_CHANGED",
                   "handlerType": "action",
-                  "action": "advanced_ok_toggle_settings_screen",
+                  "action": "motion_sensor_toggle_settings_screen",
                   "userData": 0
                 }
               ],
-              "identifier": "AdvancedOkToggleSettingsScreen",
+              "identifier": "MotionSensorToggleSettingsScreen",
               "leftUnit": "px",
               "topUnit": "px",
               "widthUnit": "px",
@@ -33751,7 +33751,7 @@
             {
               "objID": "2f86fdb9-9413-48b1-a8b6-1c54f9500f6b",
               "type": "LVGLLabelWidget",
-              "left": 533,
+              "left": 523,
               "top": 73,
               "width": 123,
               "height": 16,

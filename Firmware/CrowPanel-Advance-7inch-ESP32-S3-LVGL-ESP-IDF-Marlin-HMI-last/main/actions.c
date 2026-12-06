@@ -18,7 +18,7 @@
 #define NVS_NAMESPACE "settings"
 
 
-
+extern bool ui_is_print_active(void);
 
 extern void send_gcode(const char *cmd);
 extern void jog_screen_set_status(const char *msg);
@@ -30,6 +30,17 @@ static bool pid_running = false;
 static lv_obj_t *s_save_prompt_box = NULL;
 static bool s_z_auto_align_enabled = false;
 static bool s_abl_enabled = false;
+static bool nvs_load_bool(const char *key, bool default_val);
+void create_pause_popup(void);
+
+void show_pause_popup(bool show);
+
+static void show_pause_popup_timer_cb(lv_timer_t *timer) {
+    show_pause_popup(true);
+    lv_timer_del(timer);   // one-shot
+}
+
+
 #define LOG_TEXTAREA_MAX_CHARS 2500
 #define LOG_TEXTAREA_TRIM_BATCH 500
 static int s_brightness = 70;   // 0–100
@@ -37,6 +48,8 @@ float s_fade_height = 10.0f;
 float s_home_x = 0.0f;
 float s_home_y = 0.0f;
 float s_home_z = 0.0f;
+
+
 
 static bool is_routine_telemetry_line(const char *s) {
     if (s == NULL || s[0] == '\0') return true;
@@ -94,6 +107,7 @@ static void cap_textarea_length(lv_obj_t *ta, size_t max_chars) {
 
 void settings_screen_sync_toggles(void)
 {
+    // Z auto-align (local only)
     if (objects.z_auto_align_switch_settings_screen) {
         if (s_z_auto_align_enabled)
             lv_obj_add_state(objects.z_auto_align_switch_settings_screen, LV_STATE_CHECKED);
@@ -101,13 +115,70 @@ void settings_screen_sync_toggles(void)
             lv_obj_clear_state(objects.z_auto_align_switch_settings_screen, LV_STATE_CHECKED);
     }
 
+    // ABL (local only)
     if (objects.abl_toggle_settings_screen) {
         if (s_abl_enabled)
             lv_obj_add_state(objects.abl_toggle_settings_screen, LV_STATE_CHECKED);
         else
             lv_obj_clear_state(objects.abl_toggle_settings_screen, LV_STATE_CHECKED);
     }
+
+	
+	// Motion Sensor
+	if (objects.motion_sensor_toggle_settings_screen) {
+		bool on = nvs_load_bool("motion_sensor", false);
+    if (on) {
+        lv_obj_add_state(objects.motion_sensor_toggle_settings_screen, LV_STATE_CHECKED);
+        send_gcode("M412 S1 L10");
+        // also ensure filament is marked on
+        bool on = nvs_load_bool("filament_sensor", true);
+    } else {
+        lv_obj_clear_state(objects.motion_sensor_toggle_settings_screen, LV_STATE_CHECKED);
+        // leave filament as-is (or send M412 S1 L0 if filament is on)
+    }
+	}
+    
+    // Filament sensor – only ever enable
+    if (objects.filament_sensor_toggle_settings_screen) {
+        bool on = nvs_load_bool("filament_sensor", true);
+        if (on) {
+            lv_obj_add_state(objects.filament_sensor_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M412 S1");
+        } else {
+            lv_obj_clear_state(objects.filament_sensor_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M412 S0");
+		}	
+    }
+
+    // Power-loss recovery
+    if (objects.power_recovery_toggle_settings_screen) {
+        bool on = nvs_load_bool("power_recovery", true);
+        if (on) {
+            lv_obj_add_state(objects.power_recovery_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M413 S1");
+			
+        } else {
+            lv_obj_clear_state(objects.power_recovery_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M413 S0");
+			
+        }
+    }
+
+    // Serial always-on
+    if (objects.serial_always_on_toggle_settings_screen) {
+        bool on = nvs_load_bool("serial_always_on", true);
+        if (on) {
+            lv_obj_add_state(objects.serial_always_on_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M155 S2");
+			
+        } else {
+            lv_obj_clear_state(objects.serial_always_on_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M155 S0");
+			
+        }
+    }
 }
+
 
 // NVS
 
@@ -792,6 +863,10 @@ void action_show_keyboard(lv_event_t * e) {
 
 
 void action_refresh_file_list_button(lv_event_t * e) {
+    if (ui_is_print_active()) {
+        return; // Prevent M22/M21/M20 from interrupting an active print
+    }
+
     // Clear the file browser list widget directly on button press
     if (objects.file_browser_list) {
         lv_obj_clean(objects.file_browser_list);
@@ -902,6 +977,8 @@ void action_stop_button_print_screen(lv_event_t *e) {
         send_gcode("M104 S0\n");
         send_gcode("M140 S0\n");
         send_gcode("M106 S0\n");
+		send_gcode("G1 Z10 F600\n");
+		send_gcode("G28 X\n");
     }
 }
 
@@ -1051,7 +1128,6 @@ void action_bed_arc_print_screen(lv_event_t *e) {
 }
 
 // ─── Pause/Resume Print ─────────────────────────────────────────────────────────────
-
 static bool s_is_paused = false;
 
 static void apply_pause_resume_visuals(bool paused) {
@@ -1062,7 +1138,6 @@ static void apply_pause_resume_visuals(bool paused) {
         lv_label_set_text(label_obj, paused ? "RESUME" : "PAUSE");
         lv_obj_set_style_text_color(label_obj, lv_color_hex(0xffffff), LV_PART_MAIN);
     }
-
     if (btn_obj != NULL) {
         uint32_t bg_hex = paused ? 0x08ed05U : 0xfba002U;
         lv_obj_set_style_bg_color(btn_obj, lv_color_hex(bg_hex), LV_PART_MAIN);
@@ -1076,24 +1151,18 @@ void ui_set_paused_state(bool paused) {
 }
 
 void action_pause_resume_button_label(lv_event_t *e) {
-    lv_event_code_t code = lv_event_get_code(e);
-    if (code == LV_EVENT_PRESSED || code == LV_EVENT_CLICKED) {
-        ESP_LOGI("PAUSE", "Pause/Resume triggered (code=%d), state=%d", (int)code, (int)s_is_paused);
-        if (!s_is_paused) {
-            send_gcode("M25\n");
-            // Lift nozzle 10mm away from the part (relative move, then back to absolute)
-            send_gcode("G91\n");
-            send_gcode("G1 Z10 F600\n");
-            send_gcode("G90\n");
-            ui_set_paused_state(true);
-        } else {
-            // Lower nozzle back 10mm before resuming SD/USB playback
-            send_gcode("G91\n");
-            send_gcode("G1 Z-10 F600\n");
-            send_gcode("G90\n");
-            send_gcode("M24\n");
-            ui_set_paused_state(false);
-        }
+    if (lv_event_get_code(e) != LV_EVENT_PRESSED &&
+        lv_event_get_code(e) != LV_EVENT_CLICKED) {
+        return;
+    }
+
+    if (!s_is_paused) {
+        // Pause
+        send_gcode("M25\n");
+        ui_set_paused_state(true);
+
+        // Show popup after 5 seconds
+        lv_timer_create(show_pause_popup_timer_cb, 5000, NULL);
     }
 }
 
@@ -2234,26 +2303,61 @@ void action_manual_bed_pid_button_settings_screen(lv_event_t *e)
 
 // ========== Settings Screen Toggles ==========
 
-void action_advanced_ok_toggle_settings_screen(lv_event_t *e)
+void action_motion_sensor_toggle_settings_screen(lv_event_t *e)
 {
     lv_obj_t *sw = lv_event_get_target(e);
     bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
-    send_gcode(on ? "M412 S1" : "M412 S0");
+
+    nvs_save_bool("motion_sensor", on);
+
+    if (on) {
+        // Motion on → also force filament sensor on
+        send_gcode("M412 S1 L10");
+        nvs_save_bool("filament_sensor", true);
+
+        // Update the filament switch UI if it exists
+        if (objects.filament_sensor_toggle_settings_screen) {
+            lv_obj_add_state(objects.filament_sensor_toggle_settings_screen, LV_STATE_CHECKED);
+        }
+    } else {
+        // Motion off → switch only (filament still on)
+        send_gcode("M412 S1 L0");
+    }
+
+    send_gcode("M500");
 }
 
 void action_power_recovery_toggle_settings_screen(lv_event_t *e)
 {
     lv_obj_t *sw = lv_event_get_target(e);
     bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+	nvs_save_bool("power_recovery", on);
     send_gcode(on ? "M413 S1" : "M413 S0");
+	send_gcode("M500");   
 }
 
 void action_filament_sensor_toggle_settings_screen(lv_event_t *e)
 {
     lv_obj_t *sw = lv_event_get_target(e);
     bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
-    send_gcode(on ? "M412 S1" : "M412 S0");
+
+    nvs_save_bool("filament_sensor", on);
+
+    if (on) {
+        send_gcode("M412 S1");
+    } else {
+        // Filament off → also force motion off
+        send_gcode("M412 S0");
+        nvs_save_bool("motion_sensor", false);
+
+        if (objects.motion_sensor_toggle_settings_screen) {
+            lv_obj_clear_state(objects.motion_sensor_toggle_settings_screen, LV_STATE_CHECKED);
+        }
+    }
+
+    send_gcode("M500");
 }
+
 
 void action_abl_toggle_settings_screen(lv_event_t *e)
 {
@@ -2274,7 +2378,9 @@ void action_serial_always_on_toggle_settings_screen(lv_event_t *e)
 {
     lv_obj_t *sw = lv_event_get_target(e);
     bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+	nvs_save_bool("serial_always_on", on);
     send_gcode(on ? "M155 S2" : "M155 S0");
+	send_gcode("M500");
 }
 
 void action_z_auto_align_switch_settings_screen(lv_event_t *e)
@@ -2482,6 +2588,93 @@ void show_home_offset_popup(void)
     lv_obj_clear_flag(home_popup, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_foreground(home_popup);
 }
+
+// ========== Pause Filament change Popup ==========
+
+static lv_obj_t *pause_popup = NULL;
+static lv_obj_t *btn_purge = NULL;
+static lv_obj_t *btn_continue = NULL;
+
+static void purge_more_event_cb(lv_event_t *e) {
+    if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
+        send_gcode("M876 S0\n");
+		
+    }
+}
+
+static void continue_event_cb(lv_event_t *e) {
+    if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
+        send_gcode("M876 S1\n");
+        show_pause_popup(false);
+		ui_set_paused_state(false);   // change button back to “PAUSE”
+    }
+}
+
+void create_pause_popup(void) {
+    pause_popup = lv_obj_create(lv_layer_top());
+    lv_obj_set_size(pause_popup, LV_PCT(100), LV_PCT(100));
+    lv_obj_set_style_bg_color(pause_popup, lv_color_hex(0x000000), 0);
+    lv_obj_set_style_bg_opa(pause_popup, LV_OPA_70, 0);
+    lv_obj_set_style_border_width(pause_popup, 0, 0);
+    lv_obj_add_flag(pause_popup, LV_OBJ_FLAG_HIDDEN);
+
+    lv_obj_t *box = lv_obj_create(pause_popup);
+    lv_obj_set_size(box, 300, 200);
+    lv_obj_center(box);
+    lv_obj_set_style_bg_color(box, lv_color_hex(0x2c2c2c), 0);
+    lv_obj_set_style_radius(box, 12, 0);
+
+    lv_obj_t *label = lv_label_create(box);
+    lv_label_set_text(label, "Paused");
+    lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 15);
+    lv_obj_set_style_text_color(label, lv_color_hex(0xffffff), 0);
+
+    btn_purge = lv_btn_create(box);
+    lv_obj_set_size(btn_purge, 110, 45);
+    lv_obj_align(btn_purge, LV_ALIGN_BOTTOM_LEFT, 5, -15);
+    lv_obj_set_style_bg_color(btn_purge, lv_color_hex(0xfba002), 0);
+    lv_obj_add_event_cb(btn_purge, purge_more_event_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *lbl_purge = lv_label_create(btn_purge);
+    lv_label_set_text(lbl_purge, "PurgeMore");
+    lv_obj_center(lbl_purge);
+    lv_obj_set_style_text_color(lbl_purge, lv_color_hex(0x000000), 0);
+
+    btn_continue = lv_btn_create(box);
+    lv_obj_set_size(btn_continue, 110, 45);
+    lv_obj_align(btn_continue, LV_ALIGN_BOTTOM_RIGHT, -5, -15);
+    lv_obj_set_style_bg_color(btn_continue, lv_color_hex(0x08ed05), 0);
+    lv_obj_add_event_cb(btn_continue, continue_event_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *lbl_cont = lv_label_create(btn_continue);
+    lv_label_set_text(lbl_cont, "Continue");
+    lv_obj_center(lbl_cont);
+    lv_obj_set_style_text_color(lbl_cont, lv_color_hex(0x000000), 0);
+}
+
+void show_pause_popup(bool show) {
+    if (show) {
+        if (pause_popup) {
+            lv_obj_del(pause_popup);
+            pause_popup = NULL;
+        }
+        create_pause_popup();
+
+        if (pause_popup) {
+            lv_obj_clear_flag(pause_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_move_foreground(pause_popup);
+            lv_obj_invalidate(pause_popup);          // force redraw
+        }
+    } else {
+        if (pause_popup) {
+            lv_obj_add_flag(pause_popup, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_invalidate(pause_popup);
+        }
+    }
+}
+
+
+
 
 // ========== Button handlers ==========
 void action_z_fade_height_button_settings_screen(lv_event_t *e)

@@ -33,29 +33,63 @@ extern "C" {
 #define LOG_LINE_MAX         512
 #define MAX_FILES            50
 #define FILE_NAME_LEN        64
-#define SFM27_CTRL_GPIO GPIO_NUM_8
-#define SFM27_BOOT_BEEP_MS      300
-#define SFM27_M500_BEEP_MS      600
+#define SFM27_CTRL_GPIO      GPIO_NUM_8
+#define SFM27_BOOT_BEEP_MS   300
+#define SFM27_M500_BEEP_MS   600
 
+#define LOG_TEXTAREA_MAX_CHARS    2400
+#define LOG_TEXTAREA_TRIM_TARGET  1800
 
+// ─── Forward declarations ────────────────────────────────────────────────────
 extern "C" {
     extern float s_fade_height;
     extern float s_home_x;
     extern float s_home_y;
     extern float s_home_z;
+    extern int file_count;
+
+    void update_clock_labels_timer(lv_timer_t *timer);
+    void show_pause_popup(bool show);
+    bool ui_is_pause_popup_visible(void);
+    void show_filament_popup(bool show);
+    bool ui_is_filament_popup_visible(void);
+    void show_insert_filament_popup(bool show);
+    bool ui_is_insert_filament_popup_visible(void);
+    void create_pause_popup(void);
+    void create_insert_filament_popup(void);
+    void create_filament_popup(void);
+    void pid_indicator_done(void);
+    void parse_m503_line(const char *line);
+    void jog_reset_z_homed(const char *reason);
+    void ui_show_save_eeprom_prompt(const char *reason);
+    void jog_screen_set_status(const char *msg);
+    void filament_screen_update_temps(float current_t, float target_t);
+    void ui_report_marlin_status(const char *msg);
+    void settings_load_from_nvs(void);
+    void send_gcode(const char *command);
+    bool ui_is_print_active(void);
+}
+extern "C" void marlin_set_pausing_in_progress(bool active);
+extern "C" bool marlin_consume_resume_pending(void);
+
+static bool s_resume_pending = false;
+
+// Printing Lock
+extern "C" void ui_set_file_browser_locked(bool locked);
+
+extern "C" void marlin_set_resume_pending(bool pending) {
+    s_resume_pending = pending;
+}
+
+extern "C" bool marlin_consume_resume_pending(void) {
+    if (s_resume_pending) {
+        s_resume_pending = false;
+        return true;
+    }
+    return false;
 }
 
 static const char *TAG = "MARLIN_HMI";
-
-extern "C" void pid_indicator_done(void);
-extern "C" void parse_m503_line(const char *line);
-extern "C" void jog_reset_z_homed(const char *reason);
-extern "C" void ui_show_save_eeprom_prompt(const char *reason);
-extern "C" void jog_screen_set_status(const char *msg);
-extern "C" void filament_screen_update_temps(float current_t, float target_t);
-extern "C" void ui_report_marlin_status(const char *msg);
-extern "C" void settings_load_from_nvs(void);
-
 
 static bool s_marlin_busy = false;
 static bool s_g34_running = false;
@@ -64,18 +98,18 @@ static bool s_homing_active = false;
 static TickType_t s_homing_started_tick = 0;
 static stc8h1k28_handle_t stc8 = NULL;
 static bool s_m500_pending = false;
+static bool s_is_filament_change = false;
+static bool s_pause_only_visible = false;
 
-
+static void show_print_confirmation(const char *filename);
+static void file_browser_click_cb(lv_event_t *e);
 static void update_file_browser_ui(void);
 static float pos_x = 0.0f, pos_y = 0.0f, pos_z = 0.0f;
 
 static bool s_printing = false;
 static int64_t s_start_us = 0;
 
-static bool s_is_paused = false;
-
 // Temperature & heating state tracking for M105 polling during heat-up
-
 static float s_nozzle_current = 0.0f;
 static float s_nozzle_target  = 0.0f;
 static float s_bed_current    = 0.0f;
@@ -83,6 +117,11 @@ static float s_bed_target     = 0.0f;
 static bool s_heating_active  = false;
 static uint8_t s_m27_busy_backoff = 0;
 static bool s_boot_usb_synced = false;
+
+static void show_pause_only_popup(bool show) {
+    s_pause_only_visible = show;
+    show_pause_popup(show);
+}
 
 static bool is_heating(void) {
     if (s_heating_active) {
@@ -94,6 +133,36 @@ static bool is_heating(void) {
     return nozzle_heating || bed_heating || s_heating_active;
 }
 
+static void sfm27_pulse_ms(uint32_t duration_ms) {
+    if (SFM27_CTRL_GPIO == GPIO_NUM_NC) {
+        return;
+    }
+    gpio_set_level(SFM27_CTRL_GPIO, 1);
+    vTaskDelay(pdMS_TO_TICKS(duration_ms));
+    gpio_set_level(SFM27_CTRL_GPIO, 0);
+}
+
+static volatile bool s_filament_alert_running = false;
+
+static void filament_alert_beep_task(void *arg) {
+    (void)arg;
+    for (int i = 0; i < 10; i++) {
+        sfm27_pulse_ms(100);
+        vTaskDelay(pdMS_TO_TICKS(150));
+    }
+    s_filament_alert_running = false;
+    vTaskDelete(NULL);
+}
+
+static void start_filament_alert_beep_once(void) {
+    if (s_filament_alert_running) {
+        return;
+    }
+    s_filament_alert_running = true;
+    if (xTaskCreate(filament_alert_beep_task, "beep", 2048, NULL, 1, NULL) != pdPASS) {
+        s_filament_alert_running = false;
+    }
+}
 
 static void record_outbound_temp_cmd(const char *command) {
     if (!command) return;
@@ -141,11 +210,8 @@ uint32_t last_marlin_reply_ms = 0;
 
 // M20 file list state
 static char file_list[MAX_FILES][FILE_NAME_LEN];
-extern "C" {
-    int file_count = 0;
-}
+int file_count = 0;
 static bool capturing_files = false;
-
 
 // Print progress state
 static uint32_t print_bytes_current = 0;
@@ -153,36 +219,6 @@ static uint32_t print_bytes_total = 0;
 static char current_job[FILE_NAME_LEN] = {0};
 static char pending_filename[FILE_NAME_LEN] = {0};
 static lv_obj_t *modal_overlay = NULL;
-
-// ─── Forward declarations ────────────────────────────────────────────────────
-extern "C" void update_clock_labels_timer(lv_timer_t *timer);
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void create_pause_popup(void);
-void show_pause_popup(bool show);
-
-#ifdef __cplusplus
-}
-#endif
-
-
-// ─── Log queue ───────────────────────────────────────────────────────────────
-void log_queue_init(void) {
-    log_queue = xQueueCreate(LOG_QUEUE_LEN, sizeof(log_item_t));
-}
-
-
-
-
-void append_print_log(const char *line) {
-    if (log_queue == NULL || line == NULL) return;
-    log_item_t item;
-    snprintf(item.line, LOG_LINE_MAX, "%s", line);
-    xQueueSend(log_queue, &item, 0);
-}
 
 void ui_set_print_active(bool active) {
     if (active && !s_printing) {
@@ -193,10 +229,198 @@ void ui_set_print_active(bool active) {
     }
 }
 
+// Printing Lock helper
+
+static void set_printing_state(bool active) {
+    isPrinting = active;
+    ui_set_print_active(active);
+    ui_set_file_browser_locked(active);
+}
+
+static void finish_or_abort_print_state(void) {
+    isPrinting = false;
+    print_bytes_current = 0;
+    print_bytes_total = 0;
+    print_state_set_paused(false);
+    print_state_set_insert(false);
+    marlin_set_pausing_in_progress(false);
+    marlin_set_resume_pending(false);
+    ui_set_print_active(false);
+    ui_set_file_browser_locked(false);
+    show_pause_popup(false);
+    show_filament_popup(false);
+    show_insert_filament_popup(false);
+}
+
+extern "C" void ui_notify_print_stopped(void) {
+    finish_or_abort_print_state();
+}
+
+// ─── Log queue ───────────────────────────────────────────────────────────────
+void log_queue_init(void) {
+    log_queue = xQueueCreate(LOG_QUEUE_LEN, sizeof(log_item_t));
+}
+
+#define LOG_TEXTAREA_MAX_CHARS    2400
+#define LOG_TEXTAREA_TRIM_TARGET  1800
+
+static void append_and_trim_textarea(lv_obj_t *ta, const char *line) {
+    if (!ta || !line || line[0] == '\0') {
+        return;
+    }
+
+    const char *cur = lv_textarea_get_text(ta);
+    size_t cur_len = cur ? strlen(cur) : 0;
+    size_t line_len = strlen(line);
+    /* +1 for '\n' and +1 for '\0' */
+    size_t needed = line_len + 2;
+
+    /* Trim oldest lines in a chunk when adding `line` would exceed the cap */
+    if (cur && cur_len > 0 && (cur_len + needed) > LOG_TEXTAREA_MAX_CHARS) {
+        size_t target_keep = (LOG_TEXTAREA_TRIM_TARGET > needed)
+                             ? (LOG_TEXTAREA_TRIM_TARGET - needed)
+                             : 0;
+        const char *cut_ptr = cur;
+
+        if (target_keep == 0 || cur_len <= target_keep) {
+            cut_ptr = cur + cur_len;
+        } else {
+            const char *min_start = cur + (cur_len - target_keep);
+            const char *nl = strchr(min_start, '\n');
+            cut_ptr = nl ? (nl + 1) : min_start;
+        }
+
+        size_t keep_len = (size_t)((cur + cur_len) - cut_ptr);
+        char *trimmed = (char *)malloc(keep_len + line_len + 2);
+        if (trimmed) {
+            size_t pos = 0;
+            if (keep_len > 0) {
+                memcpy(trimmed + pos, cut_ptr, keep_len);
+                pos += keep_len;
+            }
+            memcpy(trimmed + pos, line, line_len);
+            pos += line_len;
+            trimmed[pos++] = '\n';
+            trimmed[pos] = '\0';
+
+            lv_textarea_set_text(ta, trimmed);
+            free(trimmed);
+            lv_textarea_set_cursor_pos(ta, LV_TEXTAREA_CURSOR_LAST);
+            return;
+        }
+    }
+
+    lv_textarea_add_text(ta, line);
+    lv_textarea_add_text(ta, "\n");
+    lv_textarea_set_cursor_pos(ta, LV_TEXTAREA_CURSOR_LAST);
+}
+
+static void add_file_browser_entry(lv_obj_t *list, const char *filename) {
+    if (!list || !filename || filename[0] == '\0') return;
+
+    lv_obj_t *btn = lv_btn_create(list);
+    if (!btn) return;
+
+    lv_obj_set_width(btn, lv_pct(100));
+    lv_obj_set_style_bg_color(btn, lv_color_hex(0x1F1E1E), LV_PART_MAIN);
+    lv_obj_add_event_cb(btn, file_browser_click_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_style_border_width(btn, 2, LV_PART_MAIN);
+    lv_obj_set_style_border_color(btn, lv_color_hex(0xb9b7b5), LV_PART_MAIN);
+    lv_obj_set_style_border_opa(btn, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_radius(btn, 6, LV_PART_MAIN);
+
+    lv_obj_t *lbl = lv_label_create(btn);
+    if (lbl) {
+        lv_label_set_text(lbl, filename);
+        lv_obj_set_style_text_color(lbl, lv_color_hex(0xFEFDFD), LV_PART_MAIN);
+        lv_obj_add_flag(lbl, LV_OBJ_FLAG_EVENT_BUBBLE);
+    }
+}
+
+static void file_browser_click_cb(lv_event_t *e) {
+    ESP_LOGI(TAG, "File browser clicked");
+    lv_obj_t *target = lv_event_get_target(e);
+    if (!target) return;
+
+    lv_obj_t *btn = lv_obj_check_type(target, &lv_btn_class) ? target : lv_obj_get_parent(target);
+    if (!btn) return;
+
+    lv_obj_t *label = lv_obj_get_child(btn, 0);
+    if (!label) return;
+
+    const char *filename = lv_label_get_text(label);
+    if (!filename || strlen(filename) == 0) return;
+
+    show_print_confirmation(filename);
+}
+
+// Consumer Task
+static void log_consumer_task(void *arg) {
+    (void)arg;
+    static log_item_t batch[8];
+
+    while (1) {
+        log_item_t first;
+        if (xQueueReceive(log_queue, &first, portMAX_DELAY) != pdTRUE) {
+            continue;
+        }
+
+        int count = 0;
+        batch[count++] = first;
+        while (count < 8 && xQueueReceive(log_queue, &batch[count], 0) == pdTRUE) {
+            count++;
+        }
+
+        if (lvgl_port_lock(pdMS_TO_TICKS(250))) {
+            lv_obj_t *active_scr = lv_scr_act();
+            bool print_scr_active = (objects.print_screen && active_scr == objects.print_screen);
+
+            for (int i = 0; i < count; i++) {
+                const char *msg = batch[i].line;
+                if (msg[0] == '\0' || strstr(msg, "BD:") != NULL) {
+                    continue;
+                }
+
+                if (strcmp(msg, "LIST_CLEAR") == 0) {
+                    if (objects.file_browser_list) {
+                        lv_obj_clean(objects.file_browser_list);
+                    }
+                } else if (strncmp(msg, "LIST_ADD:", 9) == 0) {
+                    add_file_browser_entry(objects.file_browser_list, msg + 9);
+                } else {
+                    if (objects.print_status_log) {
+                        append_and_trim_textarea(objects.print_status_log, msg);
+                    }
+                    if (print_scr_active && objects.print_status_log_print_screen) {
+                        append_and_trim_textarea(objects.print_status_log_print_screen, msg);
+                    }
+                }
+            }
+            lvgl_port_unlock();
+        } else {
+            ESP_LOGW(TAG, "Log consumer LVGL lock timeout (%d lines pending)", count);
+        }
+    }
+}
+
+// ─── print_log ─────────────
+
+void append_print_log(const char *line) {
+    if (log_queue == NULL || line == NULL) return;
+    if (strstr(line, "echo:busy: processing") != NULL) return;
+    if (strncmp(line, "echo:  ", 7) == 0 || strncmp(line, "echo:;", 6) == 0) return;
+    if (strstr(line, "BD:") != NULL) return;
+
+    log_item_t item;
+    snprintf(item.line, LOG_LINE_MAX, "%s", line);
+    xQueueSend(log_queue, &item, 0);
+}
+
+
+
 extern "C" bool ui_is_print_active(void) {
     return s_printing;
 }
-
 
 void ui_update_print_times(uint32_t cur_bytes, uint32_t total_bytes) {
     if (!s_printing || total_bytes == 0) {
@@ -214,7 +438,6 @@ void ui_update_print_times(uint32_t cur_bytes, uint32_t total_bytes) {
         lv_label_set_text_fmt(objects.time_elapsed, "%luh %02lum", elapsed_s / 3600U, (elapsed_s % 3600U) / 60U);
     }
 
-    // Wait until at least 30s and 2% progress before estimating remaining time
     if (objects.time_remaining) {
         if (cur_bytes > 0 && cur_bytes < total_bytes && elapsed_s >= 30 && (cur_bytes * 50ULL) >= total_bytes) {
             uint64_t rem_s = ((uint64_t)elapsed_s * (total_bytes - cur_bytes)) / cur_bytes;
@@ -240,7 +463,6 @@ void ui_set_fan_pwm(uint8_t pwm) {
 static void parse_fan_telemetry(const char *line) {
     if (!line) return;
 
-    // Match "M106 ... S<0-255>" (e.g. "M106 S128" or "echo:M106 P0 S128")
     const char *m106 = strstr(line, "M106");
     if (m106) {
         const char *s_pos = strstr(m106, "S");
@@ -253,7 +475,6 @@ static void parse_fan_telemetry(const char *line) {
         }
     }
 
-    // Fallback for fan lines containing "<num>%"
     if (strstr(line, "fan") != NULL || strstr(line, "Fan") != NULL) {
         const char *pct_pos = strchr(line, '%');
         if (pct_pos && pct_pos > line) {
@@ -271,10 +492,6 @@ static void parse_fan_telemetry(const char *line) {
 }
 
 // Buzzer SFM-27 DC: 3-24 V (driven at 3.3 V on GPIO_NUM_8)
-#ifndef SFM27_CTRL_GPIO
-#define SFM27_CTRL_GPIO   GPIO_NUM_NC
-#endif
-
 typedef enum {
     SFM27_PAT_NONE         = 0,
     SFM27_PAT_M500_OK      = 1,
@@ -291,15 +508,6 @@ typedef struct {
 static volatile bool s_sfm27_beep_running = false;
 static sfm27_heater_latch_t s_hotend_latch = {0.0f, false, true};
 static sfm27_heater_latch_t s_bed_latch    = {0.0f, false, true};
-
-static void sfm27_pulse_ms(uint32_t duration_ms) {
-    if (SFM27_CTRL_GPIO == GPIO_NUM_NC) {
-        return;
-    }
-    gpio_set_level(SFM27_CTRL_GPIO, 1);
-    vTaskDelay(pdMS_TO_TICKS(duration_ms));
-    gpio_set_level(SFM27_CTRL_GPIO, 0);
-}
 
 static void sfm27_play_pattern_now(sfm27_pattern_t pat) {
     switch (pat) {
@@ -345,10 +553,6 @@ static void trigger_sfm27_pattern(sfm27_pattern_t pat) {
         ESP_LOGW(TAG, "Failed to create sfm27_pat task");
     }
 }
-
-//static void trigger_m500_success_beep(void) {
-//    trigger_sfm27_pattern(SFM27_PAT_M500_OK);
-//}
 
 static void sfm27_update_heater_one_shot(sfm27_heater_latch_t *latch,
                                            float current_temp,
@@ -432,9 +636,9 @@ extern "C" void send_gcode(const char *command) {
     if (!command || command[0] == '\0') return;
     record_outbound_temp_cmd(command);
 
-	if (strncmp(command, "M500", 4) == 0) {
-		s_m500_pending = true;
-	}
+    if (strncmp(command, "M500", 4) == 0) {
+        s_m500_pending = true;
+    }
 
     if (strncmp(command, "G28", 3) == 0) {
         s_homing_active = true;
@@ -512,27 +716,33 @@ static void confirm_print_cb(lv_event_t *e) {
     uint16_t btn_idx = lv_msgbox_get_active_btn(mbox);
 
     if (btn_idx == 0) {  // "Print"
-        print_bytes_current = 0;
-        print_bytes_total = 0;
-        snprintf(current_job, sizeof(current_job), "%s", pending_filename);
-        isPrinting = true;
-        s_is_paused = false;
-        ui_set_print_active(true);
+        // Safety lock: do not start or cancel an active print
+        if (ui_is_print_active() || isPrinting) {
+            ESP_LOGW(TAG, "Print already active; ignoring file selection '%s'", pending_filename);
+            ui_report_marlin_status("Print already in progress - file start blocked");
+        } else {
+            print_bytes_current = 0;
+            print_bytes_total = 0;
+            snprintf(current_job, sizeof(current_job), "%s", pending_filename);
+            set_printing_state(true);
+            print_state_set_paused(false);
+            ui_set_print_active(true);
 
-        ESP_LOGI(TAG, "Start print selected: '%s'", current_job);
+            ESP_LOGI(TAG, "Start print selected: '%s'", current_job);
 
-        char cmd[MAX_GCODE_LEN];
-        snprintf(cmd, sizeof(cmd), "M23 %.59s", pending_filename);
-        send_gcode(cmd);
-        send_gcode("M24");
+            char cmd[MAX_GCODE_LEN];
+            snprintf(cmd, sizeof(cmd), "M23 %.59s", pending_filename);
+            send_gcode(cmd);
+            send_gcode("M24");
 
-        if (objects.print_screen) {
-            lv_scr_load(objects.print_screen);
+            if (objects.print_screen) {
+                lv_scr_load(objects.print_screen);
+            }
+
+            if (objects.print_status_log_print_screen) {
+                lv_textarea_set_text(objects.print_status_log_print_screen, "");
+            }
         }
-		
-		if (objects.print_status_log_print_screen) {
-			lv_textarea_set_text(objects.print_status_log_print_screen, "");
-		}
     }
 
     if (modal_overlay) {
@@ -542,6 +752,22 @@ static void confirm_print_cb(lv_event_t *e) {
 }
 
 static void show_print_confirmation(const char *filename) {
+    if (ui_is_print_active() || isPrinting) {
+        ESP_LOGW(TAG, "Ignoring show_print_confirmation for '%s': print already active",
+                 filename ? filename : "");
+        ui_report_marlin_status("Print already in progress");
+        return;
+    }
+
+    if (filename == NULL || filename[0] == '\0') {
+        return;
+    }
+
+    if (modal_overlay != NULL) {
+        lv_obj_del_async(modal_overlay);
+        modal_overlay = NULL;
+    }
+
     snprintf(pending_filename, sizeof(pending_filename), "%s", filename);
 
     lv_obj_t *scr = lv_scr_act();
@@ -558,17 +784,6 @@ static void show_print_confirmation(const char *filename) {
     lv_obj_add_event_cb(mbox, confirm_print_cb, LV_EVENT_VALUE_CHANGED, NULL);
 }
 
-static void file_browser_click_cb(lv_event_t *e) {
-    ESP_LOGI(TAG, "File browser clicked");
-    lv_obj_t *btn = lv_event_get_target(e);
-    if (!btn) return;
-    lv_obj_t *label = lv_obj_get_child(btn, 0);
-    if (!label) return;
-    const char *filename = lv_label_get_text(label);
-    if (!filename || strlen(filename) == 0) return;
-
-    show_print_confirmation(filename);
-}
 
 // ========== M503 PARSER – updates Motion / More / Xtra labels ==========
 static void set_label_if_exists(lv_obj_t *label, const char *fmt, float value)
@@ -580,8 +795,6 @@ static void set_label_if_exists(lv_obj_t *label, const char *fmt, float value)
 }
 
 void parse_m503_line(const char *line)
-
-
 {
     if (line == NULL) return;
 
@@ -717,7 +930,6 @@ void parse_m503_line(const char *line)
             ESP_LOGI("M503", "Home offset X=%.2f Y=%.2f Z=%.2f", x, y, z);
         }
     }
-	
 	    // Stepper current  →  M906
     else if (strstr(line, "M906 ")) {
         int x = 0, y = 0, z = 0;
@@ -740,7 +952,6 @@ void parse_m503_line(const char *line)
             }
         }
     }
-
     // Hybrid threshold  →  M913
     else if (strstr(line, "M913 ")) {
         int x = 0, y = 0, z = 0;
@@ -753,7 +964,6 @@ void parse_m503_line(const char *line)
             if (objects.y_hybrid_threshold_slider) lv_slider_set_value(objects.y_hybrid_threshold_slider, y, LV_ANIM_OFF);
         }
     }
-
     // StallGuard threshold  →  M914
     else if (strstr(line, "M914 ")) {
         int x = 0, y = 0, z = 0;
@@ -765,7 +975,6 @@ void parse_m503_line(const char *line)
             if (objects.y_stallguard_threshold_slider) lv_slider_set_value(objects.y_stallguard_threshold_slider, y, LV_ANIM_OFF);
         }
     }
-
     // StealthChop  →  M569
     else if (strstr(line, "M569 ")) {
         int s = 0;
@@ -776,43 +985,157 @@ void parse_m503_line(const char *line)
                 if (on) lv_obj_add_state(objects.x_stealthchop_toggle, LV_STATE_CHECKED);
                 else    lv_obj_clear_state(objects.x_stealthchop_toggle, LV_STATE_CHECKED);
             }
-            // repeat for Y, Z1, Z2, Z3, E0 toggles
         }
     }
-	
-	
 }
 
 // ─── Marlin line parser ──────────────────────────────────────────────────────
 
 void parse_marlin_line(const char *line) {
-	
-if (line == NULL || line[0] == '\0') return;
+    ESP_LOGI("PARSER", "LINE: [%s]", line);
 
-    // Busy flag only — do not return
+    if (line == NULL || line[0] == '\0') return;
+
+    if (strstr(line, "Switch:")) {
+        bool sw_high = (strstr(line, "Switch:HIGH") != NULL);
+        bool motion_high = (strstr(line, "Motion:HIGH") != NULL);
+    // Smart Filament Sensor 2.0: LOW = filament in
+        bool filament_present = sw_high;
+
+        ESP_LOGI("SENSOR", "Switch=%s (present=%d)",
+                 sw_high ? "HIGH" : "LOW", filament_present);
+
+        if (lvgl_port_lock(20)) {
+            if (objects.filament_sensor_led) {
+                lv_led_set_brightness(objects.filament_sensor_led, filament_present ? 255 : 50);
+                lv_led_set_color(objects.filament_sensor_led,
+                                 filament_present ? lv_color_hex(0x00ff00) : lv_color_hex(0xff0000));
+                lv_obj_invalidate(objects.filament_sensor_led);
+            }
+            if (objects.motion_sensor_led) {
+                lv_led_set_brightness(objects.motion_sensor_led, motion_high ? 255 : 50);
+                lv_led_set_color(objects.motion_sensor_led,
+                                 motion_high ? lv_color_hex(0x00ff00) : lv_color_hex(0x444444));
+                lv_obj_invalidate(objects.motion_sensor_led);
+            }
+            lvgl_port_unlock();
+        }
+    }
+
+	// marlin firmware Print responses
+	if (strstr(line, "Done printing file") != NULL ||
+		strstr(line, "Print job completed") != NULL ||
+		strstr(line, "File deleted:PLR") != NULL ||
+		strstr(line, "3D Printer Ready.") != NULL ||
+		strcmp(line, "//action:cancel") == 0 ||
+		strcmp(line, "//action:abort") == 0) {
+		finish_or_abort_print_state();
+	}
+
+	if (strncmp(line, "//action:prompt_begin ", 22) == 0) {
+		char title_buf[64];
+		snprintf(title_buf, sizeof(title_buf), "%s", line + 22);
+
+    size_t len = strlen(title_buf);
+    while (len > 0 && (title_buf[len - 1] == '\r' || title_buf[len - 1] == '\n' || title_buf[len - 1] == ' ')) {
+        title_buf[--len] = '\0';
+    }
+
+    if (strncmp(title_buf, "FilamentRunout", 14) == 0) {
+        s_is_filament_change = true;
+        marlin_set_pausing_in_progress(false);
+        print_state_set_paused(true);
+        show_pause_popup(false);
+        show_filament_popup(false);
+        if (!ui_is_insert_filament_popup_visible()) {
+            show_insert_filament_popup(true);
+        }
+        start_filament_alert_beep_once();
+    } else if (strcmp(title_buf, "Nozzle Parked") == 0) {
+        marlin_set_pausing_in_progress(false);
+        print_state_set_paused(true);
+        if (!s_is_filament_change && !ui_is_insert_filament_popup_visible() && !ui_is_filament_popup_visible()) {
+            show_pause_popup(true);
+        }
+    } else if (strcmp(title_buf, "Paused") == 0) {
+        print_state_set_paused(true);
+        show_insert_filament_popup(false);
+        if (marlin_consume_resume_pending()) {
+            ESP_LOGI("RESUME", "Paused prompt opened -> consuming pending resume and sending M876 S1");
+            s_is_filament_change = false;
+            show_filament_popup(false);
+            show_pause_popup(false);
+            print_state_set_paused(false);
+            send_gcode("M876 S1");
+        } else if (s_is_filament_change) {
+            if (!ui_is_filament_popup_visible()) {
+                show_filament_popup(true);
+            }
+        } else {
+            if (!ui_is_pause_popup_visible()) {
+                show_pause_popup(true);
+            }
+        }
+    }
+	}
+
+	if (strstr(line, "Insert filament and send M108") != NULL) {
+		s_is_filament_change = true;
+		print_state_set_paused(true);
+		show_pause_popup(false);
+    if (!ui_is_insert_filament_popup_visible()) {
+        show_insert_filament_popup(true);
+    }
+		start_filament_alert_beep_once();
+	} else if (strstr(line, "echo:busy: paused for user") != NULL) {
+		print_state_set_paused(true);
+    if (!s_is_filament_change && !ui_is_insert_filament_popup_visible() && !ui_is_filament_popup_visible()) {
+        if (!ui_is_pause_popup_visible()) {
+            show_pause_popup(true);
+        }
+    }
+	}
+
+	if (strcmp(line, "//action:resumed") == 0 ||
+		strcmp(line, "//action:resume") == 0 ||
+		strncmp(line, "//action:prompt_begin Resuming", 30) == 0) {
+		s_is_filament_change = false;
+		marlin_set_pausing_in_progress(false);
+		marlin_set_resume_pending(false);
+		print_state_set_paused(false);
+		show_pause_popup(false);
+		show_filament_popup(false);
+		show_insert_filament_popup(false);
+	}
+
+
+    // Busy flag & M27/M114 backoff when Marlin reports busy (e.g., M190/M109/G28)
     if (strstr(line, "echo:busy: processing") != NULL) {
         s_marlin_busy = true;
-    } else if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0 || strstr(line, "T:") != NULL) {
+        if (s_m27_busy_backoff < 3) {
+            s_m27_busy_backoff = 3;
+        }
+        return;
+    }
+    if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0 || strstr(line, "T:") != NULL) {
         s_marlin_busy = false;
     }
-	
-	parse_m503_line(line);
-	
-    if (line == NULL || line[0] == '\0') return;
-	
-	if (strstr(line, "Settings Stored") != NULL) {
-		s_m500_pending = false;
-		trigger_m500_success_beep();
-	} else if (s_m500_pending) {
-		if (strstr(line, "Error:") != NULL || strstr(line, "err:") != NULL) {
-			s_m500_pending = false;
-    } else if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) {
+
+    parse_m503_line(line);
+
+    if (strstr(line, "Settings Stored") != NULL) {
         s_m500_pending = false;
         trigger_m500_success_beep();
+    } else if (s_m500_pending) {
+        if (strstr(line, "Error:") != NULL || strstr(line, "err:") != NULL) {
+            s_m500_pending = false;
+        } else if (strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) {
+            s_m500_pending = false;
+            trigger_m500_success_beep();
+        }
     }
-}
 
-	// Show PID autotune results on the Settings screen
+    // Show PID autotune results on the Settings screen
     if (strstr(line, "PID Autotune") != NULL ||
         strstr(line, "Kp:") != NULL ||
         strstr(line, "Ki:") != NULL ||
@@ -821,27 +1144,16 @@ if (line == NULL || line[0] == '\0') return;
         strstr(line, "M304") != NULL) {
         ui_report_marlin_status(line);
     }
-	
-	// When you see the finished PID line (Kp/Ki/Kd or "PID Autotune finished")
-	if (strstr(line, "Kp:") != NULL || strstr(line, "PID Autotune finished") != NULL) {
-		pid_indicator_done();
-	}
-	
-	// Pause/resume filament change
-	if (strstr(line, "//action:prompt_begin FilamentRunout")) {
-		ESP_LOGI("PROMPT", "Filament runout detected");
-		show_pause_popup(true);
-	}
 
-    
-	if (strstr(line, "//action:prompt_begin Paused")) {
-		show_pause_popup(true);
-	}
-	
+	// When you see the finished PID line (Kp/Ki/Kd or "PID Autotune finished")
+    if (strstr(line, "Kp:") != NULL || strstr(line, "PID Autotune finished") != NULL) {
+        pid_indicator_done();
+    }
+
     if (strstr(line, "External Reset") != NULL) {
         s_boot_usb_synced = false;
         isPrinting = false;
-        s_is_paused = false;
+        print_state_set_paused(false);
         s_heating_active = false;
         print_bytes_current = 0;
         print_bytes_total = 0;
@@ -849,30 +1161,21 @@ if (line == NULL || line[0] == '\0') return;
         ESP_LOGI(TAG, "Marlin External Reset detected -> will re-sync USB file list");
     }
 
-	// skip sending M105 when Marlin reports busy (e.g., M190/M109/G28)
-    if (strstr(line, "echo:busy: processing") != NULL) {
-        s_marlin_busy = true;
-        return;
-    }
-
-    // Back off M27/M114 polling temporarily when Marlin reports busy (e.g., M190/M109/G28)
-    if (strstr(line, "echo:busy: processing") != NULL) {
-        if (s_m27_busy_backoff < 3) {
-            s_m27_busy_backoff = 3;
-        }
-        return;
-    }
-
     // Track heating & pause notifications from Marlin
     if (strstr(line, "//action:notification") != NULL) {
         if (strstr(line, "Heating") != NULL) {
             s_heating_active = true;
-            s_is_paused = false;
+            print_state_set_paused(false);
         }
         if (strstr(line, "Print Paused") != NULL) {
-            s_is_paused = true;
+            print_state_set_paused(true);
+            show_insert_filament_popup(false);
         } else if (strstr(line, "Resuming") != NULL || strstr(line, "Resume") != NULL) {
-            s_is_paused = false;
+            s_is_filament_change = false;
+            print_state_set_paused(false);
+            show_insert_filament_popup(false);
+            show_pause_only_popup(false);
+            show_pause_popup(false);
         }
     }
 
@@ -884,25 +1187,24 @@ if (line == NULL || line[0] == '\0') return;
             print_bytes_total = (uint32_t)tot;
             if (tot > 0) {
                 isPrinting = true;
-                s_is_paused = false;
+                print_state_set_paused(false);
                 ui_set_print_active(true);
             }
             ESP_LOGI(TAG, "M27 progress: %lu / %lu", cur, tot);
-			
         }
         return;
     }
 
-
-    // Inside parse_marlin_line(const char *line) in main.cpp:
-	
-if (s_homing_active) {
+    // Homing
+    if (s_homing_active) {
         if (strstr(line, "Error:") != NULL || strstr(line, "Homing Failed") != NULL) {
             s_homing_active = false;
             jog_screen_set_status("Homing failed");
         } else if ((strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) &&
                    (xTaskGetTickCount() - s_homing_started_tick) >= pdMS_TO_TICKS(1500)) {
             s_homing_active = false;
+            s_marlin_busy = false;
+            send_gcode("M114");
             if (objects.status_log_jog_screen) {
                 const char *cur = lv_textarea_get_text(objects.status_log_jog_screen);
                 if (cur && strncmp(cur, "Homing ", 7) == 0) {
@@ -924,42 +1226,35 @@ if (s_homing_active) {
         if (strstr(line, "Error:") != NULL || strstr(line, "Homing Failed") != NULL) {
             s_g34_running = false;
             jog_screen_set_status("Z Auto-Align (G34) failed");
-        } 
-        else if (strstr(line, "Accuracy") != NULL || 
-                 strstr(line, "Done") != NULL ||
-                 strstr(line, "ok") == line) {
+        } else if (strstr(line, "Accuracy") != NULL ||
+                   strstr(line, "Done") != NULL ||
+                   strcmp(line, "ok") == 0 ||
+                   strncmp(line, "ok ", 3) == 0) {
             s_g34_running = false;
             // Show the actual line Marlin sent
             jog_screen_set_status(line);
             ui_show_save_eeprom_prompt("Z Auto-Align complete");
-        }
-        else if (strstr(line, "Z") != NULL && strstr(line, ".") != NULL) {
-            // Capture intermediate height lines if you want
+        } else if (strstr(line, "Z") != NULL && strstr(line, ".") != NULL) {
             jog_screen_set_status(line);
         }
     }
 
-    
-	if (s_g29_running) {
+    if (s_g29_running) {
         if (strstr(line, "Error:") != NULL || strstr(line, "Homing Failed") != NULL) {
             s_g29_running = false;
             jog_screen_set_status("Auto Bed Level (G29) failed");
-        } 
-        else if (strstr(line, "Accuracy") != NULL || 
-                 strstr(line, "Done") != NULL ||
-                 strstr(line, "ok") == line) {
+        } else if (strstr(line, "Accuracy") != NULL ||
+                   strstr(line, "Done") != NULL ||
+                   strcmp(line, "ok") == 0 ||
+                   strncmp(line, "ok ", 3) == 0) {
             s_g29_running = false;
             // Show the actual line Marlin sent
             jog_screen_set_status(line);
             ui_show_save_eeprom_prompt("Auto Bed Level (G29) complete");
-        }
-        else if (strstr(line, "Z") != NULL && strstr(line, ".") != NULL) {
-            // Capture intermediate height lines if you want
+        } else if (strstr(line, "Z") != NULL && strstr(line, ".") != NULL) {
             jog_screen_set_status(line);
         }
     }
-
-
 
     // M20 file list parsing
     if (strcmp(line, "Begin file list") == 0) {
@@ -989,13 +1284,13 @@ if (s_homing_active) {
     // Print start / completion detection
     if (strstr(line, "Start SD print job:") != NULL) {
         isPrinting = true;
-        s_is_paused = false;
+        print_state_set_paused(false);
         ui_set_print_active(true);
         ESP_LOGI(TAG, "Marlin confirmed SD print start");
     }
     if (strstr(line, "Done printing file") != NULL || strstr(line, "Not SD printing") != NULL) {
         isPrinting = false;
-        s_is_paused = false;
+        print_state_set_paused(false);
         s_heating_active = false;
         print_bytes_current = 0;
         print_bytes_total = 0;
@@ -1005,9 +1300,7 @@ if (s_homing_active) {
 
     parse_fan_telemetry(line);
 
- // Coordinate updates (main screen + print screen + jog screen)
- 
- 
+    // Coordinate updates (main screen + print screen + jog screen)
     char coord_buf[16];
     const char *xPos = strstr(line, "X:");
     if (xPos && (xPos == line || xPos[-1] == ' ')) {
@@ -1093,16 +1386,15 @@ if (s_homing_active) {
                     }
                 }
             }
-			
+
 			//BEEP
-			
-			if (s_nozzle_current >= 0.0f && s_nozzle_target >= 0.0f) {
+            if (s_nozzle_current >= 0.0f && s_nozzle_target >= 0.0f) {
                 sfm27_update_heater_one_shot(&s_hotend_latch,
                                                s_nozzle_current,
                                                s_nozzle_target,
                                                SFM27_PAT_HOTEND_READY);
             }
-			
+
 			// Keep Filament Change screen temp state & labels in sync with M105
             if (s_nozzle_current >= 0.0f) {
                 float tgt_for_ui = (s_nozzle_target >= 0.0f) ? s_nozzle_target : 0.0f;
@@ -1142,9 +1434,9 @@ if (s_homing_active) {
                     }
                 }
             }
-			
+
 			//BEEP
-			if (s_bed_current >= 0.0f && s_bed_target >= 0.0f) {
+            if (s_bed_current >= 0.0f && s_bed_target >= 0.0f) {
                 sfm27_update_heater_one_shot(&s_bed_latch,
                                                s_bed_current,
                                                s_bed_target,
@@ -1218,7 +1510,9 @@ static void marlin_rx_task(void *arg) {
                     line_accumulator[line_pos] = '\0';
                     if (line_pos > 0) {
                         ESP_LOGI(TAG, "UART1 RX: %s", line_accumulator);
-                        if (lvgl_port_lock(100)) {
+
+                        // Longer timeout so Switch: lines are not dropped
+                        if (lvgl_port_lock(pdMS_TO_TICKS(250))) {
                             parse_marlin_line(line_accumulator);
 
                             // Marlin boot / reset / halt / homing failure detection
@@ -1240,6 +1534,8 @@ static void marlin_rx_task(void *arg) {
                                 append_print_log(line_accumulator);
                             }
                             lvgl_port_unlock();
+                        } else {
+                            ESP_LOGW(TAG, "LVGL lock timeout, dropped: %s", line_accumulator);
                         }
                     }
                     line_pos = 0;
@@ -1252,35 +1548,36 @@ static void marlin_rx_task(void *arg) {
     }
 }
 
+
 static void watchdog_task(void *arg) {
     (void)arg;
     uint8_t poll_counter = 0;
 
     while (1) {
-        uint32_t now_ms = xTaskGetTickCount() * portTICK_PERIOD_MS;
+        uint32_t now_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
 
         if (marlin_connected && !s_boot_usb_synced) {
             s_boot_usb_synced = true;
             request_usb_file_list();
         }
 
-        // Connection watchdog
-        if (marlin_connected && (now_ms - last_marlin_reply_ms > 10000)) {
+        // Connection watchdog (no response from Marlin for > 10s)
+        if (marlin_connected && ((now_ms - last_marlin_reply_ms) > 10000)) {
             marlin_connected = false;
             ESP_LOGI(TAG, "Watchdog timeout -> polling M105");
             send_gcode("M105");
         }
 
-		// Regular temperature polling
-		poll_counter++;
-		if (poll_counter >= 1) {
-			poll_counter = 0;
-		if (!s_marlin_busy) {
-			send_gcode("M105");
-			ESP_LOGI(TAG, "Targets: nozzle=%.0f bed=%.0f heating=%d", 
-                 s_nozzle_target, s_bed_target, is_heating());
-		}
-	}
+        // Fallback temperature poll every 4s (M155 S2 handles regular 2s auto-reports)
+        poll_counter++;
+        if (poll_counter >= 4) {
+            poll_counter = 0;
+            if (!s_marlin_busy) {
+                send_gcode("M105");
+                ESP_LOGI(TAG, "Targets: nozzle=%.0f bed=%.0f heating=%d",
+                         s_nozzle_target, s_bed_target, is_heating());
+            }
+        }
 
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
@@ -1291,9 +1588,9 @@ static void watchdog_task(void *arg) {
 static void update_print_screen_timer(lv_timer_t *timer) {
     (void)timer;
 
-    const char *status_text = isPrinting ? (s_is_paused ? "PAUSED" : "PRINTING") : "READY";
+    const char *status_text = isPrinting ? (print_state_is_paused() ? "PAUSED" : "PRINTING") : "READY";
     lv_color_t status_color = isPrinting
-        ? (s_is_paused ? lv_color_hex(0xFFB300) : lv_color_hex(0x00D2FF))
+        ? (print_state_is_paused() ? lv_color_hex(0xFFB300) : lv_color_hex(0x00D2FF))
         : lv_color_hex(0x00FF88);
 
     if (objects.print_ready_label_main_screen) {
@@ -1314,15 +1611,19 @@ static void update_print_screen_timer(lv_timer_t *timer) {
         return;
     }
 
-    // Poll M27 and M114 while printing, backing off when Marlin reports busy
+// Poll M27 and M114 while printing, backing off when Marlin is busy, homing, or probing
     static uint8_t poll_tick = 0;
+    bool busy_or_moving = s_marlin_busy || s_homing_active || s_g34_running || s_g29_running;
+
     poll_tick++;
     if (s_m27_busy_backoff > 0) {
         s_m27_busy_backoff--;
-    } else if ((poll_tick % 6) == 3) {
-        send_gcode("M27");
-    } else if ((poll_tick % 6) == 0) {
-        send_gcode("M114");
+    } else if (!print_state_is_paused() && !busy_or_moving) {
+        if ((poll_tick % 6) == 3) {
+            send_gcode("M27");
+        } else if ((poll_tick % 6) == 0) {
+            send_gcode("M114");
+        }
     }
 
     int pct = 0;
@@ -1382,22 +1683,18 @@ static void ui_sync_all_coordinates(void) {
     }
 }
 
-
 // ─── App main ────────────────────────────────────────────────────────────────
 
 extern "C" void app_main(void) {
-	
-
     esp_err_t ret = nvs_flash_init();
     if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
         nvs_flash_erase();
         nvs_flash_init();
     }
-	
-	
+
     init_display();
     ESP_LOGI(TAG, "Start LVGL");
-	
+
     //  Initialize SFM-27 control pin low before display/LVGL/Marlin startup
     sfm27_gpio_init();
     struct tm rtc_time = {};
@@ -1429,33 +1726,36 @@ extern "C" void app_main(void) {
     uart_flush_input(MARLIN_UART_NUM);
     log_queue_init();
     marlin_cmd_queue = xQueueCreate(COMMAND_QUEUE_LEN, MAX_GCODE_LEN);
-	
+    xTaskCreate(log_consumer_task, "log_ui", 8192, NULL, 2, NULL);
 // UI Init Display Screens
 
-if (lvgl_port_lock(portMAX_DELAY)) {
-    ui_init();
-    create_pause_popup();
-    lvgl_port_unlock();
-}
-
+    if (lvgl_port_lock(portMAX_DELAY)) {
+        ui_init();
+        create_pause_popup();
+        create_insert_filament_popup();
+        create_filament_popup();
+        lvgl_port_unlock();
+    }
 
     // Load saved settings into the HMI labels
     vTaskDelay(pdMS_TO_TICKS(500));
-    settings_load_from_nvs();
-	
-    if (objects.print_status_log) {
-        lv_textarea_set_text(objects.print_status_log, "");
-    }
-    if (objects.file_browser_list) {
-        lv_obj_add_event_cb(objects.file_browser_list, file_browser_click_cb, LV_EVENT_CLICKED, NULL);
-    }
-    if (objects.fan_speed_slider_print_screen) {
-        lv_obj_add_event_cb(objects.fan_speed_slider_print_screen, fan_slider_event_cb, LV_EVENT_ALL, NULL);
-    }
+
+    if (lvgl_port_lock(portMAX_DELAY)) {
+        settings_load_from_nvs();
+        if (objects.print_status_log) {
+            lv_textarea_set_text(objects.print_status_log, "");
+        }
+        if (objects.file_browser_list) {
+            lv_obj_add_event_cb(objects.file_browser_list, file_browser_click_cb, LV_EVENT_CLICKED, NULL);
+        }
+        if (objects.fan_speed_slider_print_screen) {
+            lv_obj_add_event_cb(objects.fan_speed_slider_print_screen, fan_slider_event_cb, LV_EVENT_ALL, NULL);
+        }
         lv_timer_create(update_clock_labels_timer, 1000, NULL);
         lv_timer_create(update_print_screen_timer, 1000, NULL);
-        
-    
+        lvgl_port_unlock();
+    }
+
 //  Short boot confirmation chirp on the 5V SFM-27
     sfm27_pulse_ms(SFM27_BOOT_BEEP_MS);
     xTaskCreate(marlin_rx_task, "rx", 4096, NULL, 5, NULL);
@@ -1464,11 +1764,8 @@ if (lvgl_port_lock(portMAX_DELAY)) {
 
     vTaskDelay(pdMS_TO_TICKS(1500));
 
-    
  // Initialize position labels right after creating screens
- 
- 
-pos_x = 0.0f;
+    pos_x = 0.0f;
     pos_y = 0.0f;
     pos_z = 0.0f;
 
@@ -1482,8 +1779,5 @@ pos_x = 0.0f;
     vTaskDelay(pdMS_TO_TICKS(300));
     send_gcode("M114");
     vTaskDelay(pdMS_TO_TICKS(300));
-	send_gcode("M503");
-	
-	
-
+    send_gcode("M503");
 }
