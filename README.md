@@ -82,6 +82,9 @@ Previously, incoming `T:` and `B:` telemetry lines in `main.cpp` set the LVGL ar
 * **Pause & Resume Handshake (`marlin_set_pausing_in_progress` / `marlin_consume_resume_pending`):** Disables the Pause button while Marlin parks the nozzle (`M25`), displays the **Paused** modal once parked (`Nozzle Parked` / `echo:busy: paused for user`), and coordinates `M108` + `M876 S1` when resuming so the HMI and Marlin host-prompt state stay synchronized.
 * **Filament Runout & `M600` Change Workflow:** Automatically triggers the SFM-27 alert buzzer (`start_filament_alert_beep_once`) and displays the **Insert Filament** popup on `FilamentRunout` or `Insert filament and send M108`, followed by the **Filament Change** popup (`PurgeMore` via `M876 S0` / `Continue` via `M876 S1` + `M108`) once the `Paused` host prompt opens.
 
+* Sort, Back buttons, and file browser path directory place holder working.
+* read from Documentation folder,  NppAStyle ESP-IDF Google AI tweaks.pdf for full details 
+
 **************************************************************************
 
 12-3-2026
