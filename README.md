@@ -63,6 +63,27 @@ Previously, incoming `T:` and `B:` telemetry lines in `main.cpp` set the LVGL ar
 
 
 *******************************************************************************************************************
+12-6-2026
+
+
+## Recent Updates — Active Print Safety Lock, Stop Confirmation & Pause / Filament Change Handling
+
+### Active Print File-Browser Lock
+* **Visual & Input Lock (`ui_set_file_browser_locked`):** Dims (`LV_OPA_40`), disables (`LV_STATE_DISABLED`), and blocks clicks on `objects.file_browser_list` via `lv_async_call` while a print is active, restoring full opacity (`LV_OPA_COVER`) and interactivity once the print finishes or stops.
+* **Action & Confirmation Guards:** Blocks file-browser and media commands (`M20`, `M21`, `M22`, `M34`, USB mount/refresh, and folder navigation) as well as print-confirmation prompts (`show_print_confirmation` / `confirm_print_cb`) whenever `ui_is_print_active()` is true.
+
+### Stop Print Confirmation & State Synchronization
+* **Confirmation Dialog (`stop_print_confirm_cb`):** Adds a dark-themed (`#181C24`) `"Cancel Print Job?"` confirmation dialog on the Print screen so accidental taps on **Stop** can be canceled safely.
+* **Safe Abort Sequence (`action_stop_button_print_screen`):** When **Yes** is confirmed, immediately resets print state via `ui_notify_print_stopped()`, sends `M524` to cancel the SD/USB job, turns off hotend (`M104 S0`), bed (`M140 S0`), and part fan (`M106 S0`), performs a safe relative Z lift (`G91` / `G1 Z10 F600` / `G90`), and parks/homes X (`G28 X`).
+* **Marlin Parser State Reset (`finish_or_abort_print_state`):** Synchronizes `isPrinting`, `s_printing`, print byte counters, pause/filament popups, and the file browser lock across normal completion (`Done printing file`, `Print job completed`), cancel/abort (`//action:cancel`, `//action:abort`), and Marlin stop responses (`File deleted:PLR`, `3D Printer Ready.`).
+
+### Pause / Resume & Filament Runout / Change (`M600`) Popups
+* **Unified Marlin Prompt Parsing (`parse_marlin_line`):** Cleanly separates `//action:prompt_begin ` handling (`FilamentRunout`, `Nozzle Parked`, and `Paused`) from completion/abort checks and resume notifications (`//action:resumed`, `//action:resume`, `//action:prompt_begin Resuming`), preventing overlapping popups or missed state resets.
+* **Pause & Resume Handshake (`marlin_set_pausing_in_progress` / `marlin_consume_resume_pending`):** Disables the Pause button while Marlin parks the nozzle (`M25`), displays the **Paused** modal once parked (`Nozzle Parked` / `echo:busy: paused for user`), and coordinates `M108` + `M876 S1` when resuming so the HMI and Marlin host-prompt state stay synchronized.
+* **Filament Runout & `M600` Change Workflow:** Automatically triggers the SFM-27 alert buzzer (`start_filament_alert_beep_once`) and displays the **Insert Filament** popup on `FilamentRunout` or `Insert filament and send M108`, followed by the **Filament Change** popup (`PurgeMore` via `M876 S0` / `Continue` via `M876 S1` + `M108`) once the `Paused` host prompt opens.
+
+**************************************************************************
+
 12-3-2026
 
 ## Pause / Resume & Settings Improvements
