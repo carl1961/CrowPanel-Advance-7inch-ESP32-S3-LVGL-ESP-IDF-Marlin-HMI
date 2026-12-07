@@ -305,8 +305,8 @@ static void append_and_trim_textarea(lv_obj_t *ta, const char *line)
     /* Trim oldest lines in a chunk when adding `line` would exceed the cap */
     if (cur && cur_len > 0 && (cur_len + needed) > LOG_TEXTAREA_MAX_CHARS) {
         size_t target_keep = (LOG_TEXTAREA_TRIM_TARGET > needed)
-                             ? (LOG_TEXTAREA_TRIM_TARGET - needed)
-                             : 0;
+        ? (LOG_TEXTAREA_TRIM_TARGET - needed)
+        : 0;
         const char *cut_ptr = cur;
 
         if (target_keep == 0 || cur_len <= target_keep) {
@@ -410,7 +410,6 @@ static void request_current_dir_list(void)
     }
 }
 
-
 static void update_file_browser_ui(void)
 {
     update_dir_header_label();
@@ -443,7 +442,7 @@ extern "C" void hmi_sort_and_refresh_files(int mode)
 {
     if (file_count > 1) {
         qsort(file_list, file_count, FILE_NAME_LEN,
-              (mode == 1) ? cmp_files_desc : cmp_files_asc);
+        (mode == 1) ? cmp_files_desc : cmp_files_asc);
     }
     update_file_browser_ui();
 }
@@ -491,23 +490,23 @@ static void confirm_print_cb(lv_event_t *e)
             print_bytes_total = 0;
 
             // Build full path if inside a subfolder (fits cleanly inside MAX_GCODE_LEN = 64)
-		char full_path[58];
-		if (s_current_dir[0] == '\0') {
-			snprintf(full_path, sizeof(full_path), "%.57s", pending_filename);
-		} else {
-			snprintf(full_path, sizeof(full_path), "/%.24s/%.31s", s_current_dir, pending_filename);
-		}
+            char full_path[58];
+            if (s_current_dir[0] == '\0') {
+                snprintf(full_path, sizeof(full_path), "%.57s", pending_filename);
+            } else {
+                snprintf(full_path, sizeof(full_path), "/%.24s/%.31s", s_current_dir, pending_filename);
+            }
 
-			snprintf(current_job, sizeof(current_job), "%s", pending_filename);
-			set_printing_state(true);
-			print_state_set_paused(false);
-			ui_set_print_active(true);
+            snprintf(current_job, sizeof(current_job), "%s", pending_filename);
+            set_printing_state(true);
+            print_state_set_paused(false);
+            ui_set_print_active(true);
 
-			ESP_LOGI(TAG, "Start print selected: '%s'", full_path);
+            ESP_LOGI(TAG, "Start print selected: '%s'", full_path);
 
-		char cmd[MAX_GCODE_LEN];
-			snprintf(cmd, sizeof(cmd), "M23 %.57s", full_path);
-			send_gcode(cmd);
+            char cmd[MAX_GCODE_LEN];
+            snprintf(cmd, sizeof(cmd), "M23 %.57s", full_path);
+            send_gcode(cmd);
             send_gcode("M24");
 
             if (objects.print_screen) {
@@ -530,7 +529,7 @@ static void show_print_confirmation(const char *filename)
 {
     if (ui_is_print_active() || isPrinting) {
         ESP_LOGW(TAG, "Ignoring show_print_confirmation for '%s': print already active",
-                 filename ? filename : "");
+        filename ? filename : "");
         ui_report_marlin_status("Print already in progress");
         return;
     }
@@ -588,7 +587,7 @@ static void file_browser_click_cb(lv_event_t *e)
 
     size_t len = strlen(entry);
 
-        // Check if entry is a folder (Marlin M20 L ends directory names with '/')
+    // Check if entry is a folder (Marlin M20 L ends directory names with '/')
     if (entry[len - 1] == '/') {
         char folder_name[32];
         snprintf(folder_name, sizeof(folder_name), "%s", entry);
@@ -604,7 +603,7 @@ static void file_browser_click_cb(lv_event_t *e)
             if (cur_len + 2 < sizeof(s_current_dir)) {
                 s_current_dir[cur_len] = '/';
                 snprintf(s_current_dir + cur_len + 1, sizeof(s_current_dir) - cur_len - 1,
-                         "%.30s", folder_name);
+                "%.30s", folder_name);
             }
         }
 
@@ -613,10 +612,8 @@ static void file_browser_click_cb(lv_event_t *e)
         return;
     }
 
-
     show_print_confirmation(entry);
 }
-
 
 // Consumer Task
 static void log_consumer_task(void *arg)
@@ -638,7 +635,7 @@ static void log_consumer_task(void *arg)
             count++;
         }
 
-        if (lvgl_port_lock(250)) {
+        if (lvgl_port_lock(pdMS_TO_TICKS(250))) {
             lv_obj_t *active_scr = lv_scr_act();
             bool print_scr_active = (objects.print_screen && active_scr == objects.print_screen);
 
@@ -673,7 +670,6 @@ static void log_consumer_task(void *arg)
         }
     }
 }
-
 
 // ─── print_log ─────────────
 
@@ -818,26 +814,26 @@ static sfm27_heater_latch_t s_bed_latch    = {0.0f, false, true};
 static void sfm27_play_pattern_now(sfm27_pattern_t pat)
 {
     switch (pat) {
-    case SFM27_PAT_M500_OK:
+        case SFM27_PAT_M500_OK:
         sfm27_pulse_ms(SFM27_M500_BEEP_MS);
         break;
 
-    case SFM27_PAT_HOTEND_READY:
+        case SFM27_PAT_HOTEND_READY:
         // Quick double-chirp for hotend reached
         sfm27_pulse_ms(100);
         vTaskDelay(pdMS_TO_TICKS(100));
         sfm27_pulse_ms(100);
         break;
 
-    case SFM27_PAT_BED_READY:
+        case SFM27_PAT_BED_READY:
         // Distinct two-pulse cadence for bed reached
         sfm27_pulse_ms(200);
         vTaskDelay(pdMS_TO_TICKS(160));
         sfm27_pulse_ms(200);
         break;
 
-    case SFM27_PAT_NONE:
-    default:
+        case SFM27_PAT_NONE:
+        default:
         break;
     }
 }
@@ -866,9 +862,9 @@ static void trigger_sfm27_pattern(sfm27_pattern_t pat)
 }
 
 static void sfm27_update_heater_one_shot(sfm27_heater_latch_t *latch,
-        float current_temp,
-        float target_temp,
-        sfm27_pattern_t pat)
+float current_temp,
+float target_temp,
+sfm27_pattern_t pat)
 {
     if (target_temp <= 1.0f) {
         latch->last_target = 0.0f;
@@ -1030,7 +1026,6 @@ static void fan_slider_event_cb(lv_event_t *e)
     }
 }
 
-
 // ========== M503 PARSER – updates Motion / More / Xtra labels ==========
 static void set_label_if_exists(lv_obj_t *label, const char *fmt, float value)
 {
@@ -1072,7 +1067,7 @@ void parse_m503_line(const char *line)
         float x, y, z, e;
 
         if (sscanf(line, "M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4 ||
-                sscanf(line, "echo:  M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
+        sscanf(line, "echo:  M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
             set_label_if_exists(objects.x_max_acceleration_label_motion_screen, "%.0f", x);
             set_label_if_exists(objects.y_max_acceleration_label_motion_screen, "%.0f", y);
             set_label_if_exists(objects.z_max_acceleration_label_motion_screen, "%.0f", z);
@@ -1084,7 +1079,7 @@ void parse_m503_line(const char *line)
         float x, y, z, e;
 
         if (sscanf(line, "M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4 ||
-                sscanf(line, "echo:  M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
+        sscanf(line, "echo:  M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
             set_label_if_exists(objects.x_max_feed_rate_label_motion_screen, "%.2f", x);
             set_label_if_exists(objects.y_max_feed_rate_label_motion_screen, "%.2f", y);
             set_label_if_exists(objects.z_max_feed_rate_label_motion_screen, "%.2f", z);
@@ -1106,7 +1101,7 @@ void parse_m503_line(const char *line)
         float p, r, t;
 
         if (sscanf(line, "M204 P%f R%f T%f", &p, &r, &t) == 3 ||
-                sscanf(line, "echo:  M204 P%f R%f T%f", &p, &r, &t) == 3) {
+        sscanf(line, "echo:  M204 P%f R%f T%f", &p, &r, &t) == 3) {
             set_label_if_exists(objects.print_acceleration_label_more_settings_screen, "%.0f", p);
             set_label_if_exists(objects.e_retraction_acceleration_label_more_settings_screen, "%.0f", r);
             set_label_if_exists(objects.travel_acceleration_label_more_settings_screen, "%.0f", t);
@@ -1117,7 +1112,7 @@ void parse_m503_line(const char *line)
         float s, f, w, z;
 
         if (sscanf(line, "M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4 ||
-                sscanf(line, "echo:  M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4) {
+        sscanf(line, "echo:  M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4) {
             set_label_if_exists(objects.retract_length_label_more_settings_screen, "%.2f", s);
             set_label_if_exists(objects.retract_feed_rate_label_more_settings_screen, "%.0f", f);
             set_label_if_exists(objects.retract_swap_length_label_more_settings_screen, "%.2f", w);
@@ -1129,7 +1124,7 @@ void parse_m503_line(const char *line)
         float s, f, w;
 
         if (sscanf(line, "M208 S%f F%f W%f", &s, &f, &w) == 3 ||
-                sscanf(line, "echo:  M208 S%f F%f W%f", &s, &f, &w) == 3) {
+        sscanf(line, "echo:  M208 S%f F%f W%f", &s, &f, &w) == 3) {
             set_label_if_exists(objects.xtra_length_label_more_settings_screen, "%.2f", s);
             set_label_if_exists(objects.recovery_feedrate_label_more_settings_screen, "%.0f", f);
             set_label_if_exists(objects.xtra_swap_length_label_more_settings_screen, "%.2f", w);
@@ -1140,7 +1135,7 @@ void parse_m503_line(const char *line)
         float p, i, d;
 
         if (sscanf(line, "M301 P%f I%f D%f", &p, &i, &d) == 3 ||
-                sscanf(line, "echo:  M301 P%f I%f D%f", &p, &i, &d) == 3) {
+        sscanf(line, "echo:  M301 P%f I%f D%f", &p, &i, &d) == 3) {
             set_label_if_exists(objects.hotend_kp_label_xtra_settings_screen, "%.2f", p);
             set_label_if_exists(objects.hotend_ki_label_xtra_settings_screen, "%.2f", i);
             set_label_if_exists(objects.hotend_kd_label_xtra_settings_screen, "%.2f", d);
@@ -1151,7 +1146,7 @@ void parse_m503_line(const char *line)
         float p, i, d;
 
         if (sscanf(line, "M304 P%f I%f D%f", &p, &i, &d) == 3 ||
-                sscanf(line, "echo:  M304 P%f I%f D%f", &p, &i, &d) == 3) {
+        sscanf(line, "echo:  M304 P%f I%f D%f", &p, &i, &d) == 3) {
             set_label_if_exists(objects.bed_kp_label_xtra_settings_screen, "%.2f", p);
             set_label_if_exists(objects.bed_ki_label_xtra_settings_screen, "%.2f", i);
             set_label_if_exists(objects.bed_kd_label_xtra_settings_screen, "%.2f", d);
@@ -1162,7 +1157,7 @@ void parse_m503_line(const char *line)
         float x, y, z;
 
         if (sscanf(line, "M851 X%f Y%f Z%f", &x, &y, &z) == 3 ||
-                sscanf(line, "echo:  M851 X%f Y%f Z%f", &x, &y, &z) == 3) {
+        sscanf(line, "echo:  M851 X%f Y%f Z%f", &x, &y, &z) == 3) {
             set_label_if_exists(objects.x_probe_offset_label_xtra_settings_screen, "%.2f", x);
             set_label_if_exists(objects.y_probe_offset_label_xtra_settings_screen, "%.2f", y);
             set_label_if_exists(objects.z_probe_offset_label_xtra_settings_screen, "%.2f", z);
@@ -1187,7 +1182,7 @@ void parse_m503_line(const char *line)
         float x, y, z;
 
         if (sscanf(line, "M206 X%f Y%f Z%f", &x, &y, &z) == 3 ||
-                sscanf(line, "echo:  M206 X%f Y%f Z%f", &x, &y, &z) == 3) {
+        sscanf(line, "echo:  M206 X%f Y%f Z%f", &x, &y, &z) == 3) {
             s_home_x = x;
             s_home_y = y;
             s_home_z = z;
@@ -1199,7 +1194,7 @@ void parse_m503_line(const char *line)
         int x = 0, y = 0, z = 0;
 
         if (sscanf(line, "M906 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
-                sscanf(line, "echo:  M906 X%d Y%d Z%d", &x, &y, &z) >= 1) {
+        sscanf(line, "echo:  M906 X%d Y%d Z%d", &x, &y, &z) >= 1) {
             if (objects.x_rms_current) {
                 lv_label_set_text_fmt(objects.x_rms_current, "%d", x);
             }
@@ -1227,7 +1222,7 @@ void parse_m503_line(const char *line)
             int ecur = 0;
 
             if (sscanf(line, "M906 T0 E%d", &ecur) == 1 ||
-                    sscanf(line, "echo:  M906 T0 E%d", &ecur) == 1) {
+            sscanf(line, "echo:  M906 T0 E%d", &ecur) == 1) {
                 if (objects.e0_rms_current) {
                     lv_label_set_text_fmt(objects.e0_rms_current, "%d", ecur);
                 }
@@ -1243,7 +1238,7 @@ void parse_m503_line(const char *line)
         int x = 0, y = 0, z = 0;
 
         if (sscanf(line, "M913 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
-                sscanf(line, "echo:  M913 X%d Y%d Z%d", &x, &y, &z) >= 1) {
+        sscanf(line, "echo:  M913 X%d Y%d Z%d", &x, &y, &z) >= 1) {
             if (objects.x_hybrid_threshold) {
                 lv_label_set_text_fmt(objects.x_hybrid_threshold, "%d", x);
             }
@@ -1270,7 +1265,7 @@ void parse_m503_line(const char *line)
         int x = 0, y = 0, z = 0;
 
         if (sscanf(line, "M914 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
-                sscanf(line, "echo:  M914 X%d Y%d Z%d", &x, &y, &z) >= 1) {
+        sscanf(line, "echo:  M914 X%d Y%d Z%d", &x, &y, &z) >= 1) {
             if (objects.x_stallguard_threshold) {
                 lv_label_set_text_fmt(objects.x_stallguard_threshold, "%d", x);
             }
@@ -1293,7 +1288,7 @@ void parse_m503_line(const char *line)
         int s = 0;
 
         if (sscanf(line, "M569 S%d", &s) == 1 ||
-                sscanf(line, "echo:  M569 S%d", &s) == 1) {
+        sscanf(line, "echo:  M569 S%d", &s) == 1) {
             bool on = (s != 0);
 
             if (objects.x_stealthchop_toggle) {
@@ -1324,20 +1319,20 @@ void parse_marlin_line(const char *line)
         bool filament_present = sw_high;
 
         ESP_LOGI("SENSOR", "Switch=%s (present=%d)",
-                 sw_high ? "HIGH" : "LOW", filament_present);
+        sw_high ? "HIGH" : "LOW", filament_present);
 
         if (lvgl_port_lock(20)) {
             if (objects.filament_sensor_led) {
                 lv_led_set_brightness(objects.filament_sensor_led, filament_present ? 255 : 50);
                 lv_led_set_color(objects.filament_sensor_led,
-                                 filament_present ? lv_color_hex(0x00ff00) : lv_color_hex(0xff0000));
+                filament_present ? lv_color_hex(0x00ff00) : lv_color_hex(0xff0000));
                 lv_obj_invalidate(objects.filament_sensor_led);
             }
 
             if (objects.motion_sensor_led) {
                 lv_led_set_brightness(objects.motion_sensor_led, motion_high ? 255 : 50);
                 lv_led_set_color(objects.motion_sensor_led,
-                                 motion_high ? lv_color_hex(0x00ff00) : lv_color_hex(0x444444));
+                motion_high ? lv_color_hex(0x00ff00) : lv_color_hex(0x444444));
                 lv_obj_invalidate(objects.motion_sensor_led);
             }
 
@@ -1346,17 +1341,16 @@ void parse_marlin_line(const char *line)
     }
 
     // marlin firmware Print responses
-	if (strstr(line, "Done printing file") != NULL ||
-        strstr(line, "Print job completed") != NULL ||
-        strstr(line, "File deleted:PLR") != NULL ||
-        strstr(line, "3D Printer Ready.") != NULL ||
-        strstr(line, "Error:") != NULL ||
-        strstr(line, "Printer halted") != NULL ||
-        strncmp(line, "//action:cancel", 15) == 0 ||
-        strncmp(line, "//action:abort", 14) == 0) {
-    finish_or_abort_print_state();
-	}
-
+    if (strstr(line, "Done printing file") != NULL ||
+    strstr(line, "Print job completed") != NULL ||
+    strstr(line, "File deleted:PLR") != NULL ||
+    strstr(line, "3D Printer Ready.") != NULL ||
+    strstr(line, "Error:") != NULL ||
+    strstr(line, "Printer halted") != NULL ||
+    strncmp(line, "//action:cancel", 15) == 0 ||
+    strncmp(line, "//action:abort", 14) == 0) {
+        finish_or_abort_print_state();
+    }
 
     if (strncmp(line, "//action:prompt_begin ", 22) == 0) {
         char title_buf[64];
@@ -1431,8 +1425,8 @@ void parse_marlin_line(const char *line)
     }
 
     if (strcmp(line, "//action:resumed") == 0 ||
-            strcmp(line, "//action:resume") == 0 ||
-            strncmp(line, "//action:prompt_begin Resuming", 30) == 0) {
+    strcmp(line, "//action:resume") == 0 ||
+    strncmp(line, "//action:prompt_begin Resuming", 30) == 0) {
         s_is_filament_change = false;
         marlin_set_pausing_in_progress(false);
         marlin_set_resume_pending(false);
@@ -1473,11 +1467,11 @@ void parse_marlin_line(const char *line)
 
     // Show PID autotune results on the Settings screen
     if (strstr(line, "PID Autotune") != NULL ||
-            strstr(line, "Kp:") != NULL ||
-            strstr(line, "Ki:") != NULL ||
-            strstr(line, "Kd:") != NULL ||
-            strstr(line, "M301") != NULL ||
-            strstr(line, "M304") != NULL) {
+    strstr(line, "Kp:") != NULL ||
+    strstr(line, "Ki:") != NULL ||
+    strstr(line, "Kd:") != NULL ||
+    strstr(line, "M301") != NULL ||
+    strstr(line, "M304") != NULL) {
         ui_report_marlin_status(line);
     }
 
@@ -1542,7 +1536,7 @@ void parse_marlin_line(const char *line)
             s_homing_active = false;
             jog_screen_set_status("Homing failed");
         } else if ((strcmp(line, "ok") == 0 || strncmp(line, "ok ", 3) == 0) &&
-                   (xTaskGetTickCount() - s_homing_started_tick) >= pdMS_TO_TICKS(1500)) {
+        (xTaskGetTickCount() - s_homing_started_tick) >= pdMS_TO_TICKS(1500)) {
             s_homing_active = false;
             s_marlin_busy = false;
             send_gcode("M114");
@@ -1570,9 +1564,9 @@ void parse_marlin_line(const char *line)
             s_g34_running = false;
             jog_screen_set_status("Z Auto-Align (G34) failed");
         } else if (strstr(line, "Accuracy") != NULL ||
-                   strstr(line, "Done") != NULL ||
-                   strcmp(line, "ok") == 0 ||
-                   strncmp(line, "ok ", 3) == 0) {
+        strstr(line, "Done") != NULL ||
+        strcmp(line, "ok") == 0 ||
+        strncmp(line, "ok ", 3) == 0) {
             s_g34_running = false;
             // Show the actual line Marlin sent
             jog_screen_set_status(line);
@@ -1587,9 +1581,9 @@ void parse_marlin_line(const char *line)
             s_g29_running = false;
             jog_screen_set_status("Auto Bed Level (G29) failed");
         } else if (strstr(line, "Accuracy") != NULL ||
-                   strstr(line, "Done") != NULL ||
-                   strcmp(line, "ok") == 0 ||
-                   strncmp(line, "ok ", 3) == 0) {
+        strstr(line, "Done") != NULL ||
+        strcmp(line, "ok") == 0 ||
+        strncmp(line, "ok ", 3) == 0) {
             s_g29_running = false;
             // Show the actual line Marlin sent
             jog_screen_set_status(line);
@@ -1722,7 +1716,7 @@ void parse_marlin_line(const char *line)
     if (tPos && (tPos == line || tPos[-1] == ' ')) {
         // Accept both "T:xx /yy" and "T:xx/yy"
         if (sscanf(tPos, "T:%f /%f", &hcur, &hset) >= 1 ||
-                sscanf(tPos, "T:%f/%f",  &hcur, &hset) >= 1) {
+        sscanf(tPos, "T:%f/%f",  &hcur, &hset) >= 1) {
 
             if (hcur >= 0.0f) {
                 s_nozzle_current = hcur;
@@ -1756,9 +1750,9 @@ void parse_marlin_line(const char *line)
             //BEEP
             if (s_nozzle_current >= 0.0f && s_nozzle_target >= 0.0f) {
                 sfm27_update_heater_one_shot(&s_hotend_latch,
-                                             s_nozzle_current,
-                                             s_nozzle_target,
-                                             SFM27_PAT_HOTEND_READY);
+                s_nozzle_current,
+                s_nozzle_target,
+                SFM27_PAT_HOTEND_READY);
             }
 
             // Keep Filament Change screen temp state & labels in sync with M105
@@ -1773,7 +1767,7 @@ void parse_marlin_line(const char *line)
 
     if (bPos && (bPos == line || bPos[-1] == ' ')) {
         if (sscanf(bPos, "B:%f /%f", &bcur, &bset) >= 1 ||
-                sscanf(bPos, "B:%f/%f",  &bcur, &bset) >= 1) {
+        sscanf(bPos, "B:%f/%f",  &bcur, &bset) >= 1) {
 
             if (bcur >= 0.0f) {
                 s_bed_current = bcur;
@@ -1807,9 +1801,9 @@ void parse_marlin_line(const char *line)
             //BEEP
             if (s_bed_current >= 0.0f && s_bed_target >= 0.0f) {
                 sfm27_update_heater_one_shot(&s_bed_latch,
-                                             s_bed_current,
-                                             s_bed_target,
-                                             SFM27_PAT_BED_READY);
+                s_bed_current,
+                s_bed_target,
+                SFM27_PAT_BED_READY);
             }
 
         }
@@ -1858,8 +1852,8 @@ static void marlin_tx_task(void *arg)
             }
 
             ESP_LOGI(TAG, "UART1 TX: %.*s",
-                     (int)(len > 0 && cmd[len - 1] == '\n' ? len - 1 : len),
-                     cmd);
+            (int)(len > 0 && cmd[len - 1] == '\n' ? len - 1 : len),
+            cmd);
             uart_write_bytes(MARLIN_UART_NUM, cmd, len);
             uart_wait_tx_done(MARLIN_UART_NUM, pdMS_TO_TICKS(100));
 
@@ -1894,25 +1888,25 @@ static void marlin_rx_task(void *arg)
                         ESP_LOGI(TAG, "UART1 RX: %s", line_accumulator);
 
                         // Longer timeout so Switch: lines are not dropped
-                        if (lvgl_port_lock(250)) {
+                        if (lvgl_port_lock(pdMS_TO_TICKS(250))) {
                             parse_marlin_line(line_accumulator);
 
                             // Marlin boot / reset / halt / homing failure detection
                             if (strstr(line_accumulator, "start") == line_accumulator ||
-                                    strstr(line_accumulator, "Marlin ") != NULL ||
-                                    strncmp(line_accumulator, "!!", 2) == 0 ||
-                                    strstr(line_accumulator, "Error:") != NULL ||
-                                    strstr(line_accumulator, "Homing Failed") != NULL ||
-                                    strstr(line_accumulator, "Printer halted") != NULL) {
+                            strstr(line_accumulator, "Marlin ") != NULL ||
+                            strncmp(line_accumulator, "!!", 2) == 0 ||
+                            strstr(line_accumulator, "Error:") != NULL ||
+                            strstr(line_accumulator, "Homing Failed") != NULL ||
+                            strstr(line_accumulator, "Printer halted") != NULL) {
                                 jog_reset_z_homed("Z homed cleared (reset/error) - Home Z before Z-");
                             }
 
                             if (strstr(line_accumulator, "T:") == NULL &&
-                                    strcmp(line_accumulator, "ok") != 0 &&
-                                    strncmp(line_accumulator, "ok ", 3) != 0 &&
-                                    !capturing_files &&
-                                    strcmp(line_accumulator, "Begin file list") != 0 &&
-                                    strcmp(line_accumulator, "End file list") != 0) {
+                            strcmp(line_accumulator, "ok") != 0 &&
+                            strncmp(line_accumulator, "ok ", 3) != 0 &&
+                            !capturing_files &&
+                            strcmp(line_accumulator, "Begin file list") != 0 &&
+                            strcmp(line_accumulator, "End file list") != 0) {
                                 append_print_log(line_accumulator);
                             }
 
@@ -1962,7 +1956,7 @@ static void watchdog_task(void *arg)
             if (!s_marlin_busy) {
                 send_gcode("M105");
                 ESP_LOGI(TAG, "Targets: nozzle=%.0f bed=%.0f heating=%d",
-                         s_nozzle_target, s_bed_target, is_heating());
+                s_nozzle_target, s_bed_target, is_heating());
             }
         }
 
@@ -1978,8 +1972,8 @@ static void update_print_screen_timer(lv_timer_t *timer)
 
     const char *status_text = isPrinting ? (print_state_is_paused() ? "PAUSED" : "PRINTING") : "READY";
     lv_color_t status_color = isPrinting
-                              ? (print_state_is_paused() ? lv_color_hex(0xFFB300) : lv_color_hex(0x00D2FF))
-                              : lv_color_hex(0x00FF88);
+    ? (print_state_is_paused() ? lv_color_hex(0xFFB300) : lv_color_hex(0x00D2FF))
+    : lv_color_hex(0x00FF88);
 
     if (objects.print_ready_label_main_screen) {
         lv_label_set_text(objects.print_ready_label_main_screen, status_text);
@@ -2000,7 +1994,7 @@ static void update_print_screen_timer(lv_timer_t *timer)
         return;
     }
 
-// Poll M27 and M114 while printing, backing off when Marlin is busy, homing, or probing
+    // Poll M27 and M114 while printing, backing off when Marlin is busy, homing, or probing
     static uint8_t poll_tick = 0;
     bool busy_or_moving = s_marlin_busy || s_homing_active || s_g34_running || s_g29_running;
 
@@ -2110,8 +2104,8 @@ extern "C" void app_main(void)
 
     if (bm8563_get_time(rtc_handle, &rtc_time) == ESP_OK) {
         ESP_LOGI(TAG, "RTC: %04d-%02d-%02d %02d:%02d:%02d",
-                 rtc_time.tm_year + 1900, rtc_time.tm_mon + 1, rtc_time.tm_mday,
-                 rtc_time.tm_hour, rtc_time.tm_min, rtc_time.tm_sec);
+        rtc_time.tm_year + 1900, rtc_time.tm_mon + 1, rtc_time.tm_mday,
+        rtc_time.tm_hour, rtc_time.tm_min, rtc_time.tm_sec);
         time_t t = mktime(&rtc_time);
         struct timeval tv = { .tv_sec = t, .tv_usec = 0 };
         settimeofday(&tv, NULL);
@@ -2137,7 +2131,7 @@ extern "C" void app_main(void)
     log_queue_init();
     marlin_cmd_queue = xQueueCreate(COMMAND_QUEUE_LEN, MAX_GCODE_LEN);
     xTaskCreate(log_consumer_task, "log_ui", 8192, NULL, 2, NULL);
-// UI Init Display Screens
+    // UI Init Display Screens
 
     if (lvgl_port_lock(portMAX_DELAY)) {
         ui_init();
@@ -2170,7 +2164,7 @@ extern "C" void app_main(void)
         lvgl_port_unlock();
     }
 
-//  Short boot confirmation chirp on the 5V SFM-27
+    //  Short boot confirmation chirp on the 5V SFM-27
     sfm27_pulse_ms(SFM27_BOOT_BEEP_MS);
     xTaskCreate(marlin_rx_task, "rx", 4096, NULL, 5, NULL);
     xTaskCreate(marlin_tx_task, "tx", 3072, NULL, 3, NULL);
@@ -2178,7 +2172,7 @@ extern "C" void app_main(void)
 
     vTaskDelay(pdMS_TO_TICKS(1500));
 
-// Initialize position labels right after creating screens
+    // Initialize position labels right after creating screens
     pos_x = 0.0f;
     pos_y = 0.0f;
     pos_z = 0.0f;

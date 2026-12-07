@@ -7,6 +7,7 @@
 #include "freertos/task.h"
 #include "freertos/queue.h"
 #include "esp_log.h"
+#include "esp_heap_caps.h"
 #include "lvgl.h"
 #include "display/esp32_s3.h"
 #include "ui/ui.h"
@@ -281,6 +282,31 @@ extern "C" void ui_notify_print_stopped(void)
     finish_or_abort_print_state();
 }
 
+// Queue Drops and Lock Timeouts
+
+static uint32_t s_gcode_queue_drops = 0;
+static uint32_t s_log_queue_drops = 0;
+static uint32_t s_lvgl_lock_timeouts = 0;
+
+static void log_runtime_health(void)
+{
+    size_t free_internal = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+    size_t free_psram = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    UBaseType_t rx_hwm = uxTaskGetStackHighWaterMark(NULL);
+    UBaseType_t cmd_q_waiting = marlin_cmd_queue ? uxQueueMessagesWaiting(marlin_cmd_queue) : 0;
+    UBaseType_t log_q_waiting = log_queue ? uxQueueMessagesWaiting(log_queue) : 0;
+
+    ESP_LOGI("HEALTH",
+             "heap_int=%uB psram=%uB cur_stack_hwm=%uB cmd_q=%u log_q=%u lock_to=%lu gcode_drop=%lu log_drop=%lu",
+             (unsigned)free_internal,
+             (unsigned)free_psram,
+             (unsigned)(rx_hwm * sizeof(StackType_t)),
+             (unsigned)cmd_q_waiting,
+             (unsigned)log_q_waiting,
+             (unsigned long)s_lvgl_lock_timeouts,
+             (unsigned long)s_gcode_queue_drops,
+             (unsigned long)s_log_queue_drops);
+}
 // ─── Log queue ───────────────────────────────────────────────────────────────
 void log_queue_init(void)
 {
@@ -673,6 +699,8 @@ static void log_consumer_task(void *arg)
 
 // ─── print_log ─────────────
 
+// ─── print_log ───────────────────────────────────────────────────────────────
+
 void append_print_log(const char *line)
 {
     if (log_queue == NULL || line == NULL) {
@@ -693,7 +721,10 @@ void append_print_log(const char *line)
 
     log_item_t item;
     snprintf(item.line, LOG_LINE_MAX, "%s", line);
-    xQueueSend(log_queue, &item, 0);
+    if (xQueueSend(log_queue, &item, 0) != pdTRUE) {
+        s_log_queue_drops++;
+        ESP_LOGW(TAG, "Log queue drop (#%lu)", (unsigned long)s_log_queue_drops);
+    }
 }
 
 extern "C" bool ui_is_print_active(void)
@@ -969,13 +1000,19 @@ extern "C" void send_gcode(const char *command)
     }
 
     if (marlin_cmd_queue != NULL) {
-        xQueueSend(marlin_cmd_queue, command, pdMS_TO_TICKS(50));
+        if (xQueueSend(marlin_cmd_queue, command, pdMS_TO_TICKS(50)) != pdTRUE) {
+            s_gcode_queue_drops++;
+            ESP_LOGW(TAG, "G-code queue drop (#%lu): %s", (unsigned long)s_gcode_queue_drops, command);
+        }
     }
 
     if (log_queue != NULL) {
         log_item_t item;
         snprintf(item.line, LOG_LINE_MAX, "> %s", command);
-        xQueueSend(log_queue, &item, 0);
+        if (xQueueSend(log_queue, &item, 0) != pdTRUE) {
+            s_log_queue_drops++;
+            ESP_LOGW(TAG, "Log queue drop (#%lu)", (unsigned long)s_log_queue_drops);
+        }
     }
 }
 
@@ -1934,6 +1971,14 @@ static void watchdog_task(void *arg)
 
     while (1) {
         uint32_t now_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
+		
+		//Periodic Health Log Call every ~15 seconds
+		static uint8_t health_counter = 0;
+			health_counter++;
+		if (health_counter >= 15) {
+			health_counter = 0;
+			log_runtime_health();
+		}
 
         if (marlin_connected && !s_boot_usb_synced) {
             s_boot_usb_synced = true;

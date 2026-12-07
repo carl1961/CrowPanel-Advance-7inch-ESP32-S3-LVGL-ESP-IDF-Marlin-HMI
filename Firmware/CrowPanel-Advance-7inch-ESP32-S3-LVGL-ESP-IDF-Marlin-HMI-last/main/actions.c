@@ -247,8 +247,8 @@ void action_power_off_button_main_screen(lv_event_t *e)
     (void)e;
     static const char *btns[] = {"Yes", "Cancel", NULL};
     lv_obj_t *mbox = lv_msgbox_create(NULL, "Power Off",
-                                      "Turn the printer off?",
-                                      btns, false);
+    "Turn the printer off?",
+    btns, false);
     style_confirm_msgbox_dark(mbox);
     lv_obj_center(mbox);
     lv_obj_add_event_cb(mbox, power_off_confirm_cb, LV_EVENT_VALUE_CHANGED, NULL);
@@ -259,8 +259,8 @@ void action_reboot_button_main_screen(lv_event_t *e)
     (void)e;
     static const char *btns[] = {"Yes", "Cancel", NULL};
     lv_obj_t *mbox = lv_msgbox_create(NULL, "Reboot",
-                                      "Reboot the printer?",
-                                      btns, false);
+    "Reboot the printer?",
+    btns, false);
     style_confirm_msgbox_dark(mbox);
     lv_obj_center(mbox);
     lv_obj_add_event_cb(mbox, reboot_confirm_cb, LV_EVENT_VALUE_CHANGED, NULL);
@@ -438,7 +438,7 @@ void settings_load_from_nvs(void)
     }
 
     ESP_LOGI("NVS", "Loaded z_auto_align=%d abl=%d brightness=%d",
-             s_z_auto_align_enabled, s_abl_enabled, s_brightness);
+    s_z_auto_align_enabled, s_abl_enabled, s_brightness);
     settings_screen_sync_toggles();
 }
 
@@ -589,7 +589,7 @@ void ui_show_save_eeprom_prompt(const char *reason)
 
     lv_obj_t *lbl = lv_label_create(s_save_prompt_box);
     lv_label_set_text_fmt(lbl, "%s\nSave to EEPROM (M500)?",
-                          (reason && reason[0]) ? reason : "Calibration complete.");
+    (reason && reason[0]) ? reason : "Calibration complete.");
     lv_obj_set_style_text_color(lbl, lv_color_hex(0xFFFFFF), 0);
     lv_obj_align(lbl, LV_ALIGN_TOP_MID, 0, 14);
 
@@ -625,11 +625,11 @@ static void jog_update_z_up_state(void)
     if (s_z_homed) {
         lv_obj_clear_state(objects.z_up_button_jog_screen, LV_STATE_DISABLED);
         lv_obj_set_style_opa(objects.z_up_button_jog_screen, LV_OPA_COVER,
-                             LV_PART_MAIN | LV_STATE_DEFAULT);
+        LV_PART_MAIN | LV_STATE_DEFAULT);
     } else {
         lv_obj_add_state(objects.z_up_button_jog_screen, LV_STATE_DISABLED);
         lv_obj_set_style_opa(objects.z_up_button_jog_screen, LV_OPA_40,
-                             LV_PART_MAIN | LV_STATE_DEFAULT);
+        LV_PART_MAIN | LV_STATE_DEFAULT);
     }
 }
 
@@ -697,7 +697,7 @@ void action_save_time_setting(lv_event_t *e)
         settimeofday(&now, NULL);
 
         ESP_LOGI(TAG, "Time saved: %04d-%02d-%02d %02d:%02d",
-                 year, month, day, hour, minute);
+        year, month, day, hour, minute);
     } else {
         ESP_LOGE(TAG, "Failed to write time to BM8563.");
     }
@@ -801,23 +801,23 @@ static bool solve3(const float m[9], const float r[3], float out[3])
     float r0 = r[0], r1 = r[1], r2 = r[2];
 
     float det = m00 * (m11 * m22 - m12 * m21)
-                - m01 * (m10 * m22 - m12 * m20)
-                + m02 * (m10 * m21 - m11 * m20);
+    - m01 * (m10 * m22 - m12 * m20)
+    + m02 * (m10 * m21 - m11 * m20);
     if (fabsf(det) < 1e-6f) {
         return false;
     }
 
     out[0] = (r0 * (m11 * m22 - m12 * m21)
-              - m01 * (r1 * m22 - m12 * r2)
-              + m02 * (r1 * m21 - m11 * r2)) / det;
+    - m01 * (r1 * m22 - m12 * r2)
+    + m02 * (r1 * m21 - m11 * r2)) / det;
 
     out[1] = (m00 * (r1 * m22 - m12 * r2)
-              - r0 * (m10 * m22 - m12 * m20)
-              + m02 * (m10 * r2 - r1 * m20)) / det;
+    - r0 * (m10 * m22 - m12 * m20)
+    + m02 * (m10 * r2 - r1 * m20)) / det;
 
     out[2] = (m00 * (m11 * r2 - m12 * r1)
-              - m01 * (m10 * r2 - r1 * m20)
-              + r0 * (m10 * m21 - m11 * m20)) / det;
+    - m01 * (m10 * r2 - r1 * m20)
+    + r0 * (m10 * m21 - m11 * m20)) / det;
 
     return true;
 }
@@ -914,7 +914,7 @@ void action_on_calibration_touch(lv_event_t *e)
     const uint16_t exp_raw_x[4] = {60, 770, 770, 60};
     const uint16_t exp_raw_y[4] = {100, 100, 440, 440};
     if (abs((int)raw_x - exp_raw_x[cal_step]) > 150 ||
-            abs((int)raw_y - exp_raw_y[cal_step]) > 150) {
+    abs((int)raw_y - exp_raw_y[cal_step]) > 150) {
         lv_label_set_text(objects.cal_status_label, "Tap closer to the cross-hair");
         ESP_LOGW(TAG, "Too far from cross-hair – restarting");
         goto reject;
@@ -965,7 +965,7 @@ void action_on_calibration_touch(lv_event_t *e)
         int vdy = (int)(vy - (float)active_cal_pts[3].py);
 
         ESP_LOGI(TAG, "Verify: expected (%d,%d) got (%.1f,%.1f) err=(%d,%d)",
-                 active_cal_pts[3].px, active_cal_pts[3].py, vx, vy, vdx, vdy);
+        active_cal_pts[3].px, active_cal_pts[3].py, vx, vy, vdx, vdy);
 
         if (vdx * vdx + vdy * vdy > 30 * 30) {
             // Turn first cross-hair red
@@ -988,7 +988,7 @@ void action_on_calibration_touch(lv_event_t *e)
     }
     return;
 
-reject:
+    reject:
     cal_step = 0;
     calibration_mode = true;
     show_only_crosshair(0);
@@ -1192,8 +1192,6 @@ void action_refresh_file_list_button(lv_event_t *e)
     send_gcode("M20 L"); // Request root file list
 }
 
-
-
 void action_usb_mount_button_main_screen(lv_event_t *e)
 {
     if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
@@ -1265,8 +1263,8 @@ void action_stop_button_print_screen(lv_event_t *e)
     if (lv_event_get_code(e) == LV_EVENT_CLICKED) {
         static const char *btns[] = {"Yes", "Cancel", NULL};
         lv_obj_t *mbox = lv_msgbox_create(NULL, "Stop Print",
-                                          "Cancel Print Job?",
-                                          btns, false);
+        "Cancel Print Job?",
+        btns, false);
         style_confirm_msgbox_dark(mbox);
         lv_obj_center(mbox);
         lv_obj_add_event_cb(mbox, stop_print_confirm_cb, LV_EVENT_VALUE_CHANGED, NULL);
@@ -2283,26 +2281,26 @@ void action_save_button_motion_screen(lv_event_t *e)
 
     // Validate every field first
     if (!parse_float_safe(lv_label_get_text(objects.x_steps_label_motion_screen), &steps_x) ||
-            !parse_float_safe(lv_label_get_text(objects.y_steps_label_motion_screen), &steps_y) ||
-            !parse_float_safe(lv_label_get_text(objects.z_steps_label_motion_screen), &steps_z) ||
-            !parse_float_safe(lv_label_get_text(objects.e_steps_label_motion_screen), &steps_e) ||
+    !parse_float_safe(lv_label_get_text(objects.y_steps_label_motion_screen), &steps_y) ||
+    !parse_float_safe(lv_label_get_text(objects.z_steps_label_motion_screen), &steps_z) ||
+    !parse_float_safe(lv_label_get_text(objects.e_steps_label_motion_screen), &steps_e) ||
 
-            !parse_float_safe(lv_label_get_text(objects.x_max_acceleration_label_motion_screen), &accel_x) ||
-            !parse_float_safe(lv_label_get_text(objects.y_max_acceleration_label_motion_screen), &accel_y) ||
-            !parse_float_safe(lv_label_get_text(objects.z_max_acceleration_label_motion_screen), &accel_z) ||
-            !parse_float_safe(lv_label_get_text(objects.e_max_acceleration_label_motion_screen), &accel_e) ||
+    !parse_float_safe(lv_label_get_text(objects.x_max_acceleration_label_motion_screen), &accel_x) ||
+    !parse_float_safe(lv_label_get_text(objects.y_max_acceleration_label_motion_screen), &accel_y) ||
+    !parse_float_safe(lv_label_get_text(objects.z_max_acceleration_label_motion_screen), &accel_z) ||
+    !parse_float_safe(lv_label_get_text(objects.e_max_acceleration_label_motion_screen), &accel_e) ||
 
-            !parse_float_safe(lv_label_get_text(objects.x_max_feed_rate_label_motion_screen), &feed_x) ||
-            !parse_float_safe(lv_label_get_text(objects.y_max_feed_rate_label_motion_screen), &feed_y) ||
-            !parse_float_safe(lv_label_get_text(objects.z_max_feed_rate_label_motion_screen), &feed_z) ||
-            !parse_float_safe(lv_label_get_text(objects.e_max_feed_rate_label_motion_screen), &feed_e) ||
+    !parse_float_safe(lv_label_get_text(objects.x_max_feed_rate_label_motion_screen), &feed_x) ||
+    !parse_float_safe(lv_label_get_text(objects.y_max_feed_rate_label_motion_screen), &feed_y) ||
+    !parse_float_safe(lv_label_get_text(objects.z_max_feed_rate_label_motion_screen), &feed_z) ||
+    !parse_float_safe(lv_label_get_text(objects.e_max_feed_rate_label_motion_screen), &feed_e) ||
 
-            !parse_float_safe(lv_label_get_text(objects.x_jerk_label_motion_screen), &jerk_x) ||
-            !parse_float_safe(lv_label_get_text(objects.y_jerk_label_motion_screen), &jerk_y) ||
-            !parse_float_safe(lv_label_get_text(objects.z_jerk_label_motion_screen), &jerk_z) ||
-            !parse_float_safe(lv_label_get_text(objects.e_jerk_label_motion_screen), &jerk_e) ||
+    !parse_float_safe(lv_label_get_text(objects.x_jerk_label_motion_screen), &jerk_x) ||
+    !parse_float_safe(lv_label_get_text(objects.y_jerk_label_motion_screen), &jerk_y) ||
+    !parse_float_safe(lv_label_get_text(objects.z_jerk_label_motion_screen), &jerk_z) ||
+    !parse_float_safe(lv_label_get_text(objects.e_jerk_label_motion_screen), &jerk_e) ||
 
-            !parse_float_safe(lv_label_get_text(objects.junction_deviation_label_motion_screen), &junction)) {
+    !parse_float_safe(lv_label_get_text(objects.junction_deviation_label_motion_screen), &junction)) {
         ui_report_marlin_status("Invalid number in Motion Settings");
         return;
     }
@@ -2334,18 +2332,18 @@ void action_save_button_more_settings_screen(lv_event_t *e)
     float recover_len, recover_xtra_swap, recover_swap, recover_feed;
 
     if (!parse_float_safe(lv_label_get_text(objects.print_acceleration_label_more_settings_screen), &accel_print) ||
-            !parse_float_safe(lv_label_get_text(objects.e_retraction_acceleration_label_more_settings_screen), &accel_retract) ||
-            !parse_float_safe(lv_label_get_text(objects.travel_acceleration_label_more_settings_screen), &accel_travel) ||
+    !parse_float_safe(lv_label_get_text(objects.e_retraction_acceleration_label_more_settings_screen), &accel_retract) ||
+    !parse_float_safe(lv_label_get_text(objects.travel_acceleration_label_more_settings_screen), &accel_travel) ||
 
-            !parse_float_safe(lv_label_get_text(objects.retract_length_label_more_settings_screen), &retract_len) ||
-            !parse_float_safe(lv_label_get_text(objects.retract_swap_length_label_more_settings_screen), &retract_swap) ||
-            !parse_float_safe(lv_label_get_text(objects.retract_feed_rate_label_more_settings_screen), &retract_feed) ||
-            !parse_float_safe(lv_label_get_text(objects.z_lift_on_retraction_label_more_settings_screen), &retract_zlift) ||
+    !parse_float_safe(lv_label_get_text(objects.retract_length_label_more_settings_screen), &retract_len) ||
+    !parse_float_safe(lv_label_get_text(objects.retract_swap_length_label_more_settings_screen), &retract_swap) ||
+    !parse_float_safe(lv_label_get_text(objects.retract_feed_rate_label_more_settings_screen), &retract_feed) ||
+    !parse_float_safe(lv_label_get_text(objects.z_lift_on_retraction_label_more_settings_screen), &retract_zlift) ||
 
-            !parse_float_safe(lv_label_get_text(objects.xtra_length_label_more_settings_screen), &recover_len) ||
-            !parse_float_safe(lv_label_get_text(objects.xtra_swap_length_label_more_settings_screen), &recover_xtra_swap) ||
-            !parse_float_safe(lv_label_get_text(objects.recovery_feedrate_label_more_settings_screen), &recover_swap) ||
-            !parse_float_safe(lv_label_get_text(objects.swap_recovery_feedrate_label_more_settings_screen), &recover_feed)) {
+    !parse_float_safe(lv_label_get_text(objects.xtra_length_label_more_settings_screen), &recover_len) ||
+    !parse_float_safe(lv_label_get_text(objects.xtra_swap_length_label_more_settings_screen), &recover_xtra_swap) ||
+    !parse_float_safe(lv_label_get_text(objects.recovery_feedrate_label_more_settings_screen), &recover_swap) ||
+    !parse_float_safe(lv_label_get_text(objects.swap_recovery_feedrate_label_more_settings_screen), &recover_feed)) {
         ui_report_marlin_status("Invalid number in More Settings");
         return;
     }
@@ -2375,23 +2373,23 @@ void action_save_button_xtra_settings_screen(lv_event_t *e)
     float probe_x, probe_y, probe_z;
 
     if (!parse_float_safe(lv_label_get_text(objects.hotend_kp_label_xtra_settings_screen), &hot_kp) ||
-            !parse_float_safe(lv_label_get_text(objects.hotend_ki_label_xtra_settings_screen), &hot_ki) ||
-            !parse_float_safe(lv_label_get_text(objects.hotend_kd_label_xtra_settings_screen), &hot_kd) ||
+    !parse_float_safe(lv_label_get_text(objects.hotend_ki_label_xtra_settings_screen), &hot_ki) ||
+    !parse_float_safe(lv_label_get_text(objects.hotend_kd_label_xtra_settings_screen), &hot_kd) ||
 
-            !parse_float_safe(lv_label_get_text(objects.bed_kp_label_xtra_settings_screen), &bed_kp) ||
-            !parse_float_safe(lv_label_get_text(objects.bed_ki_label_xtra_settings_screen), &bed_ki) ||
-            !parse_float_safe(lv_label_get_text(objects.bed_kd_label_xtra_settings_screen), &bed_kd) ||
+    !parse_float_safe(lv_label_get_text(objects.bed_kp_label_xtra_settings_screen), &bed_kp) ||
+    !parse_float_safe(lv_label_get_text(objects.bed_ki_label_xtra_settings_screen), &bed_ki) ||
+    !parse_float_safe(lv_label_get_text(objects.bed_kd_label_xtra_settings_screen), &bed_kd) ||
 
-            !parse_float_safe(lv_label_get_text(objects.x_probe_offset_label_xtra_settings_screen), &probe_x) ||
-            !parse_float_safe(lv_label_get_text(objects.y_probe_offset_label_xtra_settings_screen), &probe_y) ||
-            !parse_float_safe(lv_label_get_text(objects.z_probe_offset_label_xtra_settings_screen), &probe_z)) {
+    !parse_float_safe(lv_label_get_text(objects.x_probe_offset_label_xtra_settings_screen), &probe_x) ||
+    !parse_float_safe(lv_label_get_text(objects.y_probe_offset_label_xtra_settings_screen), &probe_y) ||
+    !parse_float_safe(lv_label_get_text(objects.z_probe_offset_label_xtra_settings_screen), &probe_z)) {
         ui_report_marlin_status("Invalid number in Xtra Settings");
         return;
     }
 
     // Basic sanity for PID (optional)
     if (hot_kp < 0 || hot_ki < 0 || hot_kd < 0 ||
-            bed_kp < 0 || bed_ki < 0 || bed_kd < 0) {
+    bed_kp < 0 || bed_ki < 0 || bed_kd < 0) {
         ui_report_marlin_status("PID values cannot be negative");
         return;
     }

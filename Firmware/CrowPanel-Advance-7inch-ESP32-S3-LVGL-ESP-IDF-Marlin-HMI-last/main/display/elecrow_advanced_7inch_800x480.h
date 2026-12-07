@@ -7,7 +7,7 @@
 
 // LCD
 // REDUCED TO 18MHz: Going higher shifts pixels or crashes PSRAM bandwidth limits
-#define LCD_PIXEL_CLOCK_HZ     (16 * 1000 * 1000) 
+#define LCD_PIXEL_CLOCK_HZ     (16 * 1000 * 1000)
 
 #define PIN_NUM_HSYNC          GPIO_NUM_40
 #define PIN_NUM_VSYNC          GPIO_NUM_41

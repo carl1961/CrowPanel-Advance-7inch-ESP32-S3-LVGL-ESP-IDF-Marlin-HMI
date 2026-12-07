@@ -1943,10 +1943,12 @@ void create_screen_print_screen() {
             objects.print_status_log_print_screen = obj;
             lv_obj_set_pos(obj, 328, 368);
             lv_obj_set_size(obj, 449, 95);
-            lv_textarea_set_max_length(obj, 128);
+            lv_textarea_set_max_length(obj, 0);
+            lv_textarea_set_text(obj, "Print LOG Information");
             lv_textarea_set_one_line(obj, false);
             lv_textarea_set_password_mode(obj, false);
-            lv_obj_set_scrollbar_mode(obj, LV_SCROLLBAR_MODE_AUTO);
+            lv_obj_clear_flag(obj, LV_OBJ_FLAG_CLICKABLE|LV_OBJ_FLAG_SCROLL_ON_FOCUS);
+            lv_obj_set_scrollbar_mode(obj, LV_SCROLLBAR_MODE_ON);
             lv_obj_set_style_radius(obj, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_bg_color(obj, lv_color_hex(0x292828), LV_PART_MAIN | LV_STATE_DEFAULT);
