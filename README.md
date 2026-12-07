@@ -65,6 +65,23 @@ Previously, incoming `T:` and `B:` telemetry lines in `main.cpp` set the LVGL ar
 
 
 *******************************************************************************************************************
+12-7-2026
+- **Progress**
+- Added [HEALTH] readings py Scripts in root folder  
+
+<img width="1354" height="647" alt="image" src="https://github.com/user-attachments/assets/704f3967-b7cc-45b0-8af2-d6c70aedd6f4" />
+
+What This Log Shows
+Zero resets and steady memory/stack: No reboots, psram stayed locked at 4960700B, cur_stack_hwm stayed flat at 812B, and heap_int stayed comfortably in the 85.9 KB–90.3 KB range (85919B to 90323B) with zero leak trend.
+
+Zero queue drops: cmd_q=0, log_q=0, gcode_drop=0, and log_drop=0 across the entire capture.
+
+Heating is active, and ok timeouts are frequent during busy periods: By 15:05:52, the hotend and bed were holding T:245.13 /245.00 B:69.99 /70.00 (with chamber C:23.52 and heater PWMs @:92 B@:22), and there were 20 W (...) MARLIN_HMI: LVGL lock timeout lines in this window.
+
+Most dropped lines are just ok, with one telemetry line at the end: Almost all of those warnings dropped plain ok lines, and one at 15:05:52 dropped ok T:245.13 /245.00 B:69.99 /70.00 C:23.52 /0.00 @:92 B@:22—harmless for a single periodic temperature reading since M155 S2 keeps sending updates every couple of seconds, and the print kept running without any hiccups.
+Your baseline is solid for a long print: Zero crashes, zero queue drops, and rock-steady heap/PSRAM/stack numbers over a real heated print are strong signs that your current firmware is safe
+
+********************************************************************************************************************
 12-6-2026
 
 
