@@ -29,6 +29,8 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Marlin Advanced Pause support (`Purge More` / `Continue` via `M876`)
 - Dark-themed file browser with borders and consistent list refreshes
 - Dark-mode `Power Off` (`M81`) and `Reboot` (`M997`) confirmation modals
+- Dark-mode `Stop` (`"M524"`)(`"M104 S0"`)(`"M140 S0"`)(`"G91"`)(`"G1 Z10 F600"`)(`"G90"`)(`"G28 X"`) with confirmation modals
+- Sort Button for file browser
 
 ## Hardware
 
@@ -343,10 +345,3 @@ Previously, incoming `T:` and `B:` telemetry lines in `main.cpp` set the LVGL ar
 ### Long G-Code Filename Overlapping the Clock in the Top Header
 - **Cause:** Long filenames (such as `Test_calibration_cube_20x20mm.gcode`) can expand past the widget width or wrap/clip into the date/time label on `print_screen`.
 - **Fix:** Constrain the filename label width in EEZ Studio (or set `LV_LABEL_LONG_DOT` with `lv_label_set_long_mode(...)`) so long filenames truncate cleanly with `...` before reaching the clock.
-
-## Next Steps
-
-- [ ] Guard `M20` / `M21` / `M22` polling during active prints and keep `log_queue` focused on useful status messages.
-- [ ] Confirm `X`, `Y`, and `Z` coordinate labels on `print_screen` update reliably under `lvgl_port_lock(100)`.
-- [ ] Truncate long filenames in the `print_screen` header so the date and clock remain clear.
-- [ ] Clean up any remaining unused variable/function compiler warnings in `main.cpp` and `actions.c`.
