@@ -1,6 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/0",
+    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/1",
     "selectedStyleObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/lvglStyles/styles/12",
     "selectedFontObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/fonts/18",
     "selectedBitmapObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/bitmaps/5",
@@ -199,10 +199,10 @@
                 {
                   "type": "tab",
                   "id": "#200d97f1-d908-449e-b20f-0af2be9900d8",
-                  "name": "MainScreen",
+                  "name": "Print_Screen",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/0",
+                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/1",
                     "permanent": false
                   },
                   "icon": "svg:page"
@@ -1081,12 +1081,12 @@
             "0": {}
           },
           "3": {},
-          "8": {},
-          "11": {},
-          "12": {},
-          "13": {
+          "8": {
             "$selected": true
           },
+          "11": {},
+          "12": {},
+          "13": {},
           "15": {},
           "16": {},
           "17": {},
@@ -1137,14 +1137,14 @@
           "23": {},
           "32": {},
           "37": {},
-          "44": {
-            "$selected": true
-          },
+          "44": {},
           "45": {},
           "46": {},
           "47": {},
           "48": {},
-          "49": {},
+          "49": {
+            "$selected": true
+          },
           "50": {},
           "53": {},
           "54": {},

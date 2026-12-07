@@ -26,13 +26,12 @@ typedef struct {
 
 extern QueueHandle_t log_queue;
 extern int file_count;
-static const char* TAG = "DISPLAY";
+static const char *TAG = "DISPLAY";
 
-static esp_lcd_touch_handle_t touch_handle = NULL;  
-static esp_lcd_panel_handle_t lcd_handle = NULL;    
-static stc8h1k28_handle_t extender_handle = NULL; 
-bm8563_handle_t rtc_handle = NULL;   
-
+static esp_lcd_touch_handle_t touch_handle = NULL;
+static esp_lcd_panel_handle_t lcd_handle = NULL;
+static stc8h1k28_handle_t extender_handle = NULL;
+bm8563_handle_t rtc_handle = NULL;
 
 static void touchpad_read(lv_indev_drv_t *indev_driver, lv_indev_data_t *data);
 static void lvgl_flush_cb(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t *color_map);
@@ -42,19 +41,19 @@ static esp_err_t tick_init(void);
 
 SemaphoreHandle_t lvgl_mux;
 
-esp_err_t set_rtc_time(struct tm *t) {
+esp_err_t set_rtc_time(struct tm *t)
+{
     return bm8563_set_time(rtc_handle, t);
 }
 
-
-
-bool gt911_direct_read_raw(uint16_t *x, uint16_t *y) {
-    if (touch_handle == NULL) return false;
+bool gt911_direct_read_raw(uint16_t *x, uint16_t *y)
+{
+    if (touch_handle == NULL) { return false; }
     uint16_t raw_x[1] = {0};
     uint16_t raw_y[1] = {0};
     uint16_t strength[1] = {0};
     uint8_t points_sights = 0;
-    
+
     esp_err_t err = esp_lcd_touch_read_data(touch_handle);
     if (err == ESP_OK) {
         bool touchpad_pressed = esp_lcd_touch_get_coordinates(touch_handle, raw_x, raw_y, strength, &points_sights, 1);
@@ -67,7 +66,8 @@ bool gt911_direct_read_raw(uint16_t *x, uint16_t *y) {
     return false;
 }
 
-void touch_save_calibration(void *pts) {
+void touch_save_calibration(void *pts)
+{
     nvs_handle_t nvs_handle;
     esp_err_t err = nvs_open("storage", NVS_READWRITE, &nvs_handle);
     if (err == ESP_OK) {
@@ -80,14 +80,11 @@ void touch_save_calibration(void *pts) {
     }
 }
 
-
-
-
 /**
- * @brief Initialize Display
- *
- * This function initializes the LCD display, including the backlight, touch panel, LCD panel, and LVGL library.
- */
+* @brief Initialize Display
+*
+* This function initializes the LCD display, including the backlight, touch panel, LCD panel, and LVGL library.
+*/
 void init_display(void)
 {
     i2c_master_bus_handle_t i2c_handle = NULL;
@@ -101,11 +98,10 @@ void init_display(void)
 
     set_backlight_brightness(200);
 
-   
 }
 
-
-void init_i2c(i2c_master_bus_handle_t *i2c_bus_handle) {
+void init_i2c(i2c_master_bus_handle_t *i2c_bus_handle)
+{
     // 1. I2C Master Config create
     i2c_master_bus_config_t i2c_bus_config = {
         .clk_source = I2C_CLK_SRC_DEFAULT,
@@ -132,32 +128,33 @@ void init_i2c(i2c_master_bus_handle_t *i2c_bus_handle) {
     ESP_LOGI(TAG, "I2C Bus successfully initialized!");
 }
 
-
-void init_extender(i2c_master_bus_handle_t i2c_bus_handle, stc8h1k28_handle_t *extender_handle) { 
+void init_extender(i2c_master_bus_handle_t i2c_bus_handle, stc8h1k28_handle_t *extender_handle)
+{
     // Initialisierung des stc8h1k28 Treibers
     i2c_device_config_t dev_config = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
         .device_address = STC8H1K28_I2C_ADDR,
-        .scl_speed_hz = I2C_CLK_SPEED_HZ, 
+        .scl_speed_hz = I2C_CLK_SPEED_HZ,
         .flags.disable_ack_check = true, // Disable ACK check
     };
 
-    esp_err_t ret = stc8h1k28_init(i2c_bus_handle, extender_handle, &dev_config); 
+    esp_err_t ret = stc8h1k28_init(i2c_bus_handle, extender_handle, &dev_config);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "Error initializing the stc8h1k28");
         //i2c_master_bus_delete(i2c_bus); // Bei Fehler I2C Bus wieder freigeben
         return;
     }
-    
+
     ESP_LOGI(TAG, "stc8h1k28 successfully initialized");
 }
 
-void init_rtc(i2c_master_bus_handle_t i2c_bus_handle, bm8563_handle_t *rtc_handle) { 
+void init_rtc(i2c_master_bus_handle_t i2c_bus_handle, bm8563_handle_t *rtc_handle)
+{
     // Initialisierung des PCA9557 Treibers
     i2c_device_config_t dev_config = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
         .device_address = BM8563_I2C_ADDR,
-        .scl_speed_hz = I2C_CLK_SPEED_HZ, 
+        .scl_speed_hz = I2C_CLK_SPEED_HZ,
         .flags.disable_ack_check = true, // Disable ACK check for the RTC
     };
 
@@ -168,26 +165,25 @@ void init_rtc(i2c_master_bus_handle_t i2c_bus_handle, bm8563_handle_t *rtc_handl
         return;
     }
 
- 
     ESP_LOGI(TAG, "bm8563 successfully initialized");
 }
 
-
 /**
- * @brief Initialize Touch Driver
- *
- * This function installs the touch driver, configures the I2C interface for touch communication,
- * initializes the touch controller, and creates a touch handle for touch input.
- *
- * @param[out] touch_handle Pointer to the handle for the initialized touch controller.
- */
-void init_touch(i2c_master_bus_handle_t i2c_bus_handle, esp_lcd_touch_handle_t *touch_handle) {
+* @brief Initialize Touch Driver
+*
+* This function installs the touch driver, configures the I2C interface for touch communication,
+* initializes the touch controller, and creates a touch handle for touch input.
+*
+* @param[out] touch_handle Pointer to the handle for the initialized touch controller.
+*/
+void init_touch(i2c_master_bus_handle_t i2c_bus_handle, esp_lcd_touch_handle_t *touch_handle)
+{
     ESP_LOGI(TAG, "Install Touch driver");
-    
+
     const esp_lcd_touch_config_t tp_cfg = {
         .x_max = LCD_H_RES,
         .y_max = LCD_V_RES,
-        .rst_gpio_num = GPIO_NUM_NC, 
+        .rst_gpio_num = GPIO_NUM_NC,
         .int_gpio_num = GPIO_NUM_NC,
         .levels = {
             .reset = 0,
@@ -201,17 +197,17 @@ void init_touch(i2c_master_bus_handle_t i2c_bus_handle, esp_lcd_touch_handle_t *
     };
 
     esp_lcd_panel_io_handle_t tp_io_handle = NULL;
-    
+
     // Ensure struct type is fully declared here:
-    esp_lcd_panel_io_i2c_config_t tp_io_config = {                                       
-        .dev_addr = 0x5D, 
+    esp_lcd_panel_io_i2c_config_t tp_io_config = {
+        .dev_addr = 0x5D,
         .scl_speed_hz = I2C_CLK_SPEED_HZ,
-        .control_phase_bytes = 1,           
-        .dc_bit_offset = 0,                 
-        .lcd_cmd_bits = 16,                 
-        .flags = {                            
-            .disable_control_phase = 1,     
-        }                                   
+        .control_phase_bytes = 1,
+        .dc_bit_offset = 0,
+        .lcd_cmd_bits = 16,
+        .flags = {
+            .disable_control_phase = 1,
+        }
     };
 
     ESP_LOGI(TAG, "Create LCD panel IO handle");
@@ -221,24 +217,25 @@ void init_touch(i2c_master_bus_handle_t i2c_bus_handle, esp_lcd_touch_handle_t *
 }
 
 /**
- * @brief Initialize RGB LCD Panel
- *
- * This function installs the RGB LCD panel driver, creates semaphores for synchronization,
- * configures the RGB LCD panel with the provided parameters, registers event callbacks,
- * resets and initializes the RGB LCD panel.
- *
- * @param[out] panel_handle Pointer to the handle for the initialized RGB LCD panel.
- */
+* @brief Initialize RGB LCD Panel
+*
+* This function installs the RGB LCD panel driver, creates semaphores for synchronization,
+* configures the RGB LCD panel with the provided parameters, registers event callbacks,
+* resets and initializes the RGB LCD panel.
+*
+* @param[out] panel_handle Pointer to the handle for the initialized RGB LCD panel.
+*/
 /**
- * @brief Initialize RGB LCD Panel
- *
- * This function installs the RGB LCD panel driver, configures the RGB LCD panel 
- * with the macro parameters, registers event callbacks, and initializes the panel.
- *
- * @param[out] panel_handle Pointer to the handle for the initialized RGB LCD panel.
- */
-void init_lcd(esp_lcd_panel_handle_t *panel_handle) {
-    
+* @brief Initialize RGB LCD Panel
+*
+* This function installs the RGB LCD panel driver, configures the RGB LCD panel
+* with the macro parameters, registers event callbacks, and initializes the panel.
+*
+* @param[out] panel_handle Pointer to the handle for the initialized RGB LCD panel.
+*/
+void init_lcd(esp_lcd_panel_handle_t *panel_handle)
+{
+
     ESP_LOGI(TAG, "Install RGB LCD panel driver");
 
     esp_lcd_rgb_panel_config_t panel_config = {
@@ -283,7 +280,7 @@ void init_lcd(esp_lcd_panel_handle_t *panel_handle) {
                 .pclk_active_neg = true,  // <-- ENSURE THIS IS TRUE
                 .pclk_idle_high = false,   // <-- CHANGE THIS TO FALSE (0)
             },
-        },	
+        },
         .flags.fb_in_psram = true, // allocate frame buffer in PSRAM
     };
 
@@ -299,28 +296,25 @@ void init_lcd(esp_lcd_panel_handle_t *panel_handle) {
     ESP_LOGI(TAG, "Initialize RGB LCD panel");
     ESP_ERROR_CHECK(esp_lcd_panel_reset(*panel_handle));
     ESP_ERROR_CHECK(esp_lcd_panel_init(*panel_handle));
-    
+
     ESP_LOGI(TAG, "RGB LCD panel driver completely initialized.");
 }
 
-
-
-
 /**
- * @brief Initialize LVGL Library
- *
- * This function initializes the LVGL library, allocates separate draw buffers from PSRAM,
- * registers the display driver and input device driver to LVGL, creates a semaphore for
- * LVGL synchronization, and starts the LVGL port task.
- *
- * @param[in] panel_handle Handle to the LCD panel associated with LVGL.
- * @param[in] touch_handle Handle to the touchpad device associated with LVGL.
- */
-void init_lvgl(esp_lcd_panel_handle_t panel_handle, esp_lcd_touch_handle_t touch_handle) {
+* @brief Initialize LVGL Library
+*
+* This function initializes the LVGL library, allocates separate draw buffers from PSRAM,
+* registers the display driver and input device driver to LVGL, creates a semaphore for
+* LVGL synchronization, and starts the LVGL port task.
+*
+* @param[in] panel_handle Handle to the LCD panel associated with LVGL.
+* @param[in] touch_handle Handle to the touchpad device associated with LVGL.
+*/
+void init_lvgl(esp_lcd_panel_handle_t panel_handle, esp_lcd_touch_handle_t touch_handle)
+{
 
     ESP_LOGI(TAG, "Initialize LVGL library");
-	
-	
+
     // Initialize LVGL core first
     lv_init();
 
@@ -335,7 +329,7 @@ void init_lvgl(esp_lcd_panel_handle_t panel_handle, esp_lcd_touch_handle_t touch
 
     static lv_disp_draw_buf_t disp_buf;
     static lv_disp_drv_t disp_drv;
-    
+
     void *buf1 = NULL;
     void *buf2 = NULL;
 
@@ -353,8 +347,8 @@ void init_lvgl(esp_lcd_panel_handle_t panel_handle, esp_lcd_touch_handle_t touch
     disp_drv.user_data = panel_handle;
     disp_drv.full_refresh = true; // the full_refresh mode can maintain the synchronization between the two frame buffers
     // Register and set as default display context
-	lv_disp_t *disp = lv_disp_drv_register(&disp_drv);
-	lv_disp_set_default(disp);
+    lv_disp_t *disp = lv_disp_drv_register(&disp_drv);
+    lv_disp_set_default(disp);
 
     ESP_LOGI(TAG, "Register input device driver to LVGL");
     static lv_indev_drv_t indev_drv;
@@ -370,13 +364,13 @@ void init_lvgl(esp_lcd_panel_handle_t panel_handle, esp_lcd_touch_handle_t touch
 }
 
 /**
- * @brief Touchpad Read Function
- *
- * This function reads touchpad input and updates the LVGL input device data accordingly.
- *
- * @param[in] indev_driver Pointer to the LVGL input device driver structure.
- * @param[out] data Pointer to the LVGL input device data structure to be updated.
- */
+* @brief Touchpad Read Function
+*
+* This function reads touchpad input and updates the LVGL input device data accordingly.
+*
+* @param[in] indev_driver Pointer to the LVGL input device driver structure.
+* @param[out] data Pointer to the LVGL input device data structure to be updated.
+*/
 static void touchpad_read(lv_indev_drv_t *indev_driver, lv_indev_data_t *data)
 {
 
@@ -402,15 +396,15 @@ static void touchpad_read(lv_indev_drv_t *indev_driver, lv_indev_data_t *data)
 }
 
 /**
- * @brief LVGL Flush Callback
- *
- * This callback function is called by LVGL to flush a portion of the display buffer to the physical display.
- * It passes the draw buffer to the LCD panel driver, indicating the area that needs to be updated.
- *
- * @param[in] drv Pointer to the display driver structure.
- * @param[in] area Pointer to the area that needs to be flushed.
- * @param[in] color_map Pointer to the color map containing pixel data to be flushed.
- */
+* @brief LVGL Flush Callback
+*
+* This callback function is called by LVGL to flush a portion of the display buffer to the physical display.
+* It passes the draw buffer to the LCD panel driver, indicating the area that needs to be updated.
+*
+* @param[in] drv Pointer to the display driver structure.
+* @param[in] area Pointer to the area that needs to be flushed.
+* @param[in] color_map Pointer to the color map containing pixel data to be flushed.
+*/
 static void lvgl_flush_cb(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t *color_map)
 {
     esp_lcd_panel_handle_t panel_handle = (esp_lcd_panel_handle_t) drv->user_data;
@@ -426,25 +420,25 @@ static void lvgl_flush_cb(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t 
 }
 
 /**
- * @brief Handles VSYNC events for an ESP32 LCD panel.
- *
- * This function waits until LVGL has finished its operations, indicated by the
- * `sem_gui_ready` semaphore being taken. Once LVGL is ready, it signals that
- * the VSYNC event has ended by giving the `sem_vsync_end` semaphore.
- *
- * @param[in] panel Handle to the LCD panel associated with the VSYNC event.
- * @param[in] event_data Pointer to a structure containing data related to the VSYNC event.
- * @param[in] user_data User data pointer passed when registering the VSYNC event handler.
- * @return
- *     - `true` if the task was woken up due to handling the VSYNC event, indicating that it's safe
- *       to proceed with flushing the buffer.
- *     - `false` otherwise.
- */
+* @brief Handles VSYNC events for an ESP32 LCD panel.
+*
+* This function waits until LVGL has finished its operations, indicated by the
+* `sem_gui_ready` semaphore being taken. Once LVGL is ready, it signals that
+* the VSYNC event has ended by giving the `sem_vsync_end` semaphore.
+*
+* @param[in] panel Handle to the LCD panel associated with the VSYNC event.
+* @param[in] event_data Pointer to a structure containing data related to the VSYNC event.
+* @param[in] user_data User data pointer passed when registering the VSYNC event handler.
+* @return
+*     - `true` if the task was woken up due to handling the VSYNC event, indicating that it's safe
+*       to proceed with flushing the buffer.
+*     - `false` otherwise.
+*/
 static bool on_vsync_event(esp_lcd_panel_handle_t panel, const esp_lcd_rgb_panel_event_data_t *event_data, void *user_data)
 {
     BaseType_t high_task_awoken = pdFALSE;
 
-    // Wait until LVGL has finished 
+    // Wait until LVGL has finished
     // if (xSemaphoreTakeFromISR(sem_gui_ready, &high_task_awoken) == pdTRUE) {
     //     // Indicate that the VSYNC event has ended, and it's safe to proceed with flushing the buffer.
     //     xSemaphoreGiveFromISR(sem_vsync_end, &high_task_awoken);
@@ -452,7 +446,6 @@ static bool on_vsync_event(esp_lcd_panel_handle_t panel, const esp_lcd_rgb_panel
 
     return high_task_awoken == pdTRUE;
 }
-
 
 static void tick_increment(void *arg)
 {
@@ -508,19 +501,20 @@ void lvgl_port_unlock(void)
 }
 
 /**
- * @brief Set LCD Backlight Brightness
- *
- * This function sets the brightness level of the LCD backlight.
- *
- * @param[in] brightness The brightness level to set (0-245).
- */
-void set_backlight_brightness(uint8_t brightness) {
+* @brief Set LCD Backlight Brightness
+*
+* This function sets the brightness level of the LCD backlight.
+*
+* @param[in] brightness The brightness level to set (0-245).
+*/
+void set_backlight_brightness(uint8_t brightness)
+{
     //ESP_LOGI(TAG, "Setting LCD backlight brightness to %d", brightness);
 
     if (brightness > 245) {
         brightness = 245;
     }
-    // Brightness adjustment spans 0-245 levels, where 0 denotes maximum brightness, 
+    // Brightness adjustment spans 0-245 levels, where 0 denotes maximum brightness,
     // 244 represents minimum brightness, and 245 disables the backlight.
     brightness = 245 - brightness;
 
@@ -528,7 +522,8 @@ void set_backlight_brightness(uint8_t brightness) {
 
 }
 
-void beep(uint16_t duration) {
+void beep(uint16_t duration)
+{
 
     stc8h1k28_buzzer_on(extender_handle);
 
@@ -538,10 +533,9 @@ void beep(uint16_t duration) {
 
 }
 
+void set_time(uint8_t hours, uint8_t minutes, uint8_t seconds)
+{
 
-void set_time(uint8_t hours, uint8_t minutes, uint8_t seconds) {
-
-   
     struct tm time_to_set = {
         .tm_sec = seconds,
         .tm_min = minutes,
@@ -553,18 +547,19 @@ void set_time(uint8_t hours, uint8_t minutes, uint8_t seconds) {
     };
 
     ESP_LOGI(TAG, "Set time to: %02d.%02d.%04d %02d:%02d:%02d",
-             time_to_set.tm_mday,
-             time_to_set.tm_mon + 1,
-             time_to_set.tm_year + 1900,
-             time_to_set.tm_hour,
-             time_to_set.tm_min,
-             time_to_set.tm_sec);
+    time_to_set.tm_mday,
+    time_to_set.tm_mon + 1,
+    time_to_set.tm_year + 1900,
+    time_to_set.tm_hour,
+    time_to_set.tm_min,
+    time_to_set.tm_sec);
 
     ESP_ERROR_CHECK(bm8563_set_time(rtc_handle, &time_to_set));
     ESP_LOGI(TAG, "Time set successfully!");
 }
 
-esp_err_t get_time(uint8_t *hours, uint8_t *minutes, uint8_t *seconds) {
+esp_err_t get_time(uint8_t *hours, uint8_t *minutes, uint8_t *seconds)
+{
     struct tm current_time;
 
     esp_err_t ret = bm8563_get_time(rtc_handle, &current_time);
