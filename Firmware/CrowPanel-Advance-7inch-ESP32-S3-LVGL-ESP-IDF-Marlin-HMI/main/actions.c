@@ -395,6 +395,20 @@ void settings_screen_sync_toggles(void)
         }
     }
 
+    // Auto-Power-Off-On
+    if (objects.auto_power_off_toggle_settings_screen) {
+        bool on = nvs_load_bool("auto_power_off", true);
+        if (on) {
+            lv_obj_add_state(objects.auto_power_off_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M85 S200");
+        } else {
+            lv_obj_clear_state(objects.auto_power_off_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M85 S0");
+        }
+    }
+
+
+
     // Power-loss recovery
     if (objects.power_recovery_toggle_settings_screen) {
         bool on = nvs_load_bool("power_recovery", true);
@@ -1166,20 +1180,20 @@ void action_refresh_file_list_button(lv_event_t *e)
 {
     (void)e;
     if (ui_is_print_active()) {
-        return;
+        return; // Prevent M22/M21/M20 from interrupting an active print
     }
 
     hmi_file_browser_reset_root();
 
-    // Do NOT call lv_obj_clean() here — it is illegal from inside the event callback.
-    // The subsequent M20 response will queue LIST_CLEAR + LIST_ADD and the
-    // log consumer will safely rebuild the list.
+    if (objects.file_browser_list) {
+        lv_obj_clean(objects.file_browser_list);
+    }
 
-    send_gcode("M22");
+    send_gcode("M22");   // Release media
     vTaskDelay(pdMS_TO_TICKS(100));
-    send_gcode("M21");
+    send_gcode("M21");   // Re-initialize media slot
     vTaskDelay(pdMS_TO_TICKS(100));
-    send_gcode("M20 L");
+    send_gcode("M20 L"); // Request root file list
 }
 
 void action_usb_mount_button_main_screen(lv_event_t *e)
@@ -2820,6 +2834,15 @@ void action_motion_sensor_toggle_settings_screen(lv_event_t *e)
     send_gcode("M500");
 }
 
+void action_auto_power_off_toggle_settings_screen(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    nvs_save_bool("auto_power_off", on);
+    send_gcode(on ? "M85 S200" : "M85 S0");
+    send_gcode("M500");
+}
+
 void action_power_recovery_toggle_settings_screen(lv_event_t *e)
 {
     lv_obj_t *sw = lv_event_get_target(e);
@@ -2828,6 +2851,7 @@ void action_power_recovery_toggle_settings_screen(lv_event_t *e)
     send_gcode(on ? "M413 S1" : "M413 S0");
     send_gcode("M500");
 }
+
 
 void action_filament_sensor_toggle_settings_screen(lv_event_t *e)
 {
@@ -3320,12 +3344,6 @@ void action_home_offset_button_settings_screen(lv_event_t *e)
     show_home_offset_popup();
 }
 
-void action_disable_stepper_button_settings_screen(lv_event_t *e)
-{
-    (void)e;
-    send_gcode("M18");          // or "M84" — both disable all steppers
-    ui_report_marlin_status("Steppers disabled");
-}
 
 void action_display_brightness_slider_settings_screen(lv_event_t *e)
 {

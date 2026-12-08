@@ -1,207 +1,137 @@
-[2026-12-07 15:55:46] [LOGGER_INFO] Stopped by user.
-[2026-12-07 16:07:05] [LOGGER_INFO] Stopped by user.
-[2026-12-07 16:48:05] [LOGGER_INFO] Stopped by user.
-[2026-12-07 17:15:36] I (125685) HEALTH: heap_int=90699B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:15:51] I (140685) HEALTH: heap_int=90643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:16:06] I (155685) HEALTH: heap_int=90643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:16:21] I (170685) HEALTH: heap_int=90643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:16:36] I (185685) HEALTH: heap_int=90643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:16:51] I (200685) HEALTH: heap_int=90643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:17:06] I (215709) HEALTH: heap_int=90643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:17:21] I (230765) HEALTH: heap_int=90643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:17:36] I (245943) HEALTH: heap_int=90463B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:17:51] I (260983) HEALTH: heap_int=90463B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:18:07] I (276382) HEALTH: heap_int=90143B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:18:18] W (287879) MARLIN_HMI: Log consumer LVGL lock timeout (1 lines pending)
-[2026-12-07 17:18:22] I (291923) HEALTH: heap_int=88035B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:18:38] I (307762) HEALTH: heap_int=89179B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:18:54] I (324160) HEALTH: heap_int=87395B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:19:11] I (341102) HEALTH: heap_int=88771B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:19:28] I (357568) HEALTH: heap_int=88339B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:19:44] I (373346) HEALTH: heap_int=88643B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:20:00] I (389502) HEALTH: heap_int=88167B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:20:16] I (405836) HEALTH: heap_int=87135B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:20:32] I (421970) HEALTH: heap_int=88483B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:20:48] I (437997) HEALTH: heap_int=88635B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:21:05] I (454429) HEALTH: heap_int=88947B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:21:21] I (470733) HEALTH: heap_int=88507B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:21:38] I (487632) HEALTH: heap_int=87779B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:21:54] I (503659) HEALTH: heap_int=87307B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:22:11] I (520388) HEALTH: heap_int=88463B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:22:27] I (536820) HEALTH: heap_int=87859B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:22:44] I (553468) HEALTH: heap_int=88731B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:23:00] I (569779) HEALTH: heap_int=88883B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:23:16] I (585827) HEALTH: heap_int=87379B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:23:32] I (602072) HEALTH: heap_int=87547B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:23:48] I (617820) HEALTH: heap_int=88671B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:24:05] I (634667) HEALTH: heap_int=88319B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:24:22] I (651407) HEALTH: heap_int=87235B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:24:38] I (668146) HEALTH: heap_int=88451B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:24:55] I (684632) HEALTH: heap_int=88727B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:25:11] I (701007) HEALTH: heap_int=87887B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:25:27] I (717292) HEALTH: heap_int=88095B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:25:44] I (733769) HEALTH: heap_int=88519B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:26:01] I (750654) HEALTH: heap_int=88671B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:26:18] I (767358) HEALTH: heap_int=87751B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:26:34] I (784075) HEALTH: heap_int=88371B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:26:51] I (800917) HEALTH: heap_int=88587B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:27:08] I (817792) HEALTH: heap_int=88591B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:27:25] I (834482) HEALTH: heap_int=88867B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:27:42] I (851419) HEALTH: heap_int=87787B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:27:59] I (868611) HEALTH: heap_int=88927B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:28:15] I (885134) HEALTH: heap_int=88503B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:28:32] I (901524) HEALTH: heap_int=88191B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:28:49] I (918520) HEALTH: heap_int=88219B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:29:06] I (935636) HEALTH: heap_int=88351B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:29:23] I (952797) HEALTH: heap_int=88335B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:29:39] I (969132) HEALTH: heap_int=88623B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:29:56] I (985671) HEALTH: heap_int=88771B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:30:13] I (1003078) HEALTH: heap_int=88775B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:30:30] I (1019472) HEALTH: heap_int=88407B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:30:46] I (1035323) HEALTH: heap_int=88559B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:31:03] I (1052623) HEALTH: heap_int=88559B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:31:20] I (1069526) HEALTH: heap_int=88191B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:31:36] I (1086112) HEALTH: heap_int=86819B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:31:53] I (1102713) HEALTH: heap_int=88283B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:32:10] I (1120000) HEALTH: heap_int=88283B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:32:27] I (1136807) HEALTH: heap_int=87183B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:32:44] I (1154287) HEALTH: heap_int=88555B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:33:02] I (1171461) HEALTH: heap_int=88551B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:33:18] I (1187704) HEALTH: heap_int=88707B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:33:34] I (1204107) HEALTH: heap_int=88371B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:33:51] I (1221057) HEALTH: heap_int=88439B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:34:08] I (1237464) HEALTH: heap_int=87959B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:34:24] I (1254073) HEALTH: heap_int=88235B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:34:41] I (1271225) HEALTH: heap_int=88235B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:34:57] I (1287206) HEALTH: heap_int=88367B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:35:14] I (1303952) HEALTH: heap_int=88651B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:35:30] I (1320156) HEALTH: heap_int=88775B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:35:47] I (1336591) HEALTH: heap_int=87843B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:36:03] I (1353153) HEALTH: heap_int=88399B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:36:20] I (1370026) HEALTH: heap_int=87331B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:36:37] I (1386844) HEALTH: heap_int=87443B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:36:53] I (1402654) HEALTH: heap_int=87591B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:37:09] I (1418868) HEALTH: heap_int=88191B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:37:25] I (1435099) HEALTH: heap_int=88355B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:37:41] I (1451147) HEALTH: heap_int=88607B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:37:58] I (1468057) HEALTH: heap_int=88763B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:38:15] I (1485007) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:38:30] I (1500092) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:38:45] I (1515166) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:39:01] I (1530396) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:39:16] I (1545451) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:39:31] I (1560507) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:39:46] I (1575560) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:40:01] I (1590600) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:40:16] I (1605674) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:40:31] I (1620708) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:40:46] I (1635745) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:41:01] I (1650811) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:41:16] I (1665882) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:41:31] I (1680939) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:41:46] I (1695988) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:42:01] I (1711037) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:42:16] I (1726081) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:42:31] I (1741128) HEALTH: heap_int=88675B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:42:47] I (1756814) HEALTH: heap_int=88243B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:43:02] I (1772010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:43:17] I (1787010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:43:32] I (1802010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:43:47] I (1817010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:44:02] I (1832010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:44:17] I (1847010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:44:32] I (1862010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:44:47] I (1877010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:45:02] I (1892010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:45:17] I (1907010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:45:32] I (1922010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:45:47] I (1937010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:46:02] I (1952010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:46:17] I (1967010) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:46:32] I (1982031) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:46:47] I (1997053) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:47:02] I (2012094) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:47:17] I (2027123) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:47:32] I (2042213) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:47:47] I (2057241) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:48:02] I (2072295) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:48:17] I (2087335) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:48:33] I (2102375) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:48:48] I (2117422) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:49:03] I (2132470) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:49:18] I (2147510) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:49:33] I (2162550) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:49:48] I (2177585) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:50:03] I (2192649) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:50:18] I (2207671) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:50:33] I (2222737) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:50:48] I (2237771) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:51:03] I (2252838) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:51:18] I (2267879) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:51:33] I (2282911) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:51:48] I (2297969) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:52:03] I (2313013) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:52:18] I (2328075) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:52:33] I (2343126) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:52:48] I (2358176) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:53:03] I (2373209) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:53:18] I (2388286) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:53:33] I (2403327) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:53:49] I (2418381) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:54:04] I (2433427) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:54:19] I (2448475) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:54:34] I (2463526) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:54:49] I (2478587) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:55:04] I (2493623) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:55:19] I (2508686) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:55:34] I (2523734) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:55:49] I (2538779) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:56:04] I (2553854) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:56:19] I (2568904) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:56:34] I (2583944) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:56:49] I (2598974) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:57:04] I (2614021) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:57:19] I (2629079) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:57:34] I (2644135) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:57:49] I (2659209) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:58:04] I (2674235) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:58:19] I (2689283) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:58:34] I (2704339) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:58:50] I (2719410) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:59:05] I (2734461) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:59:20] I (2749510) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:59:35] I (2764552) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 17:59:50] I (2779610) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:00:05] I (2794633) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:00:20] I (2809659) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:00:35] I (2824688) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:00:50] I (2839733) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:01:05] I (2854757) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:01:20] I (2869781) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:01:35] I (2884853) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:01:50] I (2899893) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:02:05] I (2914939) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:02:20] I (2929979) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:02:35] I (2945009) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:02:50] I (2960065) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:03:05] I (2975137) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:03:20] I (2990183) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:03:35] I (3005243) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:03:50] I (3020286) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:04:05] I (3035329) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:04:20] I (3050368) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:04:36] I (3065433) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:04:51] I (3080455) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:05:06] I (3095477) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:05:21] I (3110509) HEALTH: heap_int=88231B psram=4960636B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
-[2026-12-07 18:05:24] [LOGGER_INFO] Stopped by user.
-[2026-12-07 18:10:55] I (277373) HEALTH: heap_int=90271B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:11:10] I (292671) HEALTH: heap_int=90063B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:11:26] I (308180) HEALTH: heap_int=89915B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:11:41] I (323765) HEALTH: heap_int=88651B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:11:58] I (340176) HEALTH: heap_int=89615B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:12:14] I (356410) HEALTH: heap_int=87551B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:12:31] I (372968) HEALTH: heap_int=87827B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:12:47] I (389409) HEALTH: heap_int=88323B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:13:03] I (405600) HEALTH: heap_int=88995B psram=4960556B cur_stack_hwm=884B cmd_q=0 log_q=0 lock_to=1 gcode_drop=0 log_drop=0
-[2026-12-07 18:13:13] [LOGGER_INFO] Stopped by user.
+[2026-12-07 14:43:56] I (1963596) HEALTH: heap_int=90323B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:44:11] I (1979235) HEALTH: heap_int=90283B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:44:27] I (1994445) HEALTH: heap_int=89411B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:44:42] I (2009445) HEALTH: heap_int=89411B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:44:57] I (2024523) HEALTH: heap_int=89335B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:45:12] I (2039523) HEALTH: heap_int=89335B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:45:27] I (2054679) HEALTH: heap_int=89831B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:45:42] I (2069755) HEALTH: heap_int=89831B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:45:58] I (2085427) HEALTH: heap_int=89527B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:46:13] I (2100813) HEALTH: heap_int=89363B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:46:29] I (2117016) HEALTH: heap_int=88763B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:46:45] I (2133222) HEALTH: heap_int=88843B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:47:01] I (2148915) HEALTH: heap_int=88251B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:47:17] I (2164949) HEALTH: heap_int=87471B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:47:18] W (2165367) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:47:34] I (2181580) HEALTH: heap_int=87663B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:47:43] W (2190749) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:47:50] I (2198013) HEALTH: heap_int=88331B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:48:06] I (2214299) HEALTH: heap_int=87799B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:48:23] I (2230498) HEALTH: heap_int=87839B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:48:39] I (2246628) HEALTH: heap_int=87779B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:48:50] W (2258057) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:48:55] I (2262729) HEALTH: heap_int=87855B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:49:11] I (2278756) HEALTH: heap_int=87887B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:49:24] W (2291881) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:49:27] I (2294690) HEALTH: heap_int=86459B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:49:43] I (2310808) HEALTH: heap_int=87907B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:49:59] I (2327057) HEALTH: heap_int=87291B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:50:15] I (2342947) HEALTH: heap_int=88027B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:50:31] I (2358987) HEALTH: heap_int=87411B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:50:48] I (2375467) HEALTH: heap_int=87987B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:51:04] I (2391470) HEALTH: heap_int=87435B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:51:06] W (2393941) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:51:19] I (2407299) HEALTH: heap_int=88039B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:51:36] I (2423409) HEALTH: heap_int=87487B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:51:52] I (2439443) HEALTH: heap_int=88143B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:52:08] I (2455524) HEALTH: heap_int=87591B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:52:16] W (2463790) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:52:23] I (2471290) HEALTH: heap_int=88267B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:52:39] I (2487138) HEALTH: heap_int=87715B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:52:47] W (2494854) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:52:50] W (2498140) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:52:56] I (2503458) HEALTH: heap_int=87739B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:53:07] W (2514486) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:53:12] I (2519555) HEALTH: heap_int=87683B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:53:22] W (2529734) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:53:28] I (2535484) HEALTH: heap_int=87787B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:53:44] I (2551891) HEALTH: heap_int=87727B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:54:00] I (2567920) HEALTH: heap_int=87739B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:54:02] W (2570234) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:54:16] I (2583943) HEALTH: heap_int=87823B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:54:30] W (2598239) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:54:32] I (2599868) HEALTH: heap_int=87223B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:54:48] I (2616212) HEALTH: heap_int=87999B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:54:58] W (2626279) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:55:05] I (2632467) HEALTH: heap_int=85919B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:55:21] I (2648537) HEALTH: heap_int=88059B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:55:36] I (2664202) HEALTH: heap_int=87515B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:55:52] I (2680042) HEALTH: heap_int=88295B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:56:09] I (2696414) HEALTH: heap_int=87743B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:56:25] I (2712760) HEALTH: heap_int=87807B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:56:29] W (2716744) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:56:41] I (2728788) HEALTH: heap_int=86859B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:56:57] I (2745087) HEALTH: heap_int=87251B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:57:13] I (2761227) HEALTH: heap_int=87891B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:57:30] I (2777433) HEALTH: heap_int=87851B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:57:45] I (2793241) HEALTH: heap_int=87959B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:58:01] I (2809101) HEALTH: heap_int=87327B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:58:17] I (2825273) HEALTH: heap_int=88039B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:58:34] I (2841619) HEALTH: heap_int=86519B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:58:49] I (2857351) HEALTH: heap_int=86975B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:58:56] W (2863550) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 14:59:06] I (2873465) HEALTH: heap_int=87491B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:59:22] I (2889540) HEALTH: heap_int=88267B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:59:38] I (2905918) HEALTH: heap_int=87707B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 14:59:54] I (2921805) HEALTH: heap_int=86587B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:00:10] W (2937704) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:00:10] I (2938020) HEALTH: heap_int=87751B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:00:26] I (2953984) HEALTH: heap_int=87843B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:00:29] W (2956905) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:00:41] W (2969120) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:00:42] I (2970270) HEALTH: heap_int=87911B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:00:58] I (2986143) HEALTH: heap_int=87367B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:01:15] I (3002462) HEALTH: heap_int=88007B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:01:31] I (3018924) HEALTH: heap_int=86963B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:01:47] I (3035198) HEALTH: heap_int=88067B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:01:50] W (3037775) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:01:54] W (3041861) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:01:57] W (3045356) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:02:03] I (3051341) HEALTH: heap_int=86291B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:02:20] I (3067464) HEALTH: heap_int=88015B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:02:32] W (3079656) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:02:36] I (3083406) HEALTH: heap_int=87447B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:02:44] W (3092061) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:02:52] I (3099649) HEALTH: heap_int=88147B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:02:57] W (3104561) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:03:08] I (3115883) HEALTH: heap_int=87583B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:03:09] W (3117140) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:03:22] W (3129855) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:03:24] I (3132356) HEALTH: heap_int=87583B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:03:28] W (3135872) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:03:34] W (3142284) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:03:41] W (3148422) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:03:41] I (3148756) HEALTH: heap_int=87511B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:03:57] I (3165261) HEALTH: heap_int=87603B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:04:13] I (3181233) HEALTH: heap_int=87651B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:04:29] I (3197128) HEALTH: heap_int=87723B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:04:30] W (3197760) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:04:46] I (3213371) HEALTH: heap_int=86847B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:05:02] I (3229703) HEALTH: heap_int=87683B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:05:17] I (3245356) HEALTH: heap_int=87795B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:05:33] W (3260601) MARLIN_HMI: LVGL lock timeout, dropped: ok
+[2026-12-07 15:05:33] I (3261158) HEALTH: heap_int=87795B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:05:49] I (3277254) HEALTH: heap_int=86871B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:05:52] W (3279884) MARLIN_HMI: LVGL lock timeout, dropped: ok T:245.13 /245.00 B:69.99 /70.00 C:23.52 /0.00 @:92 B@:22
+[2026-12-07 15:06:04] I (3292345) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:06:19] I (3307347) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:06:35] I (3322399) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:06:50] I (3337460) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:07:05] I (3352529) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:07:20] I (3367591) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:07:35] I (3382646) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:07:50] I (3397698) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:08:05] I (3412719) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:08:20] I (3427772) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:08:35] I (3442841) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:08:50] I (3457907) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:09:05] I (3472958) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:09:20] I (3488013) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:09:35] I (3503078) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:09:50] I (3518136) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:10:05] I (3533185) HEALTH: heap_int=87371B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:10:21] I (3548629) HEALTH: heap_int=87603B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:10:37] I (3564497) HEALTH: heap_int=88139B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:10:52] I (3580174) HEALTH: heap_int=88083B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:11:08] I (3595863) HEALTH: heap_int=88027B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+[2026-12-07 15:11:23] I (3611386) HEALTH: heap_int=87987B psram=4960700B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0

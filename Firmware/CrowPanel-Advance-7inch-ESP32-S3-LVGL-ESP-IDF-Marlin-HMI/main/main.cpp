@@ -69,6 +69,8 @@ extern "C" {
     void settings_load_from_nvs(void);
     void send_gcode(const char *command);
     bool ui_is_print_active(void);
+	void action_hide_gcode_popup(lv_event_t *e);
+	
 }
 extern "C" void marlin_set_pausing_in_progress(bool active);
 extern "C" bool marlin_consume_resume_pending(void);
@@ -118,6 +120,7 @@ static float s_nozzle_current = 0.0f;
 static float s_nozzle_target  = 0.0f;
 static float s_bed_current    = 0.0f;
 static float s_bed_target     = 0.0f;
+static float s_chamber_current = 0.0f;
 static bool s_heating_active  = false;
 static uint8_t s_m27_busy_backoff = 0;
 static bool s_boot_usb_synced = false;
@@ -261,6 +264,12 @@ static void set_printing_state(bool active)
     ui_set_file_browser_locked(active);
 }
 
+static void load_main_screen_async(void *param)
+{
+    (void)param;
+    loadScreen(SCREEN_ID_MAIN_SCREEN);
+}
+
 static void finish_or_abort_print_state(void)
 {
     isPrinting = false;
@@ -275,12 +284,22 @@ static void finish_or_abort_print_state(void)
     show_pause_popup(false);
     show_filament_popup(false);
     show_insert_filament_popup(false);
+	// Hide the G-code pad if it was left open
+    action_hide_gcode_popup(NULL);
+    // Kick temperature reports again after print end
+    send_gcode("M105");
+    // Optional: re-arm auto-report in case Marlin dropped it
+    send_gcode("M155 S2");
+    // Always switch on the LVGL task (no lock needed)
+    lv_async_call(load_main_screen_async, NULL);
 }
 
 extern "C" void ui_notify_print_stopped(void)
 {
     finish_or_abort_print_state();
 }
+
+// Queue Drops and Lock Timeouts
 
 static uint32_t s_gcode_queue_drops = 0;
 static uint32_t s_log_queue_drops = 0;
@@ -289,24 +308,22 @@ static uint32_t s_lvgl_lock_timeouts = 0;
 static void log_runtime_health(void)
 {
     size_t free_internal = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
-    size_t free_psram    = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
-    UBaseType_t hwm      = uxTaskGetStackHighWaterMark(NULL);
-    UBaseType_t cmd_q    = marlin_cmd_queue ? uxQueueMessagesWaiting(marlin_cmd_queue) : 0;
-    UBaseType_t log_q    = log_queue ? uxQueueMessagesWaiting(log_queue) : 0;
+    size_t free_psram = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    UBaseType_t rx_hwm = uxTaskGetStackHighWaterMark(NULL);
+    UBaseType_t cmd_q_waiting = marlin_cmd_queue ? uxQueueMessagesWaiting(marlin_cmd_queue) : 0;
+    UBaseType_t log_q_waiting = log_queue ? uxQueueMessagesWaiting(log_queue) : 0;
 
     ESP_LOGI("HEALTH",
              "heap_int=%uB psram=%uB cur_stack_hwm=%uB cmd_q=%u log_q=%u lock_to=%lu gcode_drop=%lu log_drop=%lu",
              (unsigned)free_internal,
              (unsigned)free_psram,
-             (unsigned)(hwm * sizeof(StackType_t)),
-             (unsigned)cmd_q,
-             (unsigned)log_q,
+             (unsigned)(rx_hwm * sizeof(StackType_t)),
+             (unsigned)cmd_q_waiting,
+             (unsigned)log_q_waiting,
              (unsigned long)s_lvgl_lock_timeouts,
              (unsigned long)s_gcode_queue_drops,
              (unsigned long)s_log_queue_drops);
 }
-
-
 // ─── Log queue ───────────────────────────────────────────────────────────────
 void log_queue_init(void)
 {
@@ -404,7 +421,7 @@ static void add_file_browser_entry(lv_obj_t *list, const char *filename)
 
 static char s_current_dir[32] = ""; // "" = SD root, "SUBFOLDER"
 
-static void update_dir_header_label_locked(void)
+static void update_dir_header_label(void)
 {
     if (!objects.files_dir_main_screen) {
         return;
@@ -417,20 +434,9 @@ static void update_dir_header_label_locked(void)
         snprintf(dir_buf, sizeof(dir_buf), "/SD_CARD/%s/", s_current_dir);
     }
 
-    lv_label_set_text(objects.files_dir_main_screen, dir_buf);
-}
-
-static void update_dir_header_label(void)
-{
-    if (!objects.files_dir_main_screen) {
-        return;
-    }
-
-    if (lvgl_port_lock(pdMS_TO_TICKS(250))) {
-        update_dir_header_label_locked();
+    if (lvgl_port_lock(50)) {
+        lv_label_set_text(objects.files_dir_main_screen, dir_buf);
         lvgl_port_unlock();
-    } else {
-        ESP_LOGW(TAG, "Dir header LVGL lock timeout");
     }
 }
 
@@ -449,29 +455,19 @@ static void request_current_dir_list(void)
 
 static void update_file_browser_ui(void)
 {
+    update_dir_header_label();
+
     if (log_queue == NULL) {
         return;
     }
 
-    // Update header first (short lock, safe)
-    update_dir_header_label();
-
     log_item_t item;
-
-    // Clear
     snprintf(item.line, LOG_LINE_MAX, "LIST_CLEAR");
-    if (xQueueSend(log_queue, &item, pdMS_TO_TICKS(50)) != pdTRUE) {
-        ESP_LOGW(TAG, "LIST_CLEAR dropped (log queue full)");
-        return;
-    }
+    xQueueSend(log_queue, &item, 0);
 
-    // Add entries
     for (int i = 0; i < file_count; i++) {
         snprintf(item.line, LOG_LINE_MAX, "LIST_ADD:%.63s", file_list[i]);
-        if (xQueueSend(log_queue, &item, pdMS_TO_TICKS(50)) != pdTRUE) {
-            ESP_LOGW(TAG, "LIST_ADD dropped for '%s'", file_list[i]);
-            break;
-        }
+        xQueueSend(log_queue, &item, 0);
     }
 }
 
@@ -694,14 +690,12 @@ static void log_consumer_task(void *arg)
                 }
 
                 if (strcmp(msg, "LIST_CLEAR") == 0) {
-                    if (objects.file_browser_list && lv_obj_is_valid(objects.file_browser_list)) {
+                    if (objects.file_browser_list) {
                         lv_obj_clean(objects.file_browser_list);
                     }
-                    // Header update is already done; skip nested call here
+                    update_dir_header_label();
                 } else if (strncmp(msg, "LIST_ADD:", 9) == 0) {
-                    if (objects.file_browser_list && lv_obj_is_valid(objects.file_browser_list)) {
-                        add_file_browser_entry(objects.file_browser_list, msg + 9);
-                    }
+                    add_file_browser_entry(objects.file_browser_list, msg + 9);
                 } else {
                     if (objects.print_status_log) {
                         append_and_trim_textarea(objects.print_status_log, msg);
@@ -715,13 +709,14 @@ static void log_consumer_task(void *arg)
 
             lvgl_port_unlock();
         } else {
-			s_lvgl_lock_timeouts++;
             ESP_LOGW(TAG, "Log consumer LVGL lock timeout (%d lines pending)", count);
         }
     }
 }
 
 // ─── print_log ─────────────
+
+// ─── print_log ───────────────────────────────────────────────────────────────
 
 void append_print_log(const char *line)
 {
@@ -747,7 +742,6 @@ void append_print_log(const char *line)
         s_log_queue_drops++;
         ESP_LOGW(TAG, "Log queue drop (#%lu)", (unsigned long)s_log_queue_drops);
     }
-		
 }
 
 extern "C" bool ui_is_print_active(void)
@@ -1435,13 +1429,16 @@ void parse_marlin_line(const char *line)
 
             start_filament_alert_beep_once();
         } else if (strcmp(title_buf, "Nozzle Parked") == 0) {
+			if (isPrinting) {
             marlin_set_pausing_in_progress(false);
             print_state_set_paused(true);
 
             if (!s_is_filament_change && !ui_is_insert_filament_popup_visible() && !ui_is_filament_popup_visible()) {
                 show_pause_popup(true);
             }
+			}
         } else if (strcmp(title_buf, "Paused") == 0) {
+			if (isPrinting) {
             print_state_set_paused(true);
             show_insert_filament_popup(false);
 
@@ -1461,9 +1458,27 @@ void parse_marlin_line(const char *line)
                     show_pause_popup(true);
                 }
             }
+			}
+        }
+    }
+	
+// Auto-acknowledge Print Done / cool-down prompts so Marlin does not stay paused
+    if (strncmp(line, "//action:prompt_begin", 21) == 0) {
+        if (strstr(line, "Print Done") != NULL ||
+            strstr(line, "Wait for cool down!") != NULL) {
+            ESP_LOGI(TAG, "Auto-continuing host prompt: %s", line);
+            send_gcode("M876 S0");
         }
     }
 
+    // Also clear a post-print "paused for user" so polling resumes
+    if (strstr(line, "echo:busy: paused for user") != NULL && !isPrinting) {
+        ESP_LOGI(TAG, "Post-print paused for user -> sending M876 S0");
+        send_gcode("M876 S0");
+    }
+	
+	
+	
     if (strstr(line, "Insert filament and send M108") != NULL) {
         s_is_filament_change = true;
         print_state_set_paused(true);
@@ -1475,6 +1490,7 @@ void parse_marlin_line(const char *line)
 
         start_filament_alert_beep_once();
     } else if (strstr(line, "echo:busy: paused for user") != NULL) {
+		if (isPrinting) {                           // only show if still printing
         print_state_set_paused(true);
 
         if (!s_is_filament_change && !ui_is_insert_filament_popup_visible() && !ui_is_filament_popup_visible()) {
@@ -1482,6 +1498,7 @@ void parse_marlin_line(const char *line)
                 show_pause_popup(true);
             }
         }
+		}
     }
 
     if (strcmp(line, "//action:resumed") == 0 ||
@@ -1705,46 +1722,64 @@ void parse_marlin_line(const char *line)
 
     // Coordinate updates (main screen + print screen + jog screen)
     char coord_buf[16];
-    bool coords_changed = false;
-
     const char *xPos = strstr(line, "X:");
+
     if (xPos && (xPos == line || xPos[-1] == ' ')) {
         if (sscanf(xPos, "X:%f", &pos_x) == 1) {
-            coords_changed = true;
+            snprintf(coord_buf, sizeof(coord_buf), "%.2f", pos_x);
+
+            if (objects.x_location_main_screen) {
+                lv_label_set_text(objects.x_location_main_screen, coord_buf);
+            }
+
+            if (objects.x_position_print_screen) {
+                lv_label_set_text(objects.x_position_print_screen, coord_buf);
+            }
+
+            if (objects.x_position_label_jog_screen) {
+                lv_label_set_text(objects.x_position_label_jog_screen, coord_buf);
+            }
         }
     }
 
     const char *yPos = strstr(line, "Y:");
+
     if (yPos && (yPos == line || yPos[-1] == ' ')) {
         if (sscanf(yPos, "Y:%f", &pos_y) == 1) {
-            coords_changed = true;
+            snprintf(coord_buf, sizeof(coord_buf), "%.2f", pos_y);
+
+            if (objects.y_location_main_screen) {
+                lv_label_set_text(objects.y_location_main_screen, coord_buf);
+            }
+
+            if (objects.y_position_print_screen) {
+                lv_label_set_text(objects.y_position_print_screen, coord_buf);
+            }
+
+            if (objects.y_position_label_jog_screen) {
+                lv_label_set_text(objects.y_position_label_jog_screen, coord_buf);
+            }
         }
     }
 
     const char *zPos = strstr(line, "Z:");
+
     if (zPos && (zPos == line || zPos[-1] == ' ')) {
         if (sscanf(zPos, "Z:%f", &pos_z) == 1) {
-            coords_changed = true;
+            snprintf(coord_buf, sizeof(coord_buf), "%.2f", pos_z);
+
+            if (objects.z_location_main_screen) {
+                lv_label_set_text(objects.z_location_main_screen, coord_buf);
+            }
+
+            if (objects.z_position_print_screen) {
+                lv_label_set_text(objects.z_position_print_screen, coord_buf);
+            }
+
+            if (objects.z_position_label_jog_screen) {
+                lv_label_set_text(objects.z_position_label_jog_screen, coord_buf);
+            }
         }
-    }
-
-    if (coords_changed && lvgl_port_lock(20)) {
-        snprintf(coord_buf, sizeof(coord_buf), "%.2f", pos_x);
-        if (objects.x_location_main_screen)          lv_label_set_text(objects.x_location_main_screen, coord_buf);
-        if (objects.x_position_print_screen)        lv_label_set_text(objects.x_position_print_screen, coord_buf);
-        if (objects.x_position_label_jog_screen)    lv_label_set_text(objects.x_position_label_jog_screen, coord_buf);
-
-        snprintf(coord_buf, sizeof(coord_buf), "%.2f", pos_y);
-        if (objects.y_location_main_screen)          lv_label_set_text(objects.y_location_main_screen, coord_buf);
-        if (objects.y_position_print_screen)        lv_label_set_text(objects.y_position_print_screen, coord_buf);
-        if (objects.y_position_label_jog_screen)    lv_label_set_text(objects.y_position_label_jog_screen, coord_buf);
-
-        snprintf(coord_buf, sizeof(coord_buf), "%.2f", pos_z);
-        if (objects.z_location_main_screen)          lv_label_set_text(objects.z_location_main_screen, coord_buf);
-        if (objects.z_position_print_screen)        lv_label_set_text(objects.z_position_print_screen, coord_buf);
-        if (objects.z_position_label_jog_screen)    lv_label_set_text(objects.z_position_label_jog_screen, coord_buf);
-
-        lvgl_port_unlock();
     }
 
     // Temperature + target updates (main screen + print screen arcs/labels)
@@ -1752,108 +1787,124 @@ void parse_marlin_line(const char *line)
     float bcur = -1.0f, bset = -1.0f;
     float dcur = -1.0f;
     char buf[16];
-    bool temps_changed = false;
 
     const char *tPos = strstr(line, "T:");
+
     if (tPos && (tPos == line || tPos[-1] == ' ')) {
+        // Accept both "T:xx /yy" and "T:xx/yy"
         if (sscanf(tPos, "T:%f /%f", &hcur, &hset) >= 1 ||
-            sscanf(tPos, "T:%f/%f",  &hcur, &hset) >= 1) {
+        sscanf(tPos, "T:%f/%f",  &hcur, &hset) >= 1) {
+
             if (hcur >= 0.0f) {
                 s_nozzle_current = hcur;
-                temps_changed = true;
+
+                if (objects.nozzle_temp_main_screen) {
+                    snprintf(buf, sizeof(buf), "%.0f°", hcur);
+                    lv_label_set_text(objects.nozzle_temp_main_screen, buf);
+                }
+
+                if (objects.nozzle_arc_temp_print_screen) {
+                    snprintf(buf, sizeof(buf), "%.0f°", hcur);
+                    lv_label_set_text(objects.nozzle_arc_temp_print_screen, buf);
+                }
             }
+
             if (hset >= 0.0f) {
                 s_nozzle_target = hset;
-                temps_changed = true;
+
+                if (!ui_should_ignore_nozzle_sync()) {
+                    if (objects.nozzle_arc_print_screen) {
+                        lv_arc_set_value(objects.nozzle_arc_print_screen, (int32_t)hset);
+                    }
+
+                    if (objects.nozzle_arc_target_print_screen) {
+                        snprintf(buf, sizeof(buf), "%.0f°", hset);
+                        lv_label_set_text(objects.nozzle_arc_target_print_screen, buf);
+                    }
+                }
+            }
+
+            //BEEP
+            if (s_nozzle_current >= 0.0f && s_nozzle_target >= 0.0f) {
+                sfm27_update_heater_one_shot(&s_hotend_latch,
+                s_nozzle_current,
+                s_nozzle_target,
+                SFM27_PAT_HOTEND_READY);
+            }
+
+            // Keep Filament Change screen temp state & labels in sync with M105
+            if (s_nozzle_current >= 0.0f) {
+                float tgt_for_ui = (s_nozzle_target >= 0.0f) ? s_nozzle_target : 0.0f;
+                filament_screen_update_temps(s_nozzle_current, tgt_for_ui);
             }
         }
     }
 
     const char *bPos = strstr(line, "B:");
+
     if (bPos && (bPos == line || bPos[-1] == ' ')) {
         if (sscanf(bPos, "B:%f /%f", &bcur, &bset) >= 1 ||
-            sscanf(bPos, "B:%f/%f",  &bcur, &bset) >= 1) {
+        sscanf(bPos, "B:%f/%f",  &bcur, &bset) >= 1) {
+
             if (bcur >= 0.0f) {
                 s_bed_current = bcur;
-                temps_changed = true;
+
+                if (objects.bed_temp_main_screen) {
+                    snprintf(buf, sizeof(buf), "%.0f°", bcur);
+                    lv_label_set_text(objects.bed_temp_main_screen, buf);
+                }
+
+                if (objects.bed_arc_temp_print_screen) {
+                    snprintf(buf, sizeof(buf), "%.0f°", bcur);
+                    lv_label_set_text(objects.bed_arc_temp_print_screen, buf);
+                }
             }
+
             if (bset >= 0.0f) {
                 s_bed_target = bset;
-                temps_changed = true;
+
+                if (!ui_should_ignore_bed_sync()) {
+                    if (objects.bed_arc_print_screen) {
+                        lv_arc_set_value(objects.bed_arc_print_screen, (int32_t)bset);
+                    }
+
+                    if (objects.bed_arc_target_print_screen) {
+                        snprintf(buf, sizeof(buf), "%.0f°", bset);
+                        lv_label_set_text(objects.bed_arc_target_print_screen, buf);
+                    }
+                }
             }
+
+            //BEEP
+            if (s_bed_current >= 0.0f && s_bed_target >= 0.0f) {
+                sfm27_update_heater_one_shot(&s_bed_latch,
+                s_bed_current,
+                s_bed_target,
+                SFM27_PAT_BED_READY);
+            }
+
         }
     }
 
-    // Chamber / drivers temp (parse only for now)
-    const char *cPos = strstr(line, "C:");
-    if (cPos && (cPos == line || cPos[-1] == ' ') && sscanf(cPos, "C:%f", &dcur) == 1 && dcur >= 0.0f) {
-        temps_changed = true;
-    }
-
-    // Beeps and filament screen can stay outside the lock (they don't touch LVGL directly here)
-    if (s_nozzle_current >= 0.0f && s_nozzle_target >= 0.0f) {
-        sfm27_update_heater_one_shot(&s_hotend_latch,
-                                     s_nozzle_current,
-                                     s_nozzle_target,
-                                     SFM27_PAT_HOTEND_READY);
-    }
-    if (s_bed_current >= 0.0f && s_bed_target >= 0.0f) {
-        sfm27_update_heater_one_shot(&s_bed_latch,
-                                     s_bed_current,
-                                     s_bed_target,
-                                     SFM27_PAT_BED_READY);
-    }
-    if (s_nozzle_current >= 0.0f) {
-        float tgt_for_ui = (s_nozzle_target >= 0.0f) ? s_nozzle_target : 0.0f;
-        filament_screen_update_temps(s_nozzle_current, tgt_for_ui);
-    }
-
+    // Clear explicit heating latch once current temps are within 3C of active targets (or targets are 0)
     bool nozzle_done = (s_nozzle_target <= 30.0f) || (s_nozzle_current >= s_nozzle_target - 3.0f);
     bool bed_done    = (s_bed_target    <= 30.0f) || (s_bed_current    >= s_bed_target    - 3.0f);
+
     if ((tPos || bPos) && nozzle_done && bed_done) {
         s_heating_active = false;
     }
 
-    // Short locked UI update for temperatures
-    if (temps_changed && lvgl_port_lock(20)) {
-        if (hcur >= 0.0f) {
-            snprintf(buf, sizeof(buf), "%.0f°", hcur);
-            if (objects.nozzle_temp_main_screen)       lv_label_set_text(objects.nozzle_temp_main_screen, buf);
-            if (objects.nozzle_arc_temp_print_screen)  lv_label_set_text(objects.nozzle_arc_temp_print_screen, buf);
-        }
-        if (hset >= 0.0f && !ui_should_ignore_nozzle_sync()) {
-            if (objects.nozzle_arc_print_screen) {
-                lv_arc_set_value(objects.nozzle_arc_print_screen, (int32_t)hset);
-            }
-            if (objects.nozzle_arc_target_print_screen) {
-                snprintf(buf, sizeof(buf), "%.0f°", hset);
-                lv_label_set_text(objects.nozzle_arc_target_print_screen, buf);
-            }
-        }
+    // Chamber / drivers temp
+    const char *cPos = strstr(line, "C:");
 
-        if (bcur >= 0.0f) {
-            snprintf(buf, sizeof(buf), "%.0f°", bcur);
-            if (objects.bed_temp_main_screen)          lv_label_set_text(objects.bed_temp_main_screen, buf);
-            if (objects.bed_arc_temp_print_screen)     lv_label_set_text(objects.bed_arc_temp_print_screen, buf);
-        }
-        if (bset >= 0.0f && !ui_should_ignore_bed_sync()) {
-            if (objects.bed_arc_print_screen) {
-                lv_arc_set_value(objects.bed_arc_print_screen, (int32_t)bset);
-            }
-            if (objects.bed_arc_target_print_screen) {
-                snprintf(buf, sizeof(buf), "%.0f°", bset);
-                lv_label_set_text(objects.bed_arc_target_print_screen, buf);
-            }
-        }
-
-        if (dcur >= 0.0f && objects.drivers_temp_main_screen) {
+    if (cPos && (cPos == line || cPos[-1] == ' ') && sscanf(cPos, "C:%f", &dcur) == 1 && dcur >= 0.0f) {
+        if (objects.drivers_temp_main_screen) {
             snprintf(buf, sizeof(buf), "%.0f°", dcur);
             lv_label_set_text(objects.drivers_temp_main_screen, buf);
         }
-
-        lvgl_port_unlock();
     }
 }
+
 // ─── Background tasks ────────────────────────────────────────────────────────
 
 static void marlin_tx_task(void *arg)
@@ -1913,34 +1964,32 @@ static void marlin_rx_task(void *arg)
                     if (line_pos > 0) {
                         ESP_LOGI(TAG, "UART1 RX: %s", line_accumulator);
 
-                        // Always parse — no long LVGL lock around the whole line
-                        parse_marlin_line(line_accumulator);
+                        // Longer timeout so Switch: lines are not dropped
+                        if (lvgl_port_lock(pdMS_TO_TICKS(250))) {
+                            parse_marlin_line(line_accumulator);
 
-                        // Only lock for the rare boot/error/homing side-effects
-                        if (strstr(line_accumulator, "start") == line_accumulator ||
+                            // Marlin boot / reset / halt / homing failure detection
+                            if (strstr(line_accumulator, "start") == line_accumulator ||
                             strstr(line_accumulator, "Marlin ") != NULL ||
                             strncmp(line_accumulator, "!!", 2) == 0 ||
                             strstr(line_accumulator, "Error:") != NULL ||
                             strstr(line_accumulator, "Homing Failed") != NULL ||
                             strstr(line_accumulator, "Printer halted") != NULL) {
-                            if (lvgl_port_lock(50)) {
                                 jog_reset_z_homed("Z homed cleared (reset/error) - Home Z before Z-");
-                                lvgl_port_unlock();
-							} else {
-                                s_lvgl_lock_timeouts++;
-                                ESP_LOGW(TAG, "LVGL lock timeout (jog_reset)");
                             }
-                            }
-                        
 
-                        // Logging is already queue-based, so it can stay outside the lock
-                        if (strstr(line_accumulator, "T:") == NULL &&
+                            if (strstr(line_accumulator, "T:") == NULL &&
                             strcmp(line_accumulator, "ok") != 0 &&
                             strncmp(line_accumulator, "ok ", 3) != 0 &&
                             !capturing_files &&
                             strcmp(line_accumulator, "Begin file list") != 0 &&
                             strcmp(line_accumulator, "End file list") != 0) {
-                            append_print_log(line_accumulator);
+                                append_print_log(line_accumulator);
+                            }
+
+                            lvgl_port_unlock();
+                        } else {
+                            ESP_LOGW(TAG, "LVGL lock timeout, dropped: %s", line_accumulator);
                         }
                     }
 
@@ -1963,16 +2012,19 @@ static void watchdog_task(void *arg)
     while (1) {
         uint32_t now_ms = (uint32_t)(xTaskGetTickCount() * portTICK_PERIOD_MS);
 		
-		if (marlin_connected && !s_boot_usb_synced) {
+		//Periodic Health Log Call every ~15 seconds
+		static uint8_t health_counter = 0;
+			health_counter++;
+		if (health_counter >= 15) {
+			health_counter = 0;
+			log_runtime_health();
+		}
+
+        if (marlin_connected && !s_boot_usb_synced) {
             s_boot_usb_synced = true;
             request_usb_file_list();
         }
-		// Periodic health log every ~15 seconds
-        static uint8_t health_counter = 0;
-        if (++health_counter >= 15) {
-            health_counter = 0;
-            log_runtime_health();
-        }
+
         // Connection watchdog (no response from Marlin for > 10s)
         if (marlin_connected && ((now_ms - last_marlin_reply_ms) > 10000)) {
             marlin_connected = false;

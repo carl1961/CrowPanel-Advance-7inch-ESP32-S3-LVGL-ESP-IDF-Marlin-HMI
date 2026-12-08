@@ -286,6 +286,7 @@ extern void action_save_button_z_stepper_driver_screen(lv_event_t * e);
 extern void action_motion_sensor_toggle_settings_screen(lv_event_t * e);
 extern void action_settings_screen_loaded(lv_event_t * e);
 extern void action_settings_screen_unloaded(lv_event_t * e);
+extern void action_auto_power_off_toggle_settings_screen(lv_event_t * e);
 
 #ifdef __cplusplus
 }
