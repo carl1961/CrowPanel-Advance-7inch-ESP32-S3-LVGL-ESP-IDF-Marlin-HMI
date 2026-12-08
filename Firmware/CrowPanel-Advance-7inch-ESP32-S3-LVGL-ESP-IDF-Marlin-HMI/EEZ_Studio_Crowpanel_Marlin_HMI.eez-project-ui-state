@@ -1,6 +1,6 @@
 {
   "navigation": {
-    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/1",
+    "selectedUserPageObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/0",
     "selectedStyleObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/lvglStyles/styles/12",
     "selectedFontObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/fonts/18",
     "selectedBitmapObject": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/bitmaps/5",
@@ -199,15 +199,16 @@
                 {
                   "type": "tab",
                   "id": "#200d97f1-d908-449e-b20f-0af2be9900d8",
-                  "name": "Print_Screen",
+                  "name": "MainScreen",
                   "component": "editor",
                   "config": {
-                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/1",
+                    "objectPath": "[EEZ_Studio_Crowpanel_Marlin_HMI.eez-project]:/userPages/0",
                     "permanent": false
                   },
                   "icon": "svg:page"
                 }
-              ]
+              ],
+              "active": true
             },
             {
               "type": "row",
@@ -227,8 +228,7 @@
                       "enableClose": false,
                       "icon": "svg:properties"
                     }
-                  ],
-                  "active": true
+                  ]
                 },
                 {
                   "type": "tabset",
@@ -1081,23 +1081,20 @@
             "0": {}
           },
           "3": {},
-          "8": {
-            "$selected": true
-          },
+          "8": {},
           "11": {},
           "12": {},
           "13": {},
           "15": {},
           "16": {},
-          "17": {},
-          "18": {
+          "17": {
             "0": {}
           },
-          "21": {},
-          "32": {},
+          "20": {},
+          "31": {},
+          "35": {},
           "36": {},
-          "37": {},
-          "39": {}
+          "38": {}
         }
       },
       "transform": {
@@ -1664,7 +1661,8 @@
     "TEXT",
     "BORDER",
     "SHADOW",
-    "MISCELLANEOUS"
+    "MISCELLANEOUS",
+    "PADDING"
   ],
   "showInactiveFlowsInDebugger": true,
   "globalFlowZoom": true,

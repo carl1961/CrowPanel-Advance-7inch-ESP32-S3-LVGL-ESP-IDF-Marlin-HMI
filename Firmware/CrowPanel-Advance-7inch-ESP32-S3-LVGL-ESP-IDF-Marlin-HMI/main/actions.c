@@ -1146,17 +1146,7 @@ void action_clear_log(lv_event_t *e)
 }
 
 extern void hmi_sort_and_refresh_files(int mode);
-extern void hmi_file_browser_go_back(void);
 extern void hmi_file_browser_reset_root(void);
-
-void action_go_back_folder(lv_event_t *e)
-{
-    (void)e;
-    if (ui_is_print_active()) {
-        return;
-    }
-    hmi_file_browser_go_back();
-}
 
 static int sort_mode = 0;
 
@@ -1176,20 +1166,20 @@ void action_refresh_file_list_button(lv_event_t *e)
 {
     (void)e;
     if (ui_is_print_active()) {
-        return; // Prevent M22/M21/M20 from interrupting an active print
+        return;
     }
 
     hmi_file_browser_reset_root();
 
-    if (objects.file_browser_list) {
-        lv_obj_clean(objects.file_browser_list);
-    }
+    // Do NOT call lv_obj_clean() here — it is illegal from inside the event callback.
+    // The subsequent M20 response will queue LIST_CLEAR + LIST_ADD and the
+    // log consumer will safely rebuild the list.
 
-    send_gcode("M22");   // Release media
+    send_gcode("M22");
     vTaskDelay(pdMS_TO_TICKS(100));
-    send_gcode("M21");   // Re-initialize media slot
+    send_gcode("M21");
     vTaskDelay(pdMS_TO_TICKS(100));
-    send_gcode("M20 L"); // Request root file list
+    send_gcode("M20 L");
 }
 
 void action_usb_mount_button_main_screen(lv_event_t *e)
