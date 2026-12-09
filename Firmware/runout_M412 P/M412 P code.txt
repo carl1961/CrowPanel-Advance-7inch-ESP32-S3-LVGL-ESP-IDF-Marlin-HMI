@@ -1,0 +1,42 @@
+
+
+
+Place at top of Marlin/src/gcode/feature/runout/M412.cpp  
+
+#include "../../../feature/runout.h"
+
+/**
+ * M412: Enable / Disable filament runout detection
+ *
+ * Parameters
+ *  R         : Reset the runout sensor
+ *  S<bool>   : Reset and enable/disable the runout sensor
+ *  H<bool>   : Enable/disable host handling of filament runout
+ *  D<linear> : Extra distance to continue after runout is triggered
+ *
+ * With FILAMENT_SWITCH_AND_MOTION:
+ *  L<linear> : Missing motion length to consider a jam. L0 disables jam detection.
+ */
+void GcodeSuite::M412() {
+  // Custom M412 P for Runout (Settings Screen)
+  if (parser.seen('P')) {
+    const bool sw = READ(FIL_RUNOUT_PIN);
+    #ifdef FIL_MOTION_PIN
+      const bool motion = READ(FIL_MOTION_PIN);
+    #else
+      const bool motion = false;
+    #endif
+
+    SERIAL_ECHOPGM("Switch:");
+    SERIAL_ECHO(sw ? "HIGH" : "LOW");
+    SERIAL_ECHOPGM(" Motion:");
+    SERIAL_ECHOLN(motion ? "HIGH" : "LOW");
+    return;   // important — don’t fall through
+  }
+
+  // ... rest of original M412 code
+
+  if (parser.seen("RS"
+    TERN_(HAS_FILAMENT_RUNOUT_DISTANCE, "D")
+    TERN_(HOST_ACTION_COMMANDS, "H")
+    TERN_(FILAMENT_SWITCH_AND_MOTION, "L")
