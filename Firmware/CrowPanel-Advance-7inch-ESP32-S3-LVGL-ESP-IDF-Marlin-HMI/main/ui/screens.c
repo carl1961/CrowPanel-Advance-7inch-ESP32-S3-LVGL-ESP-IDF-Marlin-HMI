@@ -2536,7 +2536,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_set_pos(obj, 310, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "1800");
+                    lv_label_set_text_static(obj, "1500");
                 }
                 {
                     // Y_StallguardThreshold
@@ -2621,7 +2621,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_set_pos(obj, 105, 39);
                     lv_obj_set_size(obj, 265, 15);
                     lv_slider_set_range(obj, 100, 2000);
-                    lv_slider_set_value(obj, 1800, LV_ANIM_OFF);
+                    lv_slider_set_value(obj, 1500, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_y_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
                     lv_obj_add_event_cb(obj, action_y_rms_current_slider, LV_EVENT_VALUE_CHANGED, (void *)0);
                     lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -2904,7 +2904,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_set_pos(obj, 310, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "1800");
+                    lv_label_set_text_static(obj, "1500");
                 }
                 {
                     // X_StallguardThreshold
@@ -2989,7 +2989,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_set_pos(obj, 105, 39);
                     lv_obj_set_size(obj, 265, 15);
                     lv_slider_set_range(obj, 100, 2000);
-                    lv_slider_set_value(obj, 1800, LV_ANIM_OFF);
+                    lv_slider_set_value(obj, 1500, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_x_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
                     lv_obj_add_event_cb(obj, action_x_rms_current_slider, LV_EVENT_VALUE_CHANGED, (void *)0);
                     lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -3113,7 +3113,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_set_pos(obj, 310, 15);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xfbf6f6), LV_PART_MAIN | LV_STATE_DEFAULT);
-                    lv_label_set_text_static(obj, "850");
+                    lv_label_set_text_static(obj, "700");
                 }
                 {
                     // E0_StallguardThreshold
@@ -3198,7 +3198,7 @@ void create_screen_stepper_driver_screen() {
                     lv_obj_set_pos(obj, 105, 39);
                     lv_obj_set_size(obj, 265, 15);
                     lv_slider_set_range(obj, 100, 2000);
-                    lv_slider_set_value(obj, 850, LV_ANIM_OFF);
+                    lv_slider_set_value(obj, 700, LV_ANIM_OFF);
                     lv_obj_add_event_cb(obj, action_e0_rms_current_slider, LV_EVENT_RELEASED, (void *)0);
                     lv_obj_add_event_cb(obj, action_e0_rms_current_slider, LV_EVENT_VALUE_CHANGED, (void *)0);
                     lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);

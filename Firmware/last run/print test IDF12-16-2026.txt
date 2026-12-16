@@ -1,0 +1,2394 @@
+Microsoft Windows [Version 10.0.26300.10251]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\cmshe>cd  C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI
+
+C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI>m
+
+C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI>set IDF_PATH=C:\Espressif\frameworks\esp-idf-v5.5.4
+
+C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI>C:\Espressif\idf_cmd_init.bat   && idf.py -p COM21 monitor
+Setting PYTHONNOUSERSITE, was not set
+Using Python in C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\
+Python 3.11.2
+Using Git in C:\Espressif\tools\idf-git\2.39.2\cmd\
+git version 2.39.2.windows.1
+Activating ESP-IDF 5.5
+Setting IDF_PATH to 'C:\Espressif\frameworks\esp-idf-v5.5.4'.
+* Checking python version ... 3.11.2
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... cmd.exe
+* Detecting outdated tools in system ... Found tools that are not used by active ESP-IDF version.
+For removing old versions of ccache, cmake, dfu-util, esp-clang, esp-clang-libs, esp-clangd, esp32ulp-elf, idf-driver, idf-python-wheels, ninja, openocd-esp32, python, riscv32-esp-elf, riscv32-esp-elf-gdb, xtensa-esp-elf, xtensa-esp-elf-gdb,
+xtensa-esp32-elf, xtensa-esp32s2-elf, xtensa-esp32s3-elf use command 'python.exe C:\Espressif\frameworks\esp-idf-v5.5.4\tools\idf_tools.py uninstall'
+To free up even more space, remove installation packages of those tools.
+Use option python.exe C:\Espressif\frameworks\esp-idf-v5.5.4\tools\idf_tools.py uninstall --remove-archives.
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+Executing action: monitor
+Running idf_monitor in directory C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI
+Executing "C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5.4\tools/idf_monitor.py -p COM21 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI\build\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI.elf C:\Users\cmshe\eez-projects\CrowPanel-Advance-7inch-ESP32-S3-LVGL-ESP-IDF-Marlin-HMI\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5.4\tools\idf.py' '-p' 'COM21'"...
+--- WARNING: GDB cannot open serial ports accessed as COMx
+--- NOTE: Using \\.\COM21 instead...
+--- esp-idf-monitor 1.10.0 on \\.\COM21 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1668
+load:0x403c8700,len:0xec0
+--- 0x403c8700: _stext at ??:load:0x403cb700,len:0x317c
+?
+entry 0x403c894c
+--- 0x403c894c: call_start_cpu0 at C:/Espressif/frameworks/esp-idf-v5.5.4/components/bootloader/subproject/main/bootloader_start.c:27
+I (24) boot: ESP-IDF v5.5.4 2nd stage bootloader
+I (25) boot: compile time Dec 12 2026 05:49:38
+I (25) boot: Multicore bootloader
+I (25) boot: chip revision: v0.2
+I (28) boot: efuse block revision: v1.4
+I (31) qio_mode: Enabling default flash chip QIO
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : QIO
+I (43) boot.esp32s3: SPI Flash Size : 16MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 00400000
+I (80) boot:  3 storage          Unknown data     01 81 00410000 00b00000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c070020 size=15bedch (1425116) map
+I (309) esp_image: segment 1: paddr=0016bf04 vaddr=3fc99300 size=03994h ( 14740) load
+I (312) esp_image: segment 2: paddr=0016f8a0 vaddr=40374000 size=00778h (  1912) load
+I (313) esp_image: segment 3: paddr=00170020 vaddr=42000020 size=6fed4h (458452) map
+I (388) esp_image: segment 4: paddr=001dfefc vaddr=40374778 size=14adch ( 84700) load
+I (405) esp_image: segment 5: paddr=001f49e0 vaddr=50000000 size=00020h (    32) load
+I (413) boot: Loaded app from partition at offset 0x10000
+I (413) boot: Disabling RNG early entropy source...
+I (423) octal_psram: vendor id    : 0x0d (AP)
+I (423) octal_psram: dev id       : 0x02 (generation 3)
+I (424) octal_psram: density      : 0x03 (64 Mbit)
+I (426) octal_psram: good-die     : 0x01 (Pass)
+I (430) octal_psram: Latency      : 0x01 (Fixed)
+I (434) octal_psram: VCC          : 0x01 (3V)
+I (438) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (443) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (448) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (453) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (458) octal_psram: DriveStrength: 0x00 (1/1)
+I (462) MSPI Timing: Enter psram timing tuning
+I (467) esp_psram: Found 8MB PSRAM device
+I (470) esp_psram: Speed: 80MHz
+I (576) mmu_psram: Read only data copied and mapped to SPIRAM
+I (612) mmu_psram: Instructions copied and mapped to SPIRAM
+I (612) cpu_start: Multicore app
+I (926) esp_psram: SPI SRAM memory test OK
+I (935) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (935) cpu_start: Pro cpu start user code
+I (935) cpu_start: cpu freq: 240000000 Hz
+I (937) app_init: Application information:
+I (941) app_init: Project name:     CrowPanel-Advance-7inch-ESP32-S
+I (947) app_init: App version:      1
+I (950) app_init: Compile time:     Dec 12 2026 05:49:28
+I (955) app_init: ELF file SHA256:  6b6b2c4ac...
+I (960) app_init: ESP-IDF:          v5.5.4
+I (963) efuse_init: Min chip rev:     v0.0
+I (967) efuse_init: Max chip rev:     v0.99
+I (971) efuse_init: Chip rev:         v0.2
+I (975) heap_init: Initializing. RAM available for dynamic allocation:
+I (981) heap_init: At 3FCA09A8 len 00048D68 (291 KiB): RAM
+I (986) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (992) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (997) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (1002) esp_psram: Adding pool of 6336K of PSRAM memory to heap allocator
+I (1009) esp_psram: Adding pool of 16K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+I (1020) spi_flash: detected chip: generic
+I (1024) spi_flash: flash io: qio
+I (1027) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1033) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1040) main_task: Started on CPU0
+I (1053) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1053) main_task: Calling app_main()
+I (1058) DISPLAY: I2C Bus successfully initialized!
+I (1059) STC8H1K28: stc8h1k28 initialized successfully
+I (1064) DISPLAY: stc8h1k28 successfully initialized
+I (1068) DISPLAY: Install Touch driver
+I (1072) DISPLAY: Create LCD panel IO handle
+I (1076) DISPLAY: Create a new GT911 touch driver
+I (1080) GT911: Start touch_gt911_read_cfg
+I (1085) GT911: TouchPad_ID:0x39,0x31,0x31
+I (1088) GT911: TouchPad_Config_Version:255
+I (1092) GT911: TouchPad X 1:3
+I (1095) GT911: TouchPad X 0:32
+I (1098) GT911: TouchPad X resolution:800
+I (1101) GT911: TouchPad Y resolution:480
+I (1105) BM8563: BM8563 initialized successfully
+I (1109) DISPLAY: bm8563 successfully initialized
+I (1114) DISPLAY: Install RGB LCD panel driver
+I (1118) DISPLAY: Create RGB LCD panel
+I (1166) DISPLAY: Register event callbacks
+I (1166) DISPLAY: Initialize RGB LCD panel
+I (1166) DISPLAY: RGB LCD panel driver completely initialized.
+I (1168) DISPLAY: Initialize LVGL library
+I (1172) DISPLAY: Use frame buffers as LVGL draw buffers
+I (1177) DISPLAY: Register display driver to LVGL
+I (1183) DISPLAY: Register input device driver to LVGL
+I (1186) DISPLAY: Start lv_timer_handler task
+I (1190) DISPLAY: Starting LVGL task
+I (1191) MARLIN_HMI: Start LVGL
+I (1197) MARLIN_HMI: RTC: 2026-12-16 04:11:00
+I (2667) NVS: Loaded z_auto_align=1 abl=1 brightness=72
+I (2668) NVS: Commit filament_sensor = OK
+I (2984) MARLIN_HMI: UART1 TX: M412 S1 L10
+I (2985) MARLIN_HMI: UART1 TX: M412 S1
+I (2986) MARLIN_HMI: UART1 TX: M85 S200
+I (2986) MARLIN_HMI: UART1 TX: M413 S1
+I (2988) MARLIN_HMI: UART1 TX: M155 S2
+I (3113) MARLIN_HMI: UART1 RX: echo:Unknown command: "�M412 S1 L10"
+I (3113) PARSER: LINE: [echo:Unknown command: "�M412 S1 L10"]
+I (3113) MARLIN_HMI: UART1 RX: ok
+I (3119) PARSER: LINE: [ok]
+I (3119) MARLIN_HMI: UART1 RX: ok
+I (3122) PARSER: LINE: [ok]
+I (3124) MARLIN_HMI: UART1 RX: ok
+I (3127) PARSER: LINE: [ok]
+I (3160) MARLIN_HMI: UART1 RX: Writing to file: /PLR
+I (3250) PARSER: LINE: [Writing to file: /PLR]
+I (3281) MARLIN_HMI: UART1 RX: ok
+I (3376) PARSER: LINE: [ok]
+I (3377) MARLIN_HMI: UART1 RX: ok
+I (3377) PARSER: LINE: [ok]
+I (3984) MARLIN_HMI: UART1 TX: M22 U
+I (4127) MARLIN_HMI: UART1 RX: ok
+I (4127) PARSER: LINE: [ok]
+I (4134) MARLIN_HMI: UART1 TX: M21 U
+I (4249) MARLIN_HMI: UART1 RX: echo:SD card ok
+I (4268) PARSER: LINE: [echo:SD card ok]
+I (4268) MARLIN_HMI: UART1 RX: ok
+I (4276) PARSER: LINE: [ok]
+I (4284) MARLIN_HMI: UART1 TX: M20 L
+I (4284) MARLIN_HMI: Watchdog timeout -> polling M105
+I (4285) MARLIN_HMI: UART1 TX: M105
+I (4379) MARLIN_HMI: UART1 RX: Begin file list
+I (4396) PARSER: LINE: [Begin file list]
+I (4406) MARLIN_HMI: UART1 RX: TEST_C~1.GCO 316566 Test_cube_20x20x4mm_6m4s.gcode
+I (4412) PARSER: LINE: [TEST_C~1.GCO 316566 Test_cube_20x20x4mm_6m4s.gcode]
+I (4413) MARLIN_HMI: UART1 RX: BAUBLE~1.GCO 78719814 bauble_ornament_70mm_PETG_10h57m.gcode_259.697 g weight.gcode
+I (4530) PARSER: LINE: [BAUBLE~1.GCO 78719814 bauble_ornament_70mm_PETG_10h57m.gcode_259.697 g weight.gcode]
+I (4530) MARLIN_HMI: UART1 RX: TEST_C~2.GCO 399454 Test_calibration_cube_20x20mm.gcode
+I (4536) PARSER: LINE: [TEST_C~2.GCO 399454 Test_calibration_cube_20x20mm.gcode]
+I (4543) MARLIN_HMI: UART1 RX: SAVE/50X50T~1.GCO 159534 Save/50x50testcube.gcode
+I (4550) PARSER: LINE: [SAVE/50X50T~1.GCO 159534 Save/50x50testcube.gcode]
+I (4558) MARLIN_HMI: UART1 TX: M155 S2
+I (4587) MARLIN_HMI: UART1 RX: SAVE/50MM_O~1.GCO 1403779 Save/50mm_open_Cube_PETG_1h39m.gcode
+I (4698) PARSER: LINE: [SAVE/50MM_O~1.GCO 1403779 Save/50mm_open_Cube_PETG_1h39m.gcode]
+I (4699) MARLIN_HMI: UART1 RX: CRAZY_~1.GCO 17872928 Crazy_Chicken_FIX.gcode
+I (4702) PARSER: LINE: [CRAZY_~1.GCO 17872928 Crazy_Chicken_FIX.gcode]
+I (4708) MARLIN_HMI: UART1 RX: End file list
+I (4827) PARSER: LINE: [End file list]
+I (4828) MARLIN_HMI: UART1 RX: ok
+I (4828) PARSER: LINE: [ok]
+I (4828) MARLIN_HMI: UART1 RX: ok T:244.53 /245.00 B:70.00 /70.00 C:20.98 /0.00 @:80 B@:26
+I (4834) PARSER: LINE: [ok T:244.53 /245.00 B:70.00 /70.00 C:20.98 /0.00 @:80 B@:26]
+I (4871) MARLIN_HMI: UART1 TX: M114
+I (4872) MARLIN_HMI: UART1 RX: ok
+I (4992) PARSER: LINE: [ok]
+I (5022) MARLIN_HMI: UART1 RX: X:204.45 Y:196.96 Z:1.20 E:16.99 Count A:16356B:15757 Z:1814
+I (5142) PARSER: LINE: [X:204.45 Y:196.96 Z:1.20 E:16.99 Count A:16356B:15757 Z:1814]
+I (5143) MARLIN_HMI: UART1 RX: ok
+I (5161) PARSER: LINE: [ok]
+I (5171) MARLIN_HMI: UART1 TX: M503
+I (5171) main_task: Returned from app_main()
+I (5302) MARLIN_HMI: UART1 RX: echo:; Linear Units:
+I (5304) PARSER: LINE: [echo:; Linear Units:]
+I (5304) MARLIN_HMI: UART1 RX: echo:  G21 ; (mm)
+I (5317) PARSER: LINE: [echo:  G21 ; (mm)]
+I (5317) MARLIN_HMI: UART1 RX: echo:; Auto Temp Control:
+I (5459) PARSER: LINE: [echo:; Auto Temp Control:]
+I (5460) MARLIN_HMI: UART1 RX: echo:  M104 S245 B250 F0.00
+I (5460) PARSER: LINE: [echo:  M104 S245 B250 F0.00]
+I (5463) MARLIN_HMI: UART1 RX: echo:; Temperature Units:
+I (5468) PARSER: LINE: [echo:; Temperature Units:]
+I (5472) MARLIN_HMI: UART1 RX: echo:  M149 C ; Units in Celsius
+I (5614) PARSER: LINE: [echo:  M149 C ; Units in Celsius]
+I (5614) MARLIN_HMI: UART1 RX: echo:; Filament settings (Disabled):
+I (5614) PARSER: LINE: [echo:; Filament settings (Disabled):]
+I (5620) MARLIN_HMI: UART1 RX: echo:  M200 S0 D1.75
+I (5765) PARSER: LINE: [echo:  M200 S0 D1.75]
+I (5765) MARLIN_HMI: UART1 RX: echo:; Steps per unit:
+I (5765) PARSER: LINE: [echo:; Steps per unit:]
+I (5777) MARLIN_HMI: UART1 RX: echo:  M92 X80.00 Y80.00 Z1512.00 E668.00
+I (5918) PARSER: LINE: [echo:  M92 X80.00 Y80.00 Z1512.00 E668.00]
+I (5918) M503: Found M92 line: echo:  M92 X80.00 Y80.00 Z1512.00 E668.00
+I (5920) M503: Parsed X=80.00 Y=80.00 Z=1512.00 E=668.00
+I (5925) MARLIN_HMI: UART1 RX: echo:; Max feedrates (units/s):
+I (5930) PARSER: LINE: [echo:; Max feedrates (units/s):]
+I (5935) MARLIN_HMI: UART1 RX: echo:  M203 X150.00 Y150.00 Z5.00 E60.00
+I (5942) PARSER: LINE: [echo:  M203 X150.00 Y150.00 Z5.00 E60.00]
+I (5948) MARLIN_HMI: UART1 RX: echo:; Max Acceleration (units/s2):
+I (5953) PARSER: LINE: [echo:; Max Acceleration (units/s2):]
+I (5959) MARLIN_HMI: UART1 RX: echo:  M201 X3000.00 Y3000.00 Z100.00 E5000.00
+I (5965) PARSER: LINE: [echo:  M201 X3000.00 Y3000.00 Z100.00 E5000.00]
+I (5982) MARLIN_HMI: UART1 RX: echo:; Acceleration (units/s2) (P<print-accel> R<retract-accel> T<travel-accel>):
+I (5982) PARSER: LINE: [echo:; Acceleration (units/s2) (P<print-accel> R<retract-accel> T<travel-accel>):]
+I (5991) MARLIN_HMI: UART1 RX: echo:  M204 P3000.00 R1000.00 T3000.00
+I (5997) PARSER: LINE: [echo:  M204 P3000.00 R1000.00 T3000.00]
+I (6003) MARLIN_HMI: UART1 RX: echo:; Advanced (B<min_segment_time_us> S<min_feedrate> T<min_travel_feedrate> J<junc_dev>):
+I (6014) PARSER: LINE: [echo:; Advanced (B<min_segment_time_us> S<min_feedrate> T<min_travel_feedrate> J<junc_dev>):]
+I (6024) MARLIN_HMI: UART1 RX: echo:  M205 B20000.00 S0.00 T0.00 J0.01
+I (6030) PARSER: LINE: [echo:  M205 B20000.00 S0.00 T0.00 J0.01]
+I (6036) MARLIN_HMI: UART1 RX: echo:; Home offset:
+I (6041) PARSER: LINE: [echo:; Home offset:]
+I (6045) MARLIN_HMI: UART1 RX: echo:  M206 X0.00 Y0.00 Z0.00
+I (6050) PARSER: LINE: [echo:  M206 X0.00 Y0.00 Z0.00]
+I (6055) M503: Home offset X=0.00 Y=0.00 Z=0.00
+I (6059) MARLIN_HMI: UART1 RX: echo:; Auto Bed Leveling:
+I (6064) PARSER: LINE: [echo:; Auto Bed Leveling:]
+I (6079) MARLIN_HMI: UART1 RX: echo:  M420 S0 Z10.00 ; Leveling OFF
+I (6079) PARSER: LINE: [echo:  M420 S0 Z10.00 ; Leveling OFF]
+I (6080) M503: Fade height = 10.00
+I (6083) MARLIN_HMI: UART1 RX: echo:; Z Auto-Align:
+I (6088) PARSER: LINE: [echo:; Z Auto-Align:]
+I (6092) MARLIN_HMI: UART1 RX: echo:  M422 S1 X20.00 Y192.00
+I (6097) PARSER: LINE: [echo:  M422 S1 X20.00 Y192.00]
+I (6102) MARLIN_HMI: UART1 RX: echo:  M422 S2 X380.00 Y51.00
+I (6107) PARSER: LINE: [echo:  M422 S2 X380.00 Y51.00]
+I (6112) MARLIN_HMI: UART1 RX: echo:  M422 S3 X380.00 Y324.00
+I (6118) PARSER: LINE: [echo:  M422 S3 X380.00 Y324.00]
+I (6123) MARLIN_HMI: UART1 RX: echo:  M422 W1 X20.00 Y192.00
+I (6128) PARSER: LINE: [echo:  M422 W1 X20.00 Y192.00]
+I (6133) MARLIN_HMI: UART1 RX: echo:  M422 W2 X380.00 Y51.00
+I (6138) PARSER: LINE: [echo:  M422 W2 X380.00 Y51.00]
+I (6143) MARLIN_HMI: UART1 RX: echo:  M422 W3 X380.00 Y324.00
+I (6149) PARSER: LINE: [echo:  M422 W3 X380.00 Y324.00]
+I (6164) MARLIN_HMI: UART1 RX: echo:; Material heatup parameters:
+I (6164) PARSER: LINE: [echo:; Material heatup parameters:]
+I (6165) MARLIN_HMI: UART1 RX: echo:  M145 S0 H215.00 B60.00 F0
+I (6170) PARSER: LINE: [echo:  M145 S0 H215.00 B60.00 F0]
+I (6176) MARLIN_HMI: UART1 RX: echo:  M145 S1 H240.00 B110.00 F0
+I (6181) PARSER: LINE: [echo:  M145 S1 H240.00 B110.00 F0]
+I (6187) MARLIN_HMI: UART1 RX: echo:  M145 S2 H245.00 B70.00 F255
+I (6192) PARSER: LINE: [echo:  M145 S2 H245.00 B70.00 F255]
+I (6198) MARLIN_HMI: UART1 RX: echo:  M145 S3 H245.00 B70.00 F255
+I (6203) PARSER: LINE: [echo:  M145 S3 H245.00 B70.00 F255]
+I (6209) MARLIN_HMI: UART1 RX: echo:  M145 S4 H230.00 B70.00 F255
+I (6214) PARSER: LINE: [echo:  M145 S4 H230.00 B70.00 F255]
+I (6220) MARLIN_HMI: UART1 RX: echo:; Hotend PID:
+I (6224) PARSER: LINE: [echo:; Hotend PID:]
+I (6228) MARLIN_HMI: UART1 RX: echo:  M301 P13.60 I0.69 D67.00
+I (6234) PARSER: LINE: [echo:  M301 P13.60 I0.69 D67.00]
+I (6284) MARLIN_HMI: UART1 TX: M105
+I (6284) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (6316) MARLIN_HMI: UART1 RX: echo:; Bed PID:
+I (6458) PARSER: LINE: [echo:; Bed PID:]
+I (6469) MARLIN_HMI: UART1 RX: echo:  M304 P29.20 I3.17 D179.00
+I (6473) PARSER: LINE: [echo:  M304 P29.20 I3.17 D179.00]
+I (6539) MARLIN_HMI: UART1 RX: echo:; Power-loss recovery:
+I (6683) PARSER: LINE: [echo:; Power-loss recovery:]
+I (6684) MARLIN_HMI: UART1 RX: echo:  M413 S1 ; ON
+I (6684) PARSER: LINE: [echo:  M413 S1 ; ON]
+I (6685) MARLIN_HMI: UART1 RX: echo:; Retract (S<length> F<feedrate> Z<lift>):
+I (6692) PARSER: LINE: [echo:; Retract (S<length> F<feedrate> Z<lift>):]
+I (6699) MARLIN_HMI: UART1 RX: echo:  M207 S2.00 F2700.00 W13.00 Z0.00
+I (6841) PARSER: LINE: [echo:  M207 S2.00 F2700.00 W13.00 Z0.00]
+I (6842) MARLIN_HMI: UART1 RX: echo:; Recover (S<length> F<feedrate>):
+I (6842) PARSER: LINE: [echo:; Recover (S<length> F<feedrate>):]
+I (6848) MARLIN_HMI: UART1 RX: echo:  M208 S0.00 F480.00 W0.00 R480.00
+I (6995) PARSER: LINE: [echo:  M208 S0.00 F480.00 W0.00 R480.00]
+I (7006) MARLIN_HMI: UART1 RX: echo:; Auto-Retract (S<enable>):
+I (7006) PARSER: LINE: [echo:; Auto-Retract (S<enable>):]
+I (7006) MARLIN_HMI: UART1 RX: echo:  M209 S0
+I (7009) PARSER: LINE: [echo:  M209 S0]
+I (7013) MARLIN_HMI: UART1 RX: echo:; Z-Probe Offset:
+I (7018) PARSER: LINE: [echo:; Z-Probe Offset:]
+I (7022) MARLIN_HMI: UART1 RX: echo:  M851 X-3.00 Y16.00 Z0.00 ; (mm)
+I (7028) PARSER: LINE: [echo:  M851 X-3.00 Y16.00 Z0.00 ; (mm)]
+I (7034) MARLIN_HMI: UART1 RX: echo:; Stepper driver current:
+I (7039) PARSER: LINE: [echo:; Stepper driver current:]
+I (7044) MARLIN_HMI: UART1 RX: echo:  M906 X1305 Y1240 Z1232
+I (7050) PARSER: LINE: [echo:  M906 X1305 Y1240 Z1232]
+I (7055) MARLIN_HMI: UART1 RX: echo:  M906 I1 Z1232
+I (7059) PARSER: LINE: [echo:  M906 I1 Z1232]
+I (7063) MARLIN_HMI: UART1 RX: echo:  M906 I2 Z1232
+I (7068) PARSER: LINE: [echo:  M906 I2 Z1232]
+I (7072) MARLIN_HMI: UART1 RX: echo:  M906 T0 E700
+I (7076) PARSER: LINE: [echo:  M906 T0 E700]
+I (7091) MARLIN_HMI: UART1 RX: echo:; Driver stepping mode:
+I (7091) PARSER: LINE: [echo:; Driver stepping mode:]
+I (7091) MARLIN_HMI: UART1 RX: echo:  M569 S1 Y
+I (7095) PARSER: LINE: [echo:  M569 S1 Y]
+I (7099) MARLIN_HMI: UART1 RX: echo:; Filament load/unload:
+I (7104) PARSER: LINE: [echo:; Filament load/unload:]
+I (7109) MARLIN_HMI: UART1 RX: echo:  M603 L0.00 U20.00 ; (mm)
+I (7114) PARSER: LINE: [echo:  M603 L0.00 U20.00 ; (mm)]
+I (7119) MARLIN_HMI: UART1 RX: echo:; Filament runout sensor:
+I (7125) PARSER: LINE: [echo:; Filament runout sensor:]
+I (7130) MARLIN_HMI: UART1 RX: echo:  M412 S1 D25.00 L10.00 ; Sensor ON
+I (7136) PARSER: LINE: [echo:  M412 S1 D25.00 L10.00 ; Sensor ON]
+I (7142) MARLIN_HMI: UART1 RX: ok
+I (7145) PARSER: LINE: [ok]
+I (7147) MARLIN_HMI: UART1 RX: ok T:244.66 /245.00 B:69.99 /70.00 C:20.88 /0.00 @:81 B@:26
+I (7155) PARSER: LINE: [ok T:244.66 /245.00 B:69.99 /70.00 C:20.88 /0.00 @:81 B@:26]
+I (7194) MARLIN_HMI: UART1 RX:  T:244.69 /245.00 B:70.00 /70.00 C:20.88 /0.00 @:81 B@:26
+I (7316) PARSER: LINE: [ T:244.69 /245.00 B:70.00 /70.00 C:20.88 /0.00 @:81 B@:26]
+I (8682) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.03 /70.00 C:20.87 /0.00 @:79 B@:25
+I (8682) PARSER: LINE: [ T:244.95 /245.00 B:70.03 /70.00 C:20.87 /0.00 @:79 B@:25]
+I (10316) MARLIN_HMI: UART1 TX: M105
+I (10333) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (10427) MARLIN_HMI: UART1 RX: ok T:244.95 /245.00 B:70.04 /70.00 C:20.79 /0.00 @:81 B@:25
+I (10485) PARSER: LINE: [ok T:244.95 /245.00 B:70.04 /70.00 C:20.79 /0.00 @:81 B@:25]
+I (10682) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.03 /70.00 C:20.74 /0.00 @:79 B@:25
+I (10789) PARSER: LINE: [ T:245.03 /245.00 B:70.03 /70.00 C:20.74 /0.00 @:79 B@:25]
+I (12682) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.06 /70.00 C:20.83 /0.00 @:80 B@:24
+I (12682) PARSER: LINE: [ T:245.05 /245.00 B:70.06 /70.00 C:20.83 /0.00 @:80 B@:24]
+I (14333) MARLIN_HMI: UART1 TX: M105
+I (14350) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (14457) MARLIN_HMI: UART1 RX: ok T:245.00 /245.00 B:70.04 /70.00 C:20.91 /0.00 @:82 B@:25
+I (14513) PARSER: LINE: [ok T:245.00 /245.00 B:70.04 /70.00 C:20.91 /0.00 @:82 B@:25]
+I (14694) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.04 /70.00 C:20.89 /0.00 @:80 B@:25
+I (14817) PARSER: LINE: [ T:245.10 /245.00 B:70.04 /70.00 C:20.89 /0.00 @:80 B@:25]
+I (16687) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.03 /70.00 C:21.02 /0.00 @:80 B@:25
+I (16687) PARSER: LINE: [ T:245.10 /245.00 B:70.03 /70.00 C:21.02 /0.00 @:80 B@:25]
+I (17350) HEALTH: heap_int=90583B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (18350) MARLIN_HMI: UART1 TX: M105
+I (18367) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (18462) MARLIN_HMI: UART1 RX: ok T:245.13 /245.00 B:70.00 /70.00 C:21.08 /0.00 @:80 B@:26
+I (18510) PARSER: LINE: [ok T:245.13 /245.00 B:70.00 /70.00 C:21.08 /0.00 @:80 B@:26]
+I (18692) MARLIN_HMI: UART1 RX:  T:245.18 /245.00 B:69.98 /70.00 C:21.10 /0.00 @:80 B@:27
+I (18816) PARSER: LINE: [ T:245.18 /245.00 B:69.98 /70.00 C:21.10 /0.00 @:80 B@:27]
+I (20687) MARLIN_HMI: UART1 RX:  T:245.21 /245.00 B:70.01 /70.00 C:21.12 /0.00 @:80 B@:25
+I (20687) PARSER: LINE: [ T:245.21 /245.00 B:70.01 /70.00 C:21.12 /0.00 @:80 B@:25]
+I (22367) MARLIN_HMI: UART1 TX: M105
+I (22384) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (22480) MARLIN_HMI: UART1 RX: ok T:245.18 /245.00 B:69.95 /70.00 C:21.25 /0.00 @:80 B@:28
+I (22527) PARSER: LINE: [ok T:245.18 /245.00 B:69.95 /70.00 C:21.25 /0.00 @:80 B@:28]
+I (22687) MARLIN_HMI: UART1 RX:  T:245.26 /245.00 B:69.97 /70.00 C:21.22 /0.00 @:79 B@:27
+I (22687) PARSER: LINE: [ T:245.26 /245.00 B:69.97 /70.00 C:21.22 /0.00 @:79 B@:27]
+I (24687) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:69.96 /70.00 C:21.13 /0.00 @:82 B@:27
+I (24687) PARSER: LINE: [ T:245.08 /245.00 B:69.96 /70.00 C:21.13 /0.00 @:82 B@:27]
+I (26527) MARLIN_HMI: UART1 TX: M105
+I (26545) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (26654) MARLIN_HMI: UART1 RX: ok T:245.34 /245.00 B:69.92 /70.00 C:21.02 /0.00 @:77 B@:28
+I (26687) PARSER: LINE: [ok T:245.34 /245.00 B:69.92 /70.00 C:21.02 /0.00 @:77 B@:28]
+I (26723) MARLIN_HMI: UART1 RX:  T:245.34 /245.00 B:69.92 /70.00 C:21.02 /0.00 @:77 B@:28
+I (26840) PARSER: LINE: [ T:245.34 /245.00 B:69.92 /70.00 C:21.02 /0.00 @:77 B@:28]
+I (28687) MARLIN_HMI: UART1 RX:  T:245.18 /245.00 B:69.93 /70.00 C:20.95 /0.00 @:80 B@:28
+I (28687) PARSER: LINE: [ T:245.18 /245.00 B:69.93 /70.00 C:20.95 /0.00 @:80 B@:28]
+I (30687) MARLIN_HMI: UART1 RX:  T:245.21 /245.00 B:69.93 /70.00 C:20.98 /0.00 @:79 B@:28
+I (30687) PARSER: LINE: [ T:245.21 /245.00 B:69.93 /70.00 C:20.98 /0.00 @:79 B@:28]
+I (30687) MARLIN_HMI: UART1 TX: M105
+I (30687) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (30881) MARLIN_HMI: UART1 RX: ok T:245.26 /245.00 B:69.94 /70.00 C:20.97 /0.00 @:79 B@:27
+I (31006) PARSER: LINE: [ok T:245.26 /245.00 B:69.94 /70.00 C:20.97 /0.00 @:79 B@:27]
+I (32688) MARLIN_HMI: UART1 RX:  T:245.16 /245.00 B:69.97 /70.00 C:20.96 /0.00 @:80 B@:26
+I (32688) PARSER: LINE: [ T:245.16 /245.00 B:69.97 /70.00 C:20.96 /0.00 @:80 B@:26]
+I (32699) HEALTH: heap_int=90555B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (34687) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.96 /70.00 C:20.87 /0.00 @:82 B@:27
+I (34687) PARSER: LINE: [ T:245.05 /245.00 B:69.96 /70.00 C:20.87 /0.00 @:82 B@:27]
+I (34702) MARLIN_HMI: UART1 TX: M105
+I (34721) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (34812) MARLIN_HMI: UART1 RX: ok T:245.08 /245.00 B:69.96 /70.00 C:20.89 /0.00 @:81 B@:27
+I (34864) PARSER: LINE: [ok T:245.08 /245.00 B:69.96 /70.00 C:20.89 /0.00 @:81 B@:27]
+I (36695) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.97 /70.00 C:20.90 /0.00 @:81 B@:27
+I (36695) PARSER: LINE: [ T:245.05 /245.00 B:69.97 /70.00 C:20.90 /0.00 @:81 B@:27]
+I (38687) MARLIN_HMI: UART1 RX:  T:245.26 /245.00 B:69.99 /70.00 C:20.99 /0.00 @:78 B@:26
+I (38687) PARSER: LINE: [ T:245.26 /245.00 B:69.99 /70.00 C:20.99 /0.00 @:78 B@:26]
+I (38845) MARLIN_HMI: UART1 TX: M105
+I (38863) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (38962) MARLIN_HMI: UART1 RX: ok T:245.21 /245.00 B:70.00 /70.00 C:21.03 /0.00 @:78 B@:26
+I (39006) PARSER: LINE: [ok T:245.21 /245.00 B:70.00 /70.00 C:21.03 /0.00 @:78 B@:26]
+I (40691) MARLIN_HMI: UART1 RX:  T:245.16 /245.00 B:69.99 /70.00 C:20.96 /0.00 @:79 B@:27
+I (40798) PARSER: LINE: [ T:245.16 /245.00 B:69.99 /70.00 C:20.96 /0.00 @:79 B@:27]
+I (42690) MARLIN_HMI: UART1 RX:  T:245.18 /245.00 B:70.00 /70.00 C:20.96 /0.00 @:79 B@:27
+I (42823) PARSER: LINE: [ T:245.18 /245.00 B:70.00 /70.00 C:20.96 /0.00 @:79 B@:27]
+I (43006) MARLIN_HMI: UART1 TX: M105
+I (43025) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (43214) MARLIN_HMI: UART1 RX: ok T:245.08 /245.00 B:70.02 /70.00 C:20.88 /0.00 @:80 B@:26
+I (43320) PARSER: LINE: [ok T:245.08 /245.00 B:70.02 /70.00 C:20.88 /0.00 @:80 B@:26]
+I (44690) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.01 /70.00 C:21.01 /0.00 @:80 B@:26
+I (44800) PARSER: LINE: [ T:245.05 /245.00 B:70.01 /70.00 C:21.01 /0.00 @:80 B@:26]
+I (46691) MARLIN_HMI: UART1 RX:  T:245.26 /245.00 B:69.98 /70.00 C:20.79 /0.00 @:77 B@:27
+I (46795) PARSER: LINE: [ T:245.26 /245.00 B:69.98 /70.00 C:20.79 /0.00 @:77 B@:27]
+I (47098) MARLIN_HMI: UART1 TX: M105
+I (47117) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (47224) MARLIN_HMI: UART1 RX: ok T:245.10 /245.00 B:70.04 /70.00 C:20.77 /0.00 @:79 B@:25
+I (47259) PARSER: LINE: [ok T:245.10 /245.00 B:70.04 /70.00 C:20.77 /0.00 @:79 B@:25]
+I (48117) HEALTH: heap_int=90527B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (48700) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.01 /70.00 C:20.70 /0.00 @:80 B@:27
+I (48700) PARSER: LINE: [ T:245.08 /245.00 B:70.01 /70.00 C:20.70 /0.00 @:80 B@:27]
+I (50690) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:70.02 /70.00 C:20.71 /0.00 @:79 B@:26
+I (50690) PARSER: LINE: [ T:245.10 /245.00 B:70.02 /70.00 C:20.71 /0.00 @:79 B@:26]
+I (51189) MARLIN_HMI: UART1 TX: M105
+I (51208) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (51524) MARLIN_HMI: UART1 RX: ok T:245.03 /245.00 B:70.04 /70.00 C:20.70 /0.00 @:80 B@:25
+I (51651) PARSER: LINE: [ok T:245.03 /245.00 B:70.04 /70.00 C:20.70 /0.00 @:80 B@:25]
+I (52690) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.02 /70.00 C:20.75 /0.00 @:80 B@:26
+I (52690) PARSER: LINE: [ T:245.03 /245.00 B:70.02 /70.00 C:20.75 /0.00 @:80 B@:26]
+I (54690) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.02 /70.00 C:20.77 /0.00 @:80 B@:26
+I (54690) PARSER: LINE: [ T:245.03 /245.00 B:70.02 /70.00 C:20.77 /0.00 @:80 B@:26]
+I (55240) MARLIN_HMI: UART1 TX: M105
+I (55259) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (55338) MARLIN_HMI: UART1 RX: ok T:245.08 /245.00 B:70.05 /70.00 C:20.79 /0.00 @:79 B@:25
+I (55401) PARSER: LINE: [ok T:245.08 /245.00 B:70.05 /70.00 C:20.79 /0.00 @:79 B@:25]
+I (56693) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.02 /70.00 C:20.95 /0.00 @:80 B@:26
+I (56693) PARSER: LINE: [ T:245.05 /245.00 B:70.02 /70.00 C:20.95 /0.00 @:80 B@:26]
+I (58690) MARLIN_HMI: UART1 RX:  T:244.84 /245.00 B:70.01 /70.00 C:21.00 /0.00 @:83 B@:26
+I (58690) PARSER: LINE: [ T:244.84 /245.00 B:70.01 /70.00 C:21.00 /0.00 @:83 B@:26]
+I (59260) MARLIN_HMI: UART1 TX: M105
+I (59260) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (59535) MARLIN_HMI: UART1 RX: ok T:245.05 /245.00 B:70.04 /70.00 C:21.12 /0.00 @:79 B@:25
+I (59572) PARSER: LINE: [ok T:245.05 /245.00 B:70.04 /70.00 C:21.12 /0.00 @:79 B@:25]
+I (60690) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.03 /70.00 C:21.13 /0.00 @:80 B@:26
+I (60690) PARSER: LINE: [ T:245.03 /245.00 B:70.03 /70.00 C:21.13 /0.00 @:80 B@:26]
+I (62690) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:21.15 /0.00 @:81 B@:26
+I (62690) PARSER: LINE: [ T:244.97 /245.00 B:70.00 /70.00 C:21.15 /0.00 @:81 B@:26]
+I (63261) HEALTH: heap_int=90507B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (63261) MARLIN_HMI: UART1 TX: M105
+I (63284) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (63415) MARLIN_HMI: UART1 RX: ok T:244.97 /245.00 B:69.99 /70.00 C:21.20 /0.00 @:81 B@:27
+I (63435) PARSER: LINE: [ok T:244.97 /245.00 B:69.99 /70.00 C:21.20 /0.00 @:81 B@:27]
+I (64696) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:69.98 /70.00 C:21.19 /0.00 @:80 B@:27
+I (64696) PARSER: LINE: [ T:245.03 /245.00 B:69.98 /70.00 C:21.19 /0.00 @:80 B@:27]
+I (66694) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.96 /70.00 C:21.13 /0.00 @:79 B@:28
+I (66694) PARSER: LINE: [ T:245.05 /245.00 B:69.96 /70.00 C:21.13 /0.00 @:79 B@:28]
+I (67289) MARLIN_HMI: UART1 TX: M105
+I (67309) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (67419) MARLIN_HMI: UART1 RX: ok T:244.90 /245.00 B:69.98 /70.00 C:21.05 /0.00 @:82 B@:27
+I (67450) PARSER: LINE: [ok T:244.90 /245.00 B:69.98 /70.00 C:21.05 /0.00 @:82 B@:27]
+I (68694) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.99 /70.00 C:20.99 /0.00 @:80 B@:26
+I (68694) PARSER: LINE: [ T:245.00 /245.00 B:69.99 /70.00 C:20.99 /0.00 @:80 B@:26]
+I (70694) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.02 /70.00 C:21.06 /0.00 @:80 B@:25
+I (70694) PARSER: LINE: [ T:245.00 /245.00 B:70.02 /70.00 C:21.06 /0.00 @:80 B@:25]
+I (71309) MARLIN_HMI: UART1 TX: M105
+I (71330) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (71449) MARLIN_HMI: UART1 RX: ok T:244.95 /245.00 B:69.99 /70.00 C:21.03 /0.00 @:81 B@:26
+I (71480) PARSER: LINE: [ok T:244.95 /245.00 B:69.99 /70.00 C:21.03 /0.00 @:81 B@:26]
+I (72694) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.00 /70.00 C:21.04 /0.00 @:81 B@:26
+I (72694) PARSER: LINE: [ T:244.97 /245.00 B:70.00 /70.00 C:21.04 /0.00 @:81 B@:26]
+I (74694) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:21.05 /0.00 @:80 B@:26
+I (74694) PARSER: LINE: [ T:245.00 /245.00 B:70.00 /70.00 C:21.05 /0.00 @:80 B@:26]
+I (75330) MARLIN_HMI: UART1 TX: M105
+I (75351) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (75377) MARLIN_HMI: UART1 RX: ok T:245.10 /245.00 B:69.97 /70.00 C:21.12 /0.00 @:78 B@:27
+I (75492) PARSER: LINE: [ok T:245.10 /245.00 B:69.97 /70.00 C:21.12 /0.00 @:78 B@:27]
+I (76694) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:70.01 /70.00 C:21.15 /0.00 @:81 B@:26
+I (76694) PARSER: LINE: [ T:244.97 /245.00 B:70.01 /70.00 C:21.15 /0.00 @:81 B@:26]
+I (78351) HEALTH: heap_int=90479B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (78694) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.99 /70.00 C:21.30 /0.00 @:80 B@:26
+I (78694) PARSER: LINE: [ T:245.00 /245.00 B:69.99 /70.00 C:21.30 /0.00 @:80 B@:26]
+I (79351) MARLIN_HMI: UART1 TX: M105
+I (79372) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (79509) MARLIN_HMI: UART1 RX: ok T:244.95 /245.00 B:70.02 /70.00 C:21.27 /0.00 @:81 B@:25
+I (79523) PARSER: LINE: [ok T:244.95 /245.00 B:70.02 /70.00 C:21.27 /0.00 @:81 B@:25]
+I (80694) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.99 /70.00 C:21.28 /0.00 @:80 B@:26
+I (80694) PARSER: LINE: [ T:244.97 /245.00 B:69.99 /70.00 C:21.28 /0.00 @:80 B@:26]
+I (82694) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.97 /70.00 C:21.20 /0.00 @:81 B@:27
+I (82694) PARSER: LINE: [ T:244.95 /245.00 B:69.97 /70.00 C:21.20 /0.00 @:81 B@:27]
+I (83373) MARLIN_HMI: UART1 TX: M105
+I (83395) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (83516) MARLIN_HMI: UART1 RX: ok T:244.95 /245.00 B:69.99 /70.00 C:21.09 /0.00 @:81 B@:26
+I (83536) PARSER: LINE: [ok T:244.95 /245.00 B:69.99 /70.00 C:21.09 /0.00 @:81 B@:26]
+I (84694) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.00 /70.00 C:21.13 /0.00 @:79 B@:26
+I (84694) PARSER: LINE: [ T:245.03 /245.00 B:70.00 /70.00 C:21.13 /0.00 @:79 B@:26]
+I (86694) MARLIN_HMI: UART1 RX:  T:245.10 /245.00 B:69.98 /70.00 C:21.05 /0.00 @:78 B@:27
+I (86694) PARSER: LINE: [ T:245.10 /245.00 B:69.98 /70.00 C:21.05 /0.00 @:78 B@:27]
+I (87395) MARLIN_HMI: UART1 TX: M105
+I (87417) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (87518) MARLIN_HMI: UART1 RX: ok T:245.05 /245.00 B:69.99 /70.00 C:20.97 /0.00 @:79 B@:26
+I (87568) PARSER: LINE: [ok T:245.05 /245.00 B:69.99 /70.00 C:20.97 /0.00 @:79 B@:26]
+I (88694) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:69.95 /70.00 C:20.91 /0.00 @:80 B@:28
+I (88694) PARSER: LINE: [ T:245.00 /245.00 B:69.95 /70.00 C:20.91 /0.00 @:80 B@:28]
+I (90694) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:20.91 /0.00 @:80 B@:26
+I (90694) PARSER: LINE: [ T:245.00 /245.00 B:70.00 /70.00 C:20.91 /0.00 @:80 B@:26]
+I (91418) MARLIN_HMI: UART1 TX: M105
+I (91440) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (91496) MARLIN_HMI: UART1 RX: ok T:245.05 /245.00 B:69.99 /70.00 C:20.91 /0.00 @:79 B@:26
+I (91581) PARSER: LINE: [ok T:245.05 /245.00 B:69.99 /70.00 C:20.91 /0.00 @:79 B@:26]
+I (92697) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.00 /70.00 C:21.02 /0.00 @:80 B@:26
+I (92697) PARSER: LINE: [ T:245.00 /245.00 B:70.00 /70.00 C:21.02 /0.00 @:80 B@:26]
+I (93441) HEALTH: heap_int=90451B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (94697) MARLIN_HMI: UART1 RX:  T:245.00 /245.00 B:70.01 /70.00 C:20.98 /0.00 @:80 B@:26
+I (94697) PARSER: LINE: [ T:245.00 /245.00 B:70.01 /70.00 C:20.98 /0.00 @:80 B@:26]
+I (95441) MARLIN_HMI: UART1 TX: M105
+I (95464) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (95528) MARLIN_HMI: UART1 RX: ok T:245.00 /245.00 B:70.02 /70.00 C:20.98 /0.00 @:80 B@:25
+I (95604) PARSER: LINE: [ok T:245.00 /245.00 B:70.02 /70.00 C:20.98 /0.00 @:80 B@:25]
+I (96697) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.02 /70.00 C:21.05 /0.00 @:80 B@:25
+I (96697) PARSER: LINE: [ T:245.03 /245.00 B:70.02 /70.00 C:21.05 /0.00 @:80 B@:25]
+I (98697) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:70.04 /70.00 C:21.12 /0.00 @:79 B@:25
+I (98697) PARSER: LINE: [ T:245.05 /245.00 B:70.04 /70.00 C:21.12 /0.00 @:79 B@:25]
+I (99604) MARLIN_HMI: UART1 TX: M105
+I (99627) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (99662) MARLIN_HMI: UART1 RX: ok T:245.03 /245.00 B:70.06 /70.00 C:21.17 /0.00 @:80 B@:24
+I (99768) PARSER: LINE: [ok T:245.03 /245.00 B:70.06 /70.00 C:21.17 /0.00 @:80 B@:24]
+I (100699) MARLIN_HMI: UART1 RX:  T:245.08 /245.00 B:70.03 /70.00 C:21.14 /0.00 @:79 B@:25
+I (100699) PARSER: LINE: [ T:245.08 /245.00 B:70.03 /70.00 C:21.14 /0.00 @:79 B@:25]
+I (102697) MARLIN_HMI: UART1 RX:  T:244.84 /245.00 B:70.02 /70.00 C:21.13 /0.00 @:83 B@:26
+I (102697) PARSER: LINE: [ T:244.84 /245.00 B:70.02 /70.00 C:21.13 /0.00 @:83 B@:26]
+I (103856) MARLIN_HMI: UART1 TX: M105
+I (103879) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (103936) MARLIN_HMI: UART1 RX: ok T:244.82 /245.00 B:69.98 /70.00 C:21.09 /0.00 @:83 B@:27
+I (104020) PARSER: LINE: [ok T:244.82 /245.00 B:69.98 /70.00 C:21.09 /0.00 @:83 B@:27]
+I (104697) MARLIN_HMI: UART1 RX:  T:244.87 /245.00 B:69.99 /70.00 C:21.11 /0.00 @:81 B@:26
+I (104697) PARSER: LINE: [ T:244.87 /245.00 B:69.99 /70.00 C:21.11 /0.00 @:81 B@:26]
+I (106697) MARLIN_HMI: UART1 RX:  T:244.97 /245.00 B:69.99 /70.00 C:21.07 /0.00 @:80 B@:26
+I (106697) PARSER: LINE: [ T:244.97 /245.00 B:69.99 /70.00 C:21.07 /0.00 @:80 B@:26]
+I (107879) MARLIN_HMI: UART1 TX: M105
+I (107902) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (107962) MARLIN_HMI: UART1 RX: ok T:244.90 /245.00 B:69.99 /70.00 C:21.09 /0.00 @:81 B@:26
+I (108053) PARSER: LINE: [ok T:244.90 /245.00 B:69.99 /70.00 C:21.09 /0.00 @:81 B@:26]
+I (108697) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.00 /70.00 C:21.02 /0.00 @:80 B@:26
+I (108697) PARSER: LINE: [ T:244.95 /245.00 B:70.00 /70.00 C:21.02 /0.00 @:80 B@:26]
+I (108903) HEALTH: heap_int=90423B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (110697) MARLIN_HMI: UART1 RX:  T:244.90 /245.00 B:70.02 /70.00 C:21.09 /0.00 @:81 B@:25
+I (110697) PARSER: LINE: [ T:244.90 /245.00 B:70.02 /70.00 C:21.09 /0.00 @:81 B@:25]
+I (111903) MARLIN_HMI: UART1 TX: M105
+I (111927) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (112052) MARLIN_HMI: UART1 RX: ok T:244.92 /245.00 B:70.01 /70.00 C:21.12 /0.00 @:81 B@:25
+I (112068) PARSER: LINE: [ok T:244.92 /245.00 B:70.01 /70.00 C:21.12 /0.00 @:81 B@:25]
+I (112699) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:69.98 /70.00 C:21.04 /0.00 @:80 B@:26
+I (112710) PARSER: LINE: [ T:244.95 /245.00 B:69.98 /70.00 C:21.04 /0.00 @:80 B@:26]
+I (114697) MARLIN_HMI: UART1 RX:  T:244.95 /245.00 B:70.03 /70.00 C:21.13 /0.00 @:80 B@:25
+I (114710) PARSER: LINE: [ T:244.95 /245.00 B:70.03 /70.00 C:21.13 /0.00 @:80 B@:25]
+I (115927) MARLIN_HMI: UART1 TX: M105
+I (115951) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (115976) MARLIN_HMI: UART1 RX: ok T:244.95 /245.00 B:70.02 /70.00 C:21.16 /0.00 @:81 B@:25
+I (116092) PARSER: LINE: [ok T:244.95 /245.00 B:70.02 /70.00 C:21.16 /0.00 @:81 B@:25]
+I (116702) MARLIN_HMI: UART1 RX:  T:245.13 /245.00 B:70.03 /70.00 C:21.20 /0.00 @:78 B@:25
+I (116702) PARSER: LINE: [ T:245.13 /245.00 B:70.03 /70.00 C:21.20 /0.00 @:78 B@:25]
+I (118717) MARLIN_HMI: UART1 RX:  T:245.16 /245.00 B:70.00 /70.00 C:21.24 /0.00 @:78 B@:26
+I (118720) PARSER: LINE: [ T:245.16 /245.00 B:70.00 /70.00 C:21.24 /0.00 @:78 B@:26]
+I (120092) MARLIN_HMI: UART1 TX: M105
+I (120116) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (120162) MARLIN_HMI: UART1 RX: ok T:245.21 /245.00 B:70.04 /70.00 C:21.20 /0.00 @:77 B@:25
+I (120258) PARSER: LINE: [ok T:245.21 /245.00 B:70.04 /70.00 C:21.20 /0.00 @:77 B@:25]
+I (120709) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.02 /70.00 C:21.16 /0.00 @:81 B@:25
+I (120709) PARSER: LINE: [ T:245.03 /245.00 B:70.02 /70.00 C:21.16 /0.00 @:81 B@:25]
+I (122707) MARLIN_HMI: UART1 RX:  T:244.87 /245.00 B:69.98 /70.00 C:21.15 /0.00 @:83 B@:26
+I (122707) PARSER: LINE: [ T:244.87 /245.00 B:69.98 /70.00 C:21.15 /0.00 @:83 B@:26]
+I (124117) HEALTH: heap_int=90415B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (124117) MARLIN_HMI: UART1 TX: M105
+I (124144) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (124242) MARLIN_HMI: UART1 RX: ok T:244.51 /245.00 B:70.01 /70.00 C:21.07 /0.00 @:88 B@:25
+I (124286) PARSER: LINE: [ok T:244.51 /245.00 B:70.01 /70.00 C:21.07 /0.00 @:88 B@:25]
+I (124707) MARLIN_HMI: UART1 RX:  T:244.53 /245.00 B:69.99 /70.00 C:21.12 /0.00 @:87 B@:26
+I (124738) PARSER: LINE: [ T:244.53 /245.00 B:69.99 /70.00 C:21.12 /0.00 @:87 B@:26]
+I (126707) MARLIN_HMI: UART1 RX:  T:244.58 /245.00 B:69.95 /70.00 C:20.91 /0.00 @:85 B@:27
+I (126707) PARSER: LINE: [ T:244.58 /245.00 B:69.95 /70.00 C:20.91 /0.00 @:85 B@:27]
+I (127680) MARLIN_HMI: UART1 TX: M412 S1 L10
+I (127681) NVS: Commit filament_sensor = OK
+I (127681) MARLIN_HMI: UART1 TX: M412 S1
+I (127682) MARLIN_HMI: UART1 TX: M85 S200
+I (127685) MARLIN_HMI: UART1 TX: M413 S1
+I (127689) MARLIN_HMI: UART1 TX: M155 S2
+I (128042) MARLIN_HMI: UART1 RX: ok
+W (128096) MARLIN_HMI: Log consumer LVGL lock timeout (4 lines pending)
+I (128278) MARLIN_HMI: UART1 TX: M105
+W (128292) MARLIN_HMI: LVGL lock timeout, dropped: ok
+I (128292) MARLIN_HMI: UART1 RX: ok
+I (128406) PARSER: LINE: [ok]
+I (128406) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (128406) MARLIN_HMI: UART1 RX: ok
+I (128431) PARSER: LINE: [ok]
+I (128462) MARLIN_HMI: UART1 RX: Writing to file: /PLR
+I (128462) PARSER: LINE: [Writing to file: /PLR]
+I (128462) MARLIN_HMI: UART1 RX: ok
+I (128488) PARSER: LINE: [ok]
+I (128488) MARLIN_HMI: UART1 RX: ok
+I (128489) PARSER: LINE: [ok]
+I (128489) MARLIN_HMI: UART1 RX: ok T:244.71 /245.00 B:69.96 /70.00 C:20.95 /0.00 @:82 B@:27
+I (128493) PARSER: LINE: [ok T:244.71 /245.00 B:69.96 /70.00 C:20.95 /0.00 @:82 B@:27]
+I (129284) MARLIN_HMI: UART1 TX: M412 P
+I (129501) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (129501) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (129501) SENSOR: Switch=HIGH (present=1)
+I (129503) MARLIN_HMI: UART1 RX: ok
+I (129629) PARSER: LINE: [ok]
+I (130170) MARLIN_HMI: UART1 RX:  T:244.66 /245.00 B:69.99 /70.00 C:21.03 /0.00 @:83 B@:25
+I (130170) PARSER: LINE: [ T:244.66 /245.00 B:69.99 /70.00 C:21.03 /0.00 @:83 B@:25]
+I (130292) MARLIN_HMI: UART1 TX: M412 P
+I (130808) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (130808) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (130808) SENSOR: Switch=HIGH (present=1)
+I (130810) MARLIN_HMI: UART1 RX: ok
+I (130839) PARSER: LINE: [ok]
+I (131291) MARLIN_HMI: UART1 TX: M412 P
+I (131475) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (131475) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (131475) SENSOR: Switch=HIGH (present=1)
+I (131477) MARLIN_HMI: UART1 RX: ok
+I (131507) PARSER: LINE: [ok]
+I (132168) MARLIN_HMI: UART1 RX:  T:244.58 /245.00 B:69.99 /70.00 C:20.98 /0.00 @:85 B@:25
+I (132168) PARSER: LINE: [ T:244.58 /245.00 B:69.99 /70.00 C:20.98 /0.00 @:85 B@:25]
+I (132300) MARLIN_HMI: UART1 TX: M412 P
+I (132416) MARLIN_HMI: UART1 TX: M105
+I (132447) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (132473) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (132473) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (132473) SENSOR: Switch=HIGH (present=1)
+I (132475) MARLIN_HMI: UART1 RX: ok
+I (132507) PARSER: LINE: [ok]
+I (132507) MARLIN_HMI: UART1 RX: ok T:244.61 /245.00 B:69.98 /70.00 C:20.96 /0.00 @:84 B@:26
+I (132634) PARSER: LINE: [ok T:244.61 /245.00 B:69.98 /70.00 C:20.96 /0.00 @:84 B@:26]
+I (133302) MARLIN_HMI: UART1 TX: M412 P
+I (133427) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (133427) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (133427) SENSOR: Switch=HIGH (present=1)
+I (133429) MARLIN_HMI: UART1 RX: ok
+I (133462) PARSER: LINE: [ok]
+I (134161) MARLIN_HMI: UART1 RX:  T:244.64 /245.00 B:69.99 /70.00 C:21.06 /0.00 @:84 B@:25
+I (134161) PARSER: LINE: [ T:244.64 /245.00 B:69.99 /70.00 C:21.06 /0.00 @:84 B@:25]
+I (134306) MARLIN_HMI: UART1 TX: M412 P
+I (134406) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (134406) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (134406) SENSOR: Switch=HIGH (present=1)
+I (134408) MARLIN_HMI: UART1 RX: ok
+I (134443) PARSER: LINE: [ok]
+I (135310) MARLIN_HMI: UART1 TX: M412 P
+I (135373) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (135373) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (135373) SENSOR: Switch=HIGH (present=1)
+I (135375) MARLIN_HMI: UART1 RX: ok
+I (135411) PARSER: LINE: [ok]
+I (136161) MARLIN_HMI: UART1 RX:  T:244.40 /245.00 B:69.99 /70.00 C:21.08 /0.00 @:88 B@:26
+I (136161) PARSER: LINE: [ T:244.40 /245.00 B:69.99 /70.00 C:21.08 /0.00 @:88 B@:26]
+I (136317) MARLIN_HMI: UART1 TX: M412 P
+I (136567) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (136567) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (136567) SENSOR: Switch=HIGH (present=1)
+I (136569) MARLIN_HMI: UART1 RX: ok
+I (136606) PARSER: LINE: [ok]
+I (136606) MARLIN_HMI: UART1 TX: M105
+I (136607) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (136672) MARLIN_HMI: UART1 RX: ok T:244.45 /245.00 B:69.98 /70.00 C:21.08 /0.00 @:87 B@:26
+I (136733) PARSER: LINE: [ok T:244.45 /245.00 B:69.98 /70.00 C:21.08 /0.00 @:87 B@:26]
+I (137322) MARLIN_HMI: UART1 TX: M412 P
+I (137457) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (137457) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (137457) SENSOR: Switch=HIGH (present=1)
+I (137459) MARLIN_HMI: UART1 RX: ok
+I (137498) PARSER: LINE: [ok]
+I (138161) MARLIN_HMI: UART1 RX:  T:244.56 /245.00 B:70.00 /70.00 C:21.09 /0.00 @:85 B@:25
+I (138208) PARSER: LINE: [ T:244.56 /245.00 B:70.00 /70.00 C:21.09 /0.00 @:85 B@:25]
+I (138401) MARLIN_HMI: UART1 TX: M412 P
+I (138572) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+W (138651) MARLIN_HMI: Log consumer LVGL lock timeout (1 lines pending)
+W (138822) MARLIN_HMI: LVGL lock timeout, dropped: Switch:HIGH Motion:LOW
+I (138822) MARLIN_HMI: UART1 RX: ok
+I (138998) PARSER: LINE: [ok]
+I (139852) HEALTH: heap_int=90039B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (140168) MARLIN_HMI: UART1 RX:  T:244.69 /245.00 B:70.01 /70.00 C:21.20 /0.00 @:84 B@:25
+I (140168) PARSER: LINE: [ T:244.69 /245.00 B:70.01 /70.00 C:21.20 /0.00 @:84 B@:25]
+I (140852) MARLIN_HMI: UART1 TX: M105
+I (140892) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (140953) MARLIN_HMI: UART1 RX: ok T:244.71 /245.00 B:70.01 /70.00 C:21.20 /0.00 @:83 B@:25
+I (141039) PARSER: LINE: [ok T:244.71 /245.00 B:70.01 /70.00 C:21.20 /0.00 @:83 B@:25]
+I (142160) MARLIN_HMI: UART1 RX:  T:244.69 /245.00 B:70.01 /70.00 C:21.20 /0.00 @:84 B@:25
+I (142160) PARSER: LINE: [ T:244.69 /245.00 B:70.01 /70.00 C:21.20 /0.00 @:84 B@:25]
+I (144160) MARLIN_HMI: UART1 RX:  T:244.69 /245.00 B:70.04 /70.00 C:21.14 /0.00 @:85 B@:24
+I (144160) PARSER: LINE: [ T:244.69 /245.00 B:70.04 /70.00 C:21.14 /0.00 @:85 B@:24]
+I (144892) MARLIN_HMI: UART1 TX: M105
+I (144932) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (144975) MARLIN_HMI: UART1 RX: ok T:244.79 /245.00 B:70.02 /70.00 C:21.09 /0.00 @:83 B@:25
+I (145078) PARSER: LINE: [ok T:244.79 /245.00 B:70.02 /70.00 C:21.09 /0.00 @:83 B@:25]
+I (146160) MARLIN_HMI: UART1 RX:  T:244.71 /245.00 B:70.01 /70.00 C:21.06 /0.00 @:85 B@:26
+I (146160) PARSER: LINE: [ T:244.71 /245.00 B:70.01 /70.00 C:21.06 /0.00 @:85 B@:26]
+I (148160) MARLIN_HMI: UART1 RX:  T:244.77 /245.00 B:70.04 /70.00 C:20.95 /0.00 @:85 B@:24
+I (148160) PARSER: LINE: [ T:244.77 /245.00 B:70.04 /70.00 C:20.95 /0.00 @:85 B@:24]
+I (148932) MARLIN_HMI: UART1 TX: M105
+I (148972) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (149065) MARLIN_HMI: UART1 RX: ok T:244.87 /245.00 B:70.06 /70.00 C:20.93 /0.00 @:83 B@:24
+I (149120) PARSER: LINE: [ok T:244.87 /245.00 B:70.06 /70.00 C:20.93 /0.00 @:83 B@:24]
+I (150160) MARLIN_HMI: UART1 RX:  T:244.92 /245.00 B:70.05 /70.00 C:20.89 /0.00 @:82 B@:24
+I (150160) PARSER: LINE: [ T:244.92 /245.00 B:70.05 /70.00 C:20.89 /0.00 @:82 B@:24]
+I (152160) MARLIN_HMI: UART1 RX:  T:244.69 /245.00 B:70.08 /70.00 C:20.95 /0.00 @:87 B@:23
+I (152160) PARSER: LINE: [ T:244.69 /245.00 B:70.08 /70.00 C:20.95 /0.00 @:87 B@:23]
+I (152973) MARLIN_HMI: UART1 TX: M105
+I (153013) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (153616) MARLIN_HMI: UART1 RX: ok T:244.56 /245.00 B:70.04 /70.00 C:20.93 /0.00 @:89 B@:25
+I (153630) PARSER: LINE: [ok T:244.56 /245.00 B:70.04 /70.00 C:20.93 /0.00 @:89 B@:25]
+I (154160) MARLIN_HMI: UART1 RX:  T:244.56 /245.00 B:70.04 /70.00 C:20.95 /0.00 @:89 B@:25
+I (154165) PARSER: LINE: [ T:244.56 /245.00 B:70.04 /70.00 C:20.95 /0.00 @:89 B@:25]
+I (155184) HEALTH: heap_int=90011B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (156160) MARLIN_HMI: UART1 RX:  T:244.74 /245.00 B:70.04 /70.00 C:21.06 /0.00 @:85 B@:25
+I (156191) PARSER: LINE: [ T:244.74 /245.00 B:70.04 /70.00 C:21.06 /0.00 @:85 B@:25]
+I (157199) MARLIN_HMI: UART1 TX: M105
+I (157240) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (157318) MARLIN_HMI: UART1 RX: ok T:245.00 /245.00 B:69.99 /70.00 C:21.11 /0.00 @:82 B@:26
+I (157387) PARSER: LINE: [ok T:245.00 /245.00 B:69.99 /70.00 C:21.11 /0.00 @:82 B@:26]
+I (158168) MARLIN_HMI: UART1 RX:  T:245.05 /245.00 B:69.98 /70.00 C:21.19 /0.00 @:81 B@:27
+I (158193) PARSER: LINE: [ T:245.05 /245.00 B:69.98 /70.00 C:21.19 /0.00 @:81 B@:27]
+I (160160) MARLIN_HMI: UART1 RX:  T:245.36 /245.00 B:69.99 /70.00 C:21.23 /0.00 @:78 B@:26
+I (160205) PARSER: LINE: [ T:245.36 /245.00 B:69.99 /70.00 C:21.23 /0.00 @:78 B@:26]
+I (161362) MARLIN_HMI: UART1 TX: M105
+I (161403) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (161526) MARLIN_HMI: UART1 RX: ok T:245.60 /245.00 B:69.98 /70.00 C:21.19 /0.00 @:75 B@:26
+I (161550) PARSER: LINE: [ok T:245.60 /245.00 B:69.98 /70.00 C:21.19 /0.00 @:75 B@:26]
+I (162160) MARLIN_HMI: UART1 RX:  T:245.60 /245.00 B:69.97 /70.00 C:21.15 /0.00 @:76 B@:26
+I (162214) PARSER: LINE: [ T:245.60 /245.00 B:69.97 /70.00 C:21.15 /0.00 @:76 B@:26]
+I (164166) MARLIN_HMI: UART1 RX:  T:245.29 /245.00 B:70.00 /70.00 C:21.13 /0.00 @:82 B@:25
+I (164205) PARSER: LINE: [ T:245.29 /245.00 B:70.00 /70.00 C:21.13 /0.00 @:82 B@:25]
+I (165403) MARLIN_HMI: UART1 TX: M105
+I (165444) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (165632) MARLIN_HMI: UART1 RX: ok T:245.16 /245.00 B:69.99 /70.00 C:21.02 /0.00 @:84 B@:25
+I (165746) PARSER: LINE: [ok T:245.16 /245.00 B:69.99 /70.00 C:21.02 /0.00 @:84 B@:25]
+I (166167) MARLIN_HMI: UART1 RX:  T:245.26 /245.00 B:69.99 /70.00 C:20.91 /0.00 @:82 B@:25
+I (166214) PARSER: LINE: [ T:245.26 /245.00 B:69.99 /70.00 C:20.91 /0.00 @:82 B@:25]
+I (168165) MARLIN_HMI: UART1 RX:  T:245.03 /245.00 B:70.01 /70.00 C:20.88 /0.00 @:85 B@:25
+I (168229) PARSER: LINE: [ T:245.03 /245.00 B:70.01 /70.00 C:20.88 /0.00 @:85 B@:25]
+I (169591) MARLIN_HMI: UART1 TX: M105
+I (169632) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (169731) MARLIN_HMI: UART1 RX: ok T:244.56 /245.00 B:70.01 /70.00 C:20.93 /0.00 @:92 B@:25
+I (169779) PARSER: LINE: [ok T:244.56 /245.00 B:70.01 /70.00 C:20.93 /0.00 @:92 B@:25]
+I (170160) MARLIN_HMI: UART1 RX:  T:244.48 /245.00 B:70.02 /70.00 C:20.91 /0.00 @:93 B@:24
+I (170246) PARSER: LINE: [ T:244.48 /245.00 B:70.02 /70.00 C:20.91 /0.00 @:93 B@:24]
+I (170779) HEALTH: heap_int=89983B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (172167) MARLIN_HMI: UART1 RX:  T:244.06 /245.00 B:70.01 /70.00 C:20.79 /0.00 @:96 B@:25
+I (172274) PARSER: LINE: [ T:244.06 /245.00 B:70.01 /70.00 C:20.79 /0.00 @:96 B@:25]
+I (173779) MARLIN_HMI: UART1 TX: M105
+I (173821) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (173849) MARLIN_HMI: UART1 RX: ok T:244.22 /245.00 B:70.02 /70.00 C:20.85 /0.00 @:92 B@:25
+I (173968) PARSER: LINE: [ok T:244.22 /245.00 B:70.02 /70.00 C:20.85 /0.00 @:92 B@:25]
+I (174160) MARLIN_HMI: UART1 RX:  T:244.30 /245.00 B:69.99 /70.00 C:20.80 /0.00 @:91 B@:26
+I (174279) PARSER: LINE: [ T:244.30 /245.00 B:69.99 /70.00 C:20.80 /0.00 @:91 B@:26]
+I (176170) MARLIN_HMI: UART1 RX:  T:244.66 /245.00 B:70.01 /70.00 C:20.92 /0.00 @:85 B@:25
+I (176301) PARSER: LINE: [ T:244.66 /245.00 B:70.01 /70.00 C:20.92 /0.00 @:85 B@:25]
+I (177822) MARLIN_HMI: UART1 TX: M105
+I (177864) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (178163) MARLIN_HMI: UART1 RX:  T:244.84 /245.00 B:69.97 /70.00 C:21.05 /0.00 @:83 B@:26
+I (178165) PARSER: LINE: [ T:244.84 /245.00 B:69.97 /70.00 C:21.05 /0.00 @:83 B@:26]
+I (178327) MARLIN_HMI: UART1 RX: ok T:244.74 /245.00 B:70.01 /70.00 C:21.05 /0.00 @:85 B@:25
+I (178327) PARSER: LINE: [ok T:244.74 /245.00 B:70.01 /70.00 C:21.05 /0.00 @:85 B@:25]
+I (180163) MARLIN_HMI: UART1 RX:  T:244.40 /245.00 B:70.02 /70.00 C:21.14 /0.00 @:92 B@:24
+I (180163) PARSER: LINE: [ T:244.40 /245.00 B:70.02 /70.00 C:21.14 /0.00 @:92 B@:24]
+I (181865) MARLIN_HMI: UART1 TX: M105
+I (181908) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (181909) MARLIN_HMI: UART1 TX: M412 S1 L10
+I (181909) NVS: Commit filament_sensor = OK
+I (181910) MARLIN_HMI: UART1 TX: M412 S1
+I (181914) MARLIN_HMI: UART1 TX: M85 S200
+I (181918) MARLIN_HMI: UART1 TX: M413 S1
+I (181922) MARLIN_HMI: UART1 TX: M155 S2
+I (181969) MARLIN_HMI: UART1 RX: ok T:244.11 /245.00 B:70.00 /70.00 C:21.13 /0.00 @:96 B@:25
+I (182060) PARSER: LINE: [ok T:244.11 /245.00 B:70.00 /70.00 C:21.13 /0.00 @:96 B@:25]
+I (182062) MARLIN_HMI: UART1 RX: ok
+I (182104) PARSER: LINE: [ok]
+I (182104) MARLIN_HMI: UART1 RX: ok
+I (182277) PARSER: LINE: [ok]
+I (182277) MARLIN_HMI: UART1 RX: ok
+W (182527) MARLIN_HMI: LVGL lock timeout, dropped: ok
+I (182557) MARLIN_HMI: UART1 RX: Writing to file: /PLR
+W (182807) MARLIN_HMI: LVGL lock timeout, dropped: Writing to file: /PLR
+I (182807) MARLIN_HMI: UART1 RX: ok
+I (182837) PARSER: LINE: [ok]
+I (182837) MARLIN_HMI: UART1 RX: ok
+I (182837) PARSER: LINE: [ok]
+I (183709) MARLIN_HMI: UART1 TX: M412 P
+I (183917) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (183917) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (183917) SENSOR: Switch=HIGH (present=1)
+I (183919) MARLIN_HMI: UART1 RX: ok
+I (183965) PARSER: LINE: [ok]
+I (184055) MARLIN_HMI: UART1 RX:  T:243.80 /245.00 B:69.98 /70.00 C:21.17 /0.00 @:99 B@:26
+I (184092) PARSER: LINE: [ T:243.80 /245.00 B:69.98 /70.00 C:21.17 /0.00 @:99 B@:26]
+I (184694) MARLIN_HMI: UART1 RX: //action:notification Bed Cooling...
+I (184694) PARSER: LINE: [//action:notification Bed Cooling...]
+I (184694) MARLIN_HMI: UART1 RX: //action:notification CRAZY_~1.GCO
+I (184742) PARSER: LINE: [//action:notification CRAZY_~1.GCO]
+I (184791) MARLIN_HMI: UART1 TX: M412 P
+I (184953) MARLIN_HMI: UART1 RX: //action:notification Wait for cool down!
+I (184953) PARSER: LINE: [//action:notification Wait for cool down!]
+I (184954) MARLIN_HMI: UART1 RX: //action:notification CRAZY_~1.GCO
+I (185006) PARSER: LINE: [//action:notification CRAZY_~1.GCO]
+I (185006) MARLIN_HMI: UART1 RX: //action:notification E1 Cooling...
+I (185058) PARSER: LINE: [//action:notification E1 Cooling...]
+I (185793) MARLIN_HMI: UART1 TX: M412 P
+I (185908) HEALTH: heap_int=89391B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (185908) MARLIN_HMI: UART1 TX: M105
+I (185911) MARLIN_HMI: Targets: nozzle=245 bed=70 heating=0
+I (186800) MARLIN_HMI: UART1 TX: M412 P
+I (186948) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (186948) PARSER: LINE: [echo:busy: processing]
+I (187808) MARLIN_HMI: UART1 TX: M412 P
+I (188811) MARLIN_HMI: UART1 TX: M412 P
+I (188944) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (188944) PARSER: LINE: [echo:busy: processing]
+I (189811) MARLIN_HMI: UART1 TX: M412 P
+I (190812) MARLIN_HMI: UART1 TX: M412 P
+I (190954) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (190954) PARSER: LINE: [echo:busy: processing]
+I (191816) MARLIN_HMI: UART1 TX: M412 P
+I (192818) MARLIN_HMI: UART1 TX: M412 P
+I (192944) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (192944) PARSER: LINE: [echo:busy: processing]
+I (193822) MARLIN_HMI: UART1 TX: M412 P
+I (194830) MARLIN_HMI: UART1 TX: M412 P
+I (194954) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (194954) PARSER: LINE: [echo:busy: processing]
+I (195833) MARLIN_HMI: UART1 TX: M412 P
+I (196836) MARLIN_HMI: UART1 TX: M412 P
+I (196944) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (196944) PARSER: LINE: [echo:busy: processing]
+I (197841) MARLIN_HMI: UART1 TX: M412 P
+I (198841) MARLIN_HMI: UART1 TX: M412 P
+I (198954) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (198954) PARSER: LINE: [echo:busy: processing]
+I (199843) MARLIN_HMI: UART1 TX: M412 P
+I (200848) MARLIN_HMI: UART1 TX: M412 P
+I (200916) HEALTH: heap_int=89251B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (200964) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (200964) PARSER: LINE: [echo:busy: processing]
+I (201847) MARLIN_HMI: UART1 TX: M412 P
+I (202852) MARLIN_HMI: UART1 TX: M412 P
+I (202955) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (202955) PARSER: LINE: [echo:busy: processing]
+I (203860) MARLIN_HMI: UART1 TX: M412 P
+I (204867) MARLIN_HMI: UART1 TX: M412 P
+I (204955) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (204955) PARSER: LINE: [echo:busy: processing]
+I (205867) MARLIN_HMI: UART1 TX: M412 P
+I (206874) MARLIN_HMI: UART1 TX: M412 P
+I (206955) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (206955) PARSER: LINE: [echo:busy: processing]
+I (207880) MARLIN_HMI: UART1 TX: M412 P
+I (208879) MARLIN_HMI: UART1 TX: M412 P
+I (208954) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (208954) PARSER: LINE: [echo:busy: processing]
+I (209882) MARLIN_HMI: UART1 TX: M412 P
+I (210890) MARLIN_HMI: UART1 TX: M412 P
+I (210964) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (210964) PARSER: LINE: [echo:busy: processing]
+I (211897) MARLIN_HMI: UART1 TX: M412 P
+I (212900) MARLIN_HMI: UART1 TX: M412 P
+I (212954) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (212966) PARSER: LINE: [echo:busy: processing]
+I (213908) MARLIN_HMI: UART1 TX: M412 P
+I (214907) MARLIN_HMI: UART1 TX: M412 P
+I (214959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (214973) PARSER: LINE: [echo:busy: processing]
+I (215916) MARLIN_HMI: UART1 TX: M412 P
+I (215983) HEALTH: heap_int=88471B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (216915) MARLIN_HMI: UART1 TX: M412 P
+I (216959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (216983) PARSER: LINE: [echo:busy: processing]
+I (217920) MARLIN_HMI: UART1 TX: M412 P
+I (218919) MARLIN_HMI: UART1 TX: M412 P
+I (218963) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (218987) PARSER: LINE: [echo:busy: processing]
+I (219927) MARLIN_HMI: UART1 TX: M412 P
+I (220936) MARLIN_HMI: UART1 TX: M412 P
+I (220968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (221005) PARSER: LINE: [echo:busy: processing]
+I (221938) MARLIN_HMI: UART1 TX: M412 P
+I (222943) MARLIN_HMI: UART1 TX: M412 P
+I (222959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (223013) PARSER: LINE: [echo:busy: processing]
+I (223944) MARLIN_HMI: UART1 TX: M412 P
+I (224943) MARLIN_HMI: UART1 TX: M412 P
+I (224963) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (225014) PARSER: LINE: [echo:busy: processing]
+I (225946) MARLIN_HMI: UART1 TX: M412 P
+I (226946) MARLIN_HMI: UART1 TX: M412 P
+I (226964) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (227017) PARSER: LINE: [echo:busy: processing]
+I (227946) MARLIN_HMI: UART1 TX: M412 P
+I (228949) MARLIN_HMI: UART1 TX: M412 P
+I (228968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (229021) PARSER: LINE: [echo:busy: processing]
+I (229950) MARLIN_HMI: UART1 TX: M412 P
+I (230949) MARLIN_HMI: UART1 TX: M412 P
+I (230959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (231005) HEALTH: heap_int=89215B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (231022) PARSER: LINE: [echo:busy: processing]
+I (231954) MARLIN_HMI: UART1 TX: M412 P
+I (232954) MARLIN_HMI: UART1 TX: M412 P
+I (232959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (233028) PARSER: LINE: [echo:busy: processing]
+I (233960) MARLIN_HMI: UART1 TX: M412 P
+I (234959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (234959) PARSER: LINE: [echo:busy: processing]
+I (234966) MARLIN_HMI: UART1 TX: M412 P
+I (235972) MARLIN_HMI: UART1 TX: M412 P
+I (236969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (236969) PARSER: LINE: [echo:busy: processing]
+I (236978) MARLIN_HMI: UART1 TX: M412 P
+I (237978) MARLIN_HMI: UART1 TX: M412 P
+I (238959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (238959) PARSER: LINE: [echo:busy: processing]
+I (238980) MARLIN_HMI: UART1 TX: M412 P
+I (239988) MARLIN_HMI: UART1 TX: M412 P
+I (240969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (240969) PARSER: LINE: [echo:busy: processing]
+I (240997) MARLIN_HMI: UART1 TX: M412 P
+I (242006) MARLIN_HMI: UART1 TX: M412 P
+I (242959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (242959) PARSER: LINE: [echo:busy: processing]
+I (243009) MARLIN_HMI: UART1 TX: M412 P
+I (244018) MARLIN_HMI: UART1 TX: M412 P
+I (244969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (244969) PARSER: LINE: [echo:busy: processing]
+I (245020) MARLIN_HMI: UART1 TX: M412 P
+I (246005) HEALTH: heap_int=89091B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (246029) MARLIN_HMI: UART1 TX: M412 P
+I (246959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (246959) PARSER: LINE: [echo:busy: processing]
+I (247038) MARLIN_HMI: UART1 TX: M412 P
+I (248037) MARLIN_HMI: UART1 TX: M412 P
+I (248969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (248969) PARSER: LINE: [echo:busy: processing]
+I (249040) MARLIN_HMI: UART1 TX: M412 P
+I (250042) MARLIN_HMI: UART1 TX: M412 P
+I (250959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (250959) PARSER: LINE: [echo:busy: processing]
+I (251047) MARLIN_HMI: UART1 TX: M412 P
+I (252050) MARLIN_HMI: UART1 TX: M412 P
+I (252969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (252969) PARSER: LINE: [echo:busy: processing]
+I (253050) MARLIN_HMI: UART1 TX: M412 P
+I (254049) MARLIN_HMI: UART1 TX: M412 P
+I (254959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (254959) PARSER: LINE: [echo:busy: processing]
+I (255054) MARLIN_HMI: UART1 TX: M412 P
+I (256058) MARLIN_HMI: UART1 TX: M412 P
+I (256969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (256969) PARSER: LINE: [echo:busy: processing]
+I (257064) MARLIN_HMI: UART1 TX: M412 P
+I (258072) MARLIN_HMI: UART1 TX: M412 P
+I (258959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (258959) PARSER: LINE: [echo:busy: processing]
+I (259080) MARLIN_HMI: UART1 TX: M412 P
+I (260085) MARLIN_HMI: UART1 TX: M412 P
+I (260969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (260969) PARSER: LINE: [echo:busy: processing]
+I (261005) HEALTH: heap_int=88955B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (261094) MARLIN_HMI: UART1 TX: M412 P
+I (262095) MARLIN_HMI: UART1 TX: M412 P
+I (262959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (262959) PARSER: LINE: [echo:busy: processing]
+I (263095) MARLIN_HMI: UART1 TX: M412 P
+I (264102) MARLIN_HMI: UART1 TX: M412 P
+I (264969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (264969) PARSER: LINE: [echo:busy: processing]
+I (265107) MARLIN_HMI: UART1 TX: M412 P
+I (266116) MARLIN_HMI: UART1 TX: M412 P
+I (266959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (266959) PARSER: LINE: [echo:busy: processing]
+I (267120) MARLIN_HMI: UART1 TX: M412 P
+I (268125) MARLIN_HMI: UART1 TX: M412 P
+I (268969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (268969) PARSER: LINE: [echo:busy: processing]
+I (269130) MARLIN_HMI: UART1 TX: M412 P
+I (270129) MARLIN_HMI: UART1 TX: M412 P
+I (270959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (270959) PARSER: LINE: [echo:busy: processing]
+I (271134) MARLIN_HMI: UART1 TX: M412 P
+I (272137) MARLIN_HMI: UART1 TX: M412 P
+I (272969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (272969) PARSER: LINE: [echo:busy: processing]
+I (273144) MARLIN_HMI: UART1 TX: M412 P
+I (274149) MARLIN_HMI: UART1 TX: M412 P
+I (274959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (274959) PARSER: LINE: [echo:busy: processing]
+I (275156) MARLIN_HMI: UART1 TX: M412 P
+I (276005) HEALTH: heap_int=88819B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (276156) MARLIN_HMI: UART1 TX: M412 P
+I (276969) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (276969) PARSER: LINE: [echo:busy: processing]
+I (277164) MARLIN_HMI: UART1 TX: M412 P
+I (278163) MARLIN_HMI: UART1 TX: M412 P
+I (278959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (278959) PARSER: LINE: [echo:busy: processing]
+I (279168) MARLIN_HMI: UART1 TX: M412 P
+I (280167) MARLIN_HMI: UART1 TX: M412 P
+I (280959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (280959) PARSER: LINE: [echo:busy: processing]
+I (281176) MARLIN_HMI: UART1 TX: M412 P
+I (282175) MARLIN_HMI: UART1 TX: M412 P
+I (282959) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (282959) PARSER: LINE: [echo:busy: processing]
+I (283184) MARLIN_HMI: UART1 TX: M412 P
+I (284192) MARLIN_HMI: UART1 TX: M412 P
+I (284958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (284958) PARSER: LINE: [echo:busy: processing]
+I (285200) MARLIN_HMI: UART1 TX: M412 P
+I (286199) MARLIN_HMI: UART1 TX: M412 P
+I (286968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (286968) PARSER: LINE: [echo:busy: processing]
+I (287208) MARLIN_HMI: UART1 TX: M412 P
+I (288212) MARLIN_HMI: UART1 TX: M412 P
+I (288958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (288958) PARSER: LINE: [echo:busy: processing]
+I (289220) MARLIN_HMI: UART1 TX: M412 P
+I (290224) MARLIN_HMI: UART1 TX: M412 P
+I (290968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (290968) PARSER: LINE: [echo:busy: processing]
+I (291005) HEALTH: heap_int=88683B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (291232) MARLIN_HMI: UART1 TX: M412 P
+I (292238) MARLIN_HMI: UART1 TX: M412 P
+I (292958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (292958) PARSER: LINE: [echo:busy: processing]
+I (293239) MARLIN_HMI: UART1 TX: M412 P
+I (294239) MARLIN_HMI: UART1 TX: M412 P
+I (294968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (294968) PARSER: LINE: [echo:busy: processing]
+I (295240) MARLIN_HMI: UART1 TX: M412 P
+I (296241) MARLIN_HMI: UART1 TX: M412 P
+I (296958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (296958) PARSER: LINE: [echo:busy: processing]
+I (297250) MARLIN_HMI: UART1 TX: M412 P
+I (298258) MARLIN_HMI: UART1 TX: M412 P
+I (298968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (298968) PARSER: LINE: [echo:busy: processing]
+I (299258) MARLIN_HMI: UART1 TX: M412 P
+I (300261) MARLIN_HMI: UART1 TX: M412 P
+I (300958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (300958) PARSER: LINE: [echo:busy: processing]
+I (301262) MARLIN_HMI: UART1 TX: M412 P
+I (302265) MARLIN_HMI: UART1 TX: M412 P
+I (302968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (302968) PARSER: LINE: [echo:busy: processing]
+I (303274) MARLIN_HMI: UART1 TX: M412 P
+I (304277) MARLIN_HMI: UART1 TX: M412 P
+I (304958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (304958) PARSER: LINE: [echo:busy: processing]
+I (305286) MARLIN_HMI: UART1 TX: M412 P
+I (306005) HEALTH: heap_int=88551B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (306288) MARLIN_HMI: UART1 TX: M412 P
+I (306968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (306968) PARSER: LINE: [echo:busy: processing]
+I (307287) MARLIN_HMI: UART1 TX: M412 P
+I (308293) MARLIN_HMI: UART1 TX: M412 P
+I (308958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (308958) PARSER: LINE: [echo:busy: processing]
+I (309294) MARLIN_HMI: UART1 TX: M412 P
+I (310293) MARLIN_HMI: UART1 TX: M412 P
+I (310968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (310968) PARSER: LINE: [echo:busy: processing]
+I (311302) MARLIN_HMI: UART1 TX: M412 P
+I (312301) MARLIN_HMI: UART1 TX: M412 P
+I (312958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (312958) PARSER: LINE: [echo:busy: processing]
+I (313304) MARLIN_HMI: UART1 TX: M412 P
+I (314311) MARLIN_HMI: UART1 TX: M412 P
+I (314968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (314968) PARSER: LINE: [echo:busy: processing]
+I (315316) MARLIN_HMI: UART1 TX: M412 P
+I (316321) MARLIN_HMI: UART1 TX: M412 P
+I (316958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (316958) PARSER: LINE: [echo:busy: processing]
+I (317321) MARLIN_HMI: UART1 TX: M412 P
+I (318321) MARLIN_HMI: UART1 TX: M412 P
+I (318968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (318968) PARSER: LINE: [echo:busy: processing]
+I (319324) MARLIN_HMI: UART1 TX: M412 P
+I (320326) MARLIN_HMI: UART1 TX: M412 P
+I (320958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (320958) PARSER: LINE: [echo:busy: processing]
+I (321005) HEALTH: heap_int=89019B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (321326) MARLIN_HMI: UART1 TX: M412 P
+I (322330) MARLIN_HMI: UART1 TX: M412 P
+I (322968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (322968) PARSER: LINE: [echo:busy: processing]
+I (323330) MARLIN_HMI: UART1 TX: M412 P
+I (324337) MARLIN_HMI: UART1 TX: M412 P
+I (324958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (324958) PARSER: LINE: [echo:busy: processing]
+I (325338) MARLIN_HMI: UART1 TX: M412 P
+I (325962) MARLIN_HMI: UART1 TX: M503
+I (326968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (326968) PARSER: LINE: [echo:busy: processing]
+I (328958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (328958) PARSER: LINE: [echo:busy: processing]
+I (330968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (330968) PARSER: LINE: [echo:busy: processing]
+I (332958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (333157) PARSER: LINE: [echo:busy: processing]
+I (334958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (334958) PARSER: LINE: [echo:busy: processing]
+I (336157) HEALTH: heap_int=88995B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (336968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (336968) PARSER: LINE: [echo:busy: processing]
+I (338958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (338958) PARSER: LINE: [echo:busy: processing]
+I (340968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (340968) PARSER: LINE: [echo:busy: processing]
+I (342958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (342958) PARSER: LINE: [echo:busy: processing]
+I (344968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (344968) PARSER: LINE: [echo:busy: processing]
+I (345418) MARLIN_HMI: UART1 TX: M412 S1 L10
+I (345419) NVS: Commit filament_sensor = OK
+I (345419) MARLIN_HMI: UART1 TX: M412 S1
+I (345420) MARLIN_HMI: UART1 TX: M85 S200
+I (345423) MARLIN_HMI: UART1 TX: M413 S1
+I (345427) MARLIN_HMI: UART1 TX: M155 S2
+W (345904) MARLIN_HMI: Log consumer LVGL lock timeout (4 lines pending)
+I (346958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (346958) PARSER: LINE: [echo:busy: processing]
+I (347095) MARLIN_HMI: UART1 TX: M412 P
+I (347668) MARLIN_HMI: UART1 TX: M503
+I (348968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (348968) PARSER: LINE: [echo:busy: processing]
+I (350958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (350958) PARSER: LINE: [echo:busy: processing]
+I (351254) HEALTH: heap_int=88967B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (352968) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (352968) PARSER: LINE: [echo:busy: processing]
+I (354958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (354958) PARSER: LINE: [echo:busy: processing]
+I (356958) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (356958) PARSER: LINE: [echo:busy: processing]
+I (358957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (358957) PARSER: LINE: [echo:busy: processing]
+I (360967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (360967) PARSER: LINE: [echo:busy: processing]
+I (362957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (362957) PARSER: LINE: [echo:busy: processing]
+I (364967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (364981) PARSER: LINE: [echo:busy: processing]
+I (365133) MARLIN_HMI: UART1 TX: M503
+I (366340) HEALTH: heap_int=88951B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (366961) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (366961) PARSER: LINE: [echo:busy: processing]
+I (368957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (368957) PARSER: LINE: [echo:busy: processing]
+I (370967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (370967) PARSER: LINE: [echo:busy: processing]
+I (372957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (372957) PARSER: LINE: [echo:busy: processing]
+I (373255) MARLIN_HMI: UART1 TX: M503
+I (374967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (374967) PARSER: LINE: [echo:busy: processing]
+I (376957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (376957) PARSER: LINE: [echo:busy: processing]
+I (378967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (378967) PARSER: LINE: [echo:busy: processing]
+I (380957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (381107) PARSER: LINE: [echo:busy: processing]
+I (381340) HEALTH: heap_int=88935B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (382157) MARLIN_HMI: UART1 TX: M412 S1 L10
+I (382158) NVS: Commit filament_sensor = OK
+I (382158) MARLIN_HMI: UART1 TX: M412 S1
+I (382159) MARLIN_HMI: UART1 TX: M85 S200
+I (382162) MARLIN_HMI: UART1 TX: M413 S1
+I (382166) MARLIN_HMI: UART1 TX: M155 S2
+W (382645) MARLIN_HMI: Log consumer LVGL lock timeout (4 lines pending)
+I (382967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (382967) PARSER: LINE: [echo:busy: processing]
+I (383835) MARLIN_HMI: UART1 TX: M412 P
+I (384861) MARLIN_HMI: UART1 TX: M412 P
+I (384957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (384989) PARSER: LINE: [echo:busy: processing]
+I (385077) MARLIN_HMI: UART1 TX: M503
+I (386957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (386957) PARSER: LINE: [echo:busy: processing]
+I (388967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (388967) PARSER: LINE: [echo:busy: processing]
+I (390957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (390957) PARSER: LINE: [echo:busy: processing]
+I (392967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (392967) PARSER: LINE: [echo:busy: processing]
+I (394957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (394957) PARSER: LINE: [echo:busy: processing]
+I (396682) HEALTH: heap_int=88887B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (396967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (396967) PARSER: LINE: [echo:busy: processing]
+I (398957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (398957) PARSER: LINE: [echo:busy: processing]
+I (400967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (400967) PARSER: LINE: [echo:busy: processing]
+I (402957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (402957) PARSER: LINE: [echo:busy: processing]
+I (404967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (404967) PARSER: LINE: [echo:busy: processing]
+I (406957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (406957) PARSER: LINE: [echo:busy: processing]
+I (408967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (408967) PARSER: LINE: [echo:busy: processing]
+I (410596) MARLIN_HMI: UART1 TX: M412 S1 L10
+I (410596) NVS: Commit filament_sensor = OK
+I (410597) MARLIN_HMI: UART1 TX: M412 S1
+I (410598) MARLIN_HMI: UART1 TX: M85 S200
+I (410601) MARLIN_HMI: UART1 TX: M413 S1
+I (410605) MARLIN_HMI: UART1 TX: M155 S2
+I (410957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (411037) PARSER: LINE: [echo:busy: processing]
+I (412037) HEALTH: heap_int=88791B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (412155) MARLIN_HMI: UART1 TX: M412 P
+I (412957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (412957) PARSER: LINE: [echo:busy: processing]
+I (413155) MARLIN_HMI: UART1 TX: M412 P
+I (414164) MARLIN_HMI: UART1 TX: M412 P
+I (414967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (414967) PARSER: LINE: [echo:busy: processing]
+I (415165) MARLIN_HMI: UART1 TX: M412 P
+I (416173) MARLIN_HMI: UART1 TX: M412 P
+I (416957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (416957) PARSER: LINE: [echo:busy: processing]
+I (417175) MARLIN_HMI: UART1 TX: M412 P
+I (418184) MARLIN_HMI: UART1 TX: M412 P
+I (418967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (418967) PARSER: LINE: [echo:busy: processing]
+I (419192) MARLIN_HMI: UART1 TX: M412 P
+I (420098) MARLIN_HMI: UART1 TX: M503
+I (420317) MARLIN_HMI: UART1 TX: M412 P
+W (420567) MARLIN_HMI: Log consumer LVGL lock timeout (1 lines pending)
+I (420957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (420957) PARSER: LINE: [echo:busy: processing]
+I (422967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (422967) PARSER: LINE: [echo:busy: processing]
+I (424957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (424957) PARSER: LINE: [echo:busy: processing]
+I (426967) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (426967) PARSER: LINE: [echo:busy: processing]
+I (427463) HEALTH: heap_int=88731B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (428957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (429086) PARSER: LINE: [echo:busy: processing]
+I (429116) MARLIN_HMI: UART1 TX: M412 S1 L10
+I (429116) NVS: Commit filament_sensor = OK
+I (429117) MARLIN_HMI: UART1 TX: M412 S1
+I (429118) MARLIN_HMI: UART1 TX: M85 S200
+I (429121) MARLIN_HMI: UART1 TX: M413 S1
+I (429125) MARLIN_HMI: UART1 TX: M155 S2
+I (430750) MARLIN_HMI: UART1 TX: M412 P
+I (430956) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (430956) PARSER: LINE: [echo:busy: processing]
+I (431749) MARLIN_HMI: UART1 TX: M412 P
+I (432757) MARLIN_HMI: UART1 TX: M412 P
+I (432966) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (432966) PARSER: LINE: [echo:busy: processing]
+I (433757) MARLIN_HMI: UART1 TX: M412 P
+I (434320) MARLIN_HMI: UART1 TX: M503
+I (434957) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (435022) PARSER: LINE: [echo:busy: processing]
+I (436956) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (436956) PARSER: LINE: [echo:busy: processing]
+I (438966) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (438966) PARSER: LINE: [echo:busy: processing]
+I (440956) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (440956) PARSER: LINE: [echo:busy: processing]
+I (442924) HEALTH: heap_int=88635B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (442966) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (442966) PARSER: LINE: [echo:busy: processing]
+I (444956) MARLIN_HMI: UART1 RX: echo:busy: processing
+I (444956) PARSER: LINE: [echo:busy: processing]
+I (445170) MARLIN_HMI: UART1 RX: //action:notification CRAZY_~1.GCO
+I (445170) PARSER: LINE: [//action:notification CRAZY_~1.GCO]
+I (445206) MARLIN_HMI: UART1 RX: //action:notification 6m 22s
+I (445268) PARSER: LINE: [//action:notification 6m 22s]
+I (445269) MARLIN_HMI: UART1 RX: Done printing file
+I (445367) PARSER: LINE: [Done printing file]
+I (445367) RESUME: pausing_in_progress=0
+I (445367) MARLIN_HMI: UART1 TX: M105
+I (445368) MARLIN_HMI: Marlin reported print ended/inactive
+I (445368) MARLIN_HMI: UART1 TX: M155 S2
+I (445373) MARLIN_HMI: UART1 RX: //action:prompt_end
+I (445576) PARSER: LINE: [//action:prompt_end]
+I (445576) MARLIN_HMI: UART1 RX: //action:prompt_begin Print Done
+I (445676) PARSER: LINE: [//action:prompt_begin Print Done]
+I (445676) MARLIN_HMI: Auto-continuing host prompt: //action:prompt_begin Print Done
+I (445678) MARLIN_HMI: UART1 TX: M876 S0
+I (445678) MARLIN_HMI: UART1 RX: //action:prompt_button Continue
+W (445926) MARLIN_HMI: Log consumer LVGL lock timeout (1 lines pending)
+W (445937) MARLIN_HMI: LVGL lock timeout, dropped: //action:prompt_button Continue
+I (445937) MARLIN_HMI: UART1 RX: //action:prompt_show
+I (446114) PARSER: LINE: [//action:prompt_show]
+I (446125) MARLIN_HMI: UART1 RX: //action:notification BD:10.15mm
+I (446317) PARSER: LINE: [//action:notification BD:10.15mm]
+I (446318) MARLIN_HMI: UART1 RX: //action:notification BD:9.91mm
+I (446478) PARSER: LINE: [//action:notification BD:9.91mm]
+I (446478) MARLIN_HMI: UART1 RX: //action:notification BD:10.15mm
+I (446581) PARSER: LINE: [//action:notification BD:10.15mm]
+I (446581) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (446742) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (446742) SENSOR: Switch=HIGH (present=1)
+I (446742) MARLIN_HMI: UART1 RX: ok
+I (446846) PARSER: LINE: [ok]
+I (446846) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (447006) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (447006) SENSOR: Switch=HIGH (present=1)
+I (447006) MARLIN_HMI: UART1 RX: ok
+I (447066) PARSER: LINE: [ok]
+I (447066) MARLIN_HMI: UART1 RX: ok T:69.83 /70.00 B:49.15 /0.00 C:21.24 /0.00 @:4 B@:0
+I (447199) PARSER: LINE: [ok T:69.83 /70.00 B:49.15 /0.00 C:21.24 /0.00 @:4 B@:0]
+I (447201) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (447202) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (447205) SENSOR: Switch=HIGH (present=1)
+I (447209) MARLIN_HMI: UART1 RX: ok
+I (447361) PARSER: LINE: [ok]
+I (447371) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (447441) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (447441) SENSOR: Switch=HIGH (present=1)
+I (447441) MARLIN_HMI: UART1 RX: ok
+I (447522) PARSER: LINE: [ok]
+I (447522) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (447680) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (447680) SENSOR: Switch=HIGH (present=1)
+I (447680) MARLIN_HMI: UART1 RX: ok
+I (447761) PARSER: LINE: [ok]
+I (447762) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (447918) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (447918) SENSOR: Switch=HIGH (present=1)
+I (447918) MARLIN_HMI: UART1 RX: ok
+I (448001) PARSER: LINE: [ok]
+I (448001) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (448159) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (448159) SENSOR: Switch=HIGH (present=1)
+I (448159) MARLIN_HMI: UART1 RX: ok
+I (448243) PARSER: LINE: [ok]
+I (448243) MARLIN_HMI: UART1 TX: M105
+I (448243) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (448243) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (448402) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (448402) SENSOR: Switch=HIGH (present=1)
+I (448403) MARLIN_HMI: UART1 RX: ok
+I (448488) PARSER: LINE: [ok]
+I (448488) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (448572) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (448573) SENSOR: Switch=HIGH (present=1)
+I (448573) MARLIN_HMI: UART1 RX: ok
+I (448658) PARSER: LINE: [ok]
+I (448659) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (448819) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (448819) SENSOR: Switch=HIGH (present=1)
+I (448819) MARLIN_HMI: UART1 RX: ok
+I (448906) PARSER: LINE: [ok]
+I (448906) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (449066) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (449067) SENSOR: Switch=HIGH (present=1)
+I (449067) MARLIN_HMI: UART1 RX: ok
+I (449154) PARSER: LINE: [ok]
+I (449154) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (449313) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (449313) SENSOR: Switch=HIGH (present=1)
+I (449314) MARLIN_HMI: UART1 RX: ok
+I (449402) PARSER: LINE: [ok]
+I (449402) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (449563) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (449564) SENSOR: Switch=HIGH (present=1)
+I (449564) MARLIN_HMI: UART1 RX: ok
+I (449653) PARSER: LINE: [ok]
+I (449663) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (449813) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (449813) SENSOR: Switch=HIGH (present=1)
+I (449813) MARLIN_HMI: UART1 RX: ok
+I (449904) PARSER: LINE: [ok]
+I (449904) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (450066) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (450067) SENSOR: Switch=HIGH (present=1)
+I (450067) MARLIN_HMI: UART1 RX: ok
+I (450158) PARSER: LINE: [ok]
+I (450158) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (450318) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (450318) SENSOR: Switch=HIGH (present=1)
+I (450319) MARLIN_HMI: UART1 RX: ok
+I (450411) PARSER: LINE: [ok]
+I (450411) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (450573) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (450573) SENSOR: Switch=HIGH (present=1)
+I (450573) MARLIN_HMI: UART1 RX: ok
+I (450666) PARSER: LINE: [ok]
+I (450667) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (450829) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (450829) SENSOR: Switch=HIGH (present=1)
+I (450829) MARLIN_HMI: UART1 RX: ok
+I (450923) PARSER: LINE: [ok]
+I (450923) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (451086) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (451086) SENSOR: Switch=HIGH (present=1)
+I (451086) MARLIN_HMI: UART1 RX: ok
+I (451181) PARSER: LINE: [ok]
+I (451181) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (451344) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (451344) SENSOR: Switch=HIGH (present=1)
+I (451344) MARLIN_HMI: UART1 RX: ok
+I (451440) PARSER: LINE: [ok]
+I (451440) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (451602) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (451602) SENSOR: Switch=HIGH (present=1)
+I (451603) MARLIN_HMI: UART1 RX: ok
+I (451700) PARSER: LINE: [ok]
+I (451700) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (451861) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (451861) SENSOR: Switch=HIGH (present=1)
+I (451861) MARLIN_HMI: UART1 RX: ok
+I (451959) PARSER: LINE: [ok]
+I (451969) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (452123) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (452123) SENSOR: Switch=HIGH (present=1)
+I (452124) MARLIN_HMI: UART1 RX: ok
+I (452222) PARSER: LINE: [ok]
+I (452223) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (452386) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (452386) SENSOR: Switch=HIGH (present=1)
+I (452386) MARLIN_HMI: UART1 RX: ok
+I (452486) PARSER: LINE: [ok]
+I (452486) MARLIN_HMI: UART1 TX: M105
+I (452487) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (452487) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (452651) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (452651) SENSOR: Switch=HIGH (present=1)
+I (452652) MARLIN_HMI: UART1 RX: ok
+I (452753) PARSER: LINE: [ok]
+I (452753) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (452854) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (452854) SENSOR: Switch=HIGH (present=1)
+I (452854) MARLIN_HMI: UART1 RX: ok
+I (452956) PARSER: LINE: [ok]
+I (452957) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (453121) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (453121) SENSOR: Switch=HIGH (present=1)
+I (453121) MARLIN_HMI: UART1 RX: ok
+I (453224) PARSER: LINE: [ok]
+I (453224) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (453389) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (453390) SENSOR: Switch=HIGH (present=1)
+I (453390) MARLIN_HMI: UART1 RX: ok
+I (453448) PARSER: LINE: [ok]
+I (453448) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (453582) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (453582) SENSOR: Switch=HIGH (present=1)
+I (453582) MARLIN_HMI: UART1 RX: ok
+I (453660) PARSER: LINE: [ok]
+I (453661) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (453793) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (453794) SENSOR: Switch=HIGH (present=1)
+I (453794) MARLIN_HMI: UART1 RX: ok
+I (453873) PARSER: LINE: [ok]
+I (453873) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (454026) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (454027) SENSOR: Switch=HIGH (present=1)
+I (454027) MARLIN_HMI: UART1 RX: ok
+I (454107) PARSER: LINE: [ok]
+I (454107) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (454267) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (454267) SENSOR: Switch=HIGH (present=1)
+I (454267) MARLIN_HMI: UART1 RX: ok
+I (454348) PARSER: LINE: [ok]
+I (454359) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (454510) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (454510) SENSOR: Switch=HIGH (present=1)
+I (454510) MARLIN_HMI: UART1 RX: ok
+I (454592) PARSER: LINE: [ok]
+I (454593) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (454752) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (454753) SENSOR: Switch=HIGH (present=1)
+I (454753) MARLIN_HMI: UART1 RX: ok
+I (454836) PARSER: LINE: [ok]
+I (454836) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (454994) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (454995) SENSOR: Switch=HIGH (present=1)
+I (454995) MARLIN_HMI: UART1 RX: ok
+I (455079) PARSER: LINE: [ok]
+I (455079) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (455239) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (455239) SENSOR: Switch=HIGH (present=1)
+I (455240) MARLIN_HMI: UART1 RX: ok
+I (455325) PARSER: LINE: [ok]
+I (455325) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (455485) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (455485) SENSOR: Switch=HIGH (present=1)
+I (455486) MARLIN_HMI: UART1 RX: ok
+I (455572) PARSER: LINE: [ok]
+I (455572) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (455733) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (455733) SENSOR: Switch=HIGH (present=1)
+I (455733) MARLIN_HMI: UART1 RX: ok
+I (455820) PARSER: LINE: [ok]
+I (455820) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (455981) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (455981) SENSOR: Switch=HIGH (present=1)
+I (455981) MARLIN_HMI: UART1 RX: ok
+I (456069) PARSER: LINE: [ok]
+I (456069) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (456231) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (456231) SENSOR: Switch=HIGH (present=1)
+I (456231) MARLIN_HMI: UART1 RX: ok
+I (456320) PARSER: LINE: [ok]
+I (456320) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (456482) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (456482) SENSOR: Switch=HIGH (present=1)
+I (456482) MARLIN_HMI: UART1 RX: ok
+I (456572) PARSER: LINE: [ok]
+I (456582) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (456736) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (456736) SENSOR: Switch=HIGH (present=1)
+I (456736) MARLIN_HMI: UART1 RX: ok
+I (456827) PARSER: LINE: [ok]
+I (456827) MARLIN_HMI: UART1 TX: M105
+I (456827) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (456828) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (456989) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (456989) SENSOR: Switch=HIGH (present=1)
+I (456991) MARLIN_HMI: UART1 RX: ok
+I (457082) PARSER: LINE: [ok]
+I (457083) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (457174) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (457175) SENSOR: Switch=HIGH (present=1)
+I (457175) MARLIN_HMI: UART1 RX: ok
+I (457268) PARSER: LINE: [ok]
+I (457268) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (457430) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (457430) SENSOR: Switch=HIGH (present=1)
+I (457431) MARLIN_HMI: UART1 RX: ok
+I (457525) PARSER: LINE: [ok]
+I (457525) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (457687) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (457687) SENSOR: Switch=HIGH (present=1)
+I (457687) MARLIN_HMI: UART1 RX: ok
+I (457782) PARSER: LINE: [ok]
+I (457782) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (457946) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (457946) SENSOR: Switch=HIGH (present=1)
+I (457946) MARLIN_HMI: UART1 RX: ok
+I (458042) PARSER: LINE: [ok]
+I (458042) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (458204) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (458204) SENSOR: Switch=HIGH (present=1)
+I (458205) MARLIN_HMI: UART1 RX: ok
+I (458301) PARSER: LINE: [ok]
+I (458302) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (458462) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (458462) SENSOR: Switch=HIGH (present=1)
+I (458463) MARLIN_HMI: UART1 RX: ok
+I (458560) PARSER: LINE: [ok]
+I (458561) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (458723) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (458723) SENSOR: Switch=HIGH (present=1)
+I (458724) MARLIN_HMI: UART1 RX: ok
+I (458822) PARSER: LINE: [ok]
+I (458822) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (458987) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (458987) SENSOR: Switch=HIGH (present=1)
+I (458997) MARLIN_HMI: UART1 RX: ok
+I (459087) PARSER: LINE: [ok]
+I (459087) HEALTH: heap_int=88371B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (459087) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (459252) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (459252) SENSOR: Switch=HIGH (present=1)
+I (459252) MARLIN_HMI: UART1 RX: ok
+I (459353) PARSER: LINE: [ok]
+I (459353) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (459516) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (459516) SENSOR: Switch=HIGH (present=1)
+I (459517) MARLIN_HMI: UART1 RX: ok
+I (459618) PARSER: LINE: [ok]
+I (459618) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (459782) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (459782) SENSOR: Switch=HIGH (present=1)
+I (459782) MARLIN_HMI: UART1 RX: ok
+I (459885) PARSER: LINE: [ok]
+I (459885) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (460050) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (460050) SENSOR: Switch=HIGH (present=1)
+I (460050) MARLIN_HMI: UART1 RX: ok
+I (460107) PARSER: LINE: [ok]
+I (460107) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (460239) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (460239) SENSOR: Switch=HIGH (present=1)
+I (460240) MARLIN_HMI: UART1 RX: ok
+I (460317) PARSER: LINE: [ok]
+I (460317) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (460450) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (460450) SENSOR: Switch=HIGH (present=1)
+I (460451) MARLIN_HMI: UART1 RX: ok
+I (460528) PARSER: LINE: [ok]
+I (460529) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (460680) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (460680) SENSOR: Switch=HIGH (present=1)
+I (460681) MARLIN_HMI: UART1 RX: ok
+I (460759) PARSER: LINE: [ok]
+I (460760) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (460918) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (460918) SENSOR: Switch=HIGH (present=1)
+I (460918) MARLIN_HMI: UART1 RX: ok
+I (460998) PARSER: LINE: [ok]
+I (460998) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (461160) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (461160) MARLIN_HMI: UART1 TX: M105
+I (461160) SENSOR: Switch=HIGH (present=1)
+I (461160) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (461161) MARLIN_HMI: UART1 RX: ok
+I (461241) PARSER: LINE: [ok]
+I (461251) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (461400) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (461400) SENSOR: Switch=HIGH (present=1)
+I (461400) MARLIN_HMI: UART1 RX: ok
+I (461481) PARSER: LINE: [ok]
+I (461482) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (461563) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (461564) SENSOR: Switch=HIGH (present=1)
+I (461564) MARLIN_HMI: UART1 RX: ok
+I (461647) PARSER: LINE: [ok]
+I (461647) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (461806) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (461806) SENSOR: Switch=HIGH (present=1)
+I (461806) MARLIN_HMI: UART1 RX: ok
+I (462050) PARSER: LINE: [ok]
+I (462050) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (462050) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (462051) SENSOR: Switch=HIGH (present=1)
+I (462055) MARLIN_HMI: UART1 RX: ok
+I (462140) PARSER: LINE: [ok]
+I (462140) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (462302) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (462302) SENSOR: Switch=HIGH (present=1)
+I (462303) MARLIN_HMI: UART1 RX: ok
+I (462388) PARSER: LINE: [ok]
+I (462389) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (462547) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (462548) SENSOR: Switch=HIGH (present=1)
+I (462548) MARLIN_HMI: UART1 RX: ok
+I (462634) PARSER: LINE: [ok]
+I (462635) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (462795) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (462795) SENSOR: Switch=HIGH (present=1)
+I (462795) MARLIN_HMI: UART1 RX: ok
+I (462883) PARSER: LINE: [ok]
+I (462883) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (463044) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (463044) SENSOR: Switch=HIGH (present=1)
+I (463044) MARLIN_HMI: UART1 RX: ok
+I (463133) PARSER: LINE: [ok]
+I (463133) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (463294) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (463294) SENSOR: Switch=HIGH (present=1)
+I (463294) MARLIN_HMI: UART1 RX: ok
+I (463384) PARSER: LINE: [ok]
+I (463394) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (463547) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (463547) SENSOR: Switch=HIGH (present=1)
+I (463547) MARLIN_HMI: UART1 RX: ok
+I (463638) PARSER: LINE: [ok]
+I (463638) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (463799) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (463799) SENSOR: Switch=HIGH (present=1)
+I (463799) MARLIN_HMI: UART1 RX: ok
+I (463891) PARSER: LINE: [ok]
+I (463891) MARLIN_HMI: UART1 RX: Switch:HIGH Motion:LOW
+I (464052) PARSER: LINE: [Switch:HIGH Motion:LOW]
+I (464052) SENSOR: Switch=HIGH (present=1)
+I (464053) MARLIN_HMI: UART1 RX: ok
+I (464145) PARSER: LINE: [ok]
+I (464145) MARLIN_HMI: UART1 RX: Switch:; Filament settings (Disabled):
+I (464307) PARSER: LINE: [Switch:; Filament settings (Disabled):]
+I (464307) SENSOR: Switch=LOW (present=0)
+I (464307) MARLIN_HMI: UART1 RX: echo:  M200 S0 D1.75
+I (464402) PARSER: LINE: [echo:  M200 S0 D1.75]
+I (464402) MARLIN_HMI: UART1 RX: echo:; Steps per unit:
+I (464566) PARSER: LINE: [echo:; Steps per unit:]
+I (464566) MARLIN_HMI: UART1 RX: echo:  M92 X80.00 Y80.00 Z1512.00 E668.00
+I (464566) PARSER: LINE: [echo:  M92 X80.00 Y80.00 Z1512.00 E668.00]
+I (464572) M503: Found M92 line: echo:  M92 X80.00 Y80.00 Z1512.00 E668.00
+I (464579) M503: Parsed X=80.00 Y=80.00 Z=1512.00 E=668.00
+I (464584) MARLIN_HMI: UART1 RX: echo:; Max feedrates (units/s):
+I (464746) PARSER: LINE: [echo:; Max feedrates (units/s):]
+I (464756) MARLIN_HMI: UART1 RX: echo:  M203 X150.00 Y150.00 Z5.00 E60.00
+I (464756) PARSER: LINE: [echo:  M203 X150.00 Y150.00 Z5.00 E60.00]
+I (464758) MARLIN_HMI: UART1 RX: echo:; Max Acceleration (units/s2):
+I (464919) PARSER: LINE: [echo:; Max Acceleration (units/s2):]
+I (464919) MARLIN_HMI: UART1 RX: echo:  M201 k
+I (464920) PARSER: LINE: [echo:  M201 k]
+I (464922) MARLIN_HMI: UART1 RX: ok
+I (464925) PARSER: LINE: [ok]
+I (464927) MARLIN_HMI: UART1 RX: ok
+I (465089) PARSER: LINE: [ok]
+I (465090) MARLIN_HMI: UART1 RX:  T:69.78 /70.00 B:49.11 /0.00 C:21.23 /0.00 @:3 B@:0
+I (465090) PARSER: LINE: [ T:69.78 /70.00 B:49.11 /0.00 C:21.23 /0.00 @:3 B@:0]
+I (465097) MARLIN_HMI: UART1 RX: //action:notification Click to Resume...
+I (465262) PARSER: LINE: [//action:notification Click to Resume...]
+I (465262) MARLIN_HMI: UART1 RX: //action:prompt_end
+I (465358) PARSER: LINE: [//action:prompt_end]
+I (465358) MARLIN_HMI: UART1 RX: //action:prompt_begin M1 Stop
+I (465455) PARSER: LINE: [//action:prompt_begin M1 Stop]
+I (465455) MARLIN_HMI: UART1 TX: M105
+I (465455) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (465455) MARLIN_HMI: UART1 RX: //action:prompt_button Continue
+I (465622) PARSER: LINE: [//action:prompt_button Continue]
+I (465632) MARLIN_HMI: UART1 RX: //action:prompt_show
+I (465719) PARSER: LINE: [//action:prompt_show]
+I (465720) MARLIN_HMI: UART1 RX:  T:69.68 /70.00 B:49.06 /0.00 C:21.27 /0.00 @:4 B@:0
+I (465917) PARSER: LINE: [ T:69.68 /70.00 B:49.06 /0.00 C:21.27 /0.00 @:4 B@:0]
+I (465918) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (466083) PARSER: LINE: [echo:busy: paused for user]
+I (466083) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (466083) MARLIN_HMI: UART1 TX: M876 S0
+I (466083) MARLIN_HMI: UART1 RX:  T:69.63 /70.00 B:48.97 /0.00 C:21.22 /0.00 @:4 B@:0
+I (466185) PARSER: LINE: [ T:69.63 /70.00 B:48.97 /0.00 C:21.22 /0.00 @:4 B@:0]
+I (466187) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (466344) PARSER: LINE: [echo:busy: paused for user]
+I (466344) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (466344) MARLIN_HMI: UART1 TX: M876 S0
+I (466345) MARLIN_HMI: UART1 RX:  T:69.60 /70.00 B:48.97 /0.00 C:21.19 /0.00 @:4 B@:0
+I (466500) PARSER: LINE: [ T:69.60 /70.00 B:48.97 /0.00 C:21.19 /0.00 @:4 B@:0]
+I (466501) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (466635) PARSER: LINE: [echo:busy: paused for user]
+I (466635) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (466635) MARLIN_HMI: UART1 TX: M876 S0
+I (466645) MARLIN_HMI: UART1 RX:  T:69.56 /70.00 B:48.88 /0.00 C:21.21 /0.00 @:5 B@:0
+I (466793) PARSER: LINE: [ T:69.56 /70.00 B:48.88 /0.00 C:21.21 /0.00 @:5 B@:0]
+I (466795) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (466954) PARSER: LINE: [echo:busy: paused for user]
+I (466954) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (466954) MARLIN_HMI: UART1 TX: M876 S0
+I (466954) MARLIN_HMI: UART1 RX:  T:69.60 /70.00 B:48.86 /0.00 C:21.37 /0.00 @:4 B@:0
+I (467116) PARSER: LINE: [ T:69.60 /70.00 B:48.86 /0.00 C:21.37 /0.00 @:4 B@:0]
+I (467117) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (467277) PARSER: LINE: [echo:busy: paused for user]
+I (467277) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (467277) MARLIN_HMI: UART1 TX: M876 S0
+I (467278) MARLIN_HMI: UART1 RX:  T:69.55 /70.00 B:48.78 /0.00 C:21.37 /0.00 @:5 B@:0
+I (467442) PARSER: LINE: [ T:69.55 /70.00 B:48.78 /0.00 C:21.37 /0.00 @:5 B@:0]
+I (467444) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (467603) PARSER: LINE: [echo:busy: paused for user]
+I (467603) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (467603) MARLIN_HMI: UART1 TX: M876 S0
+I (467613) MARLIN_HMI: UART1 RX:  T:69.57 /70.00 B:48.77 /0.00 C:21.20 /0.00 @:5 B@:0
+I (467770) PARSER: LINE: [ T:69.57 /70.00 B:48.77 /0.00 C:21.20 /0.00 @:5 B@:0]
+I (467772) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (467931) PARSER: LINE: [echo:busy: paused for user]
+I (467931) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (467931) MARLIN_HMI: UART1 TX: M876 S0
+I (467931) MARLIN_HMI: UART1 RX:  T:69.60 /70.00 B:48.65 /0.00 C:21.15 /0.00 @:4 B@:0
+I (468102) PARSER: LINE: [ T:69.60 /70.00 B:48.65 /0.00 C:21.15 /0.00 @:4 B@:0]
+I (468104) MARLIN_HMI: UART1 RX: echo:busy: paused for user
+I (468262) PARSER: LINE: [echo:busy: paused for user]
+I (468262) MARLIN_HMI: Post-print paused for user -> sending M876 S0
+I (468262) MARLIN_HMI: UART1 TX: M876 S0
+I (468263) MARLIN_HMI: UART1 RX:  T:69.60 /70.00 B:48.64 /0.00 C:21.05 /0.00 @:5 B@:0
+I (468437) PARSER: LINE: [ T:69.60 /70.00 B:48.64 /0.00 C:21.05 /0.00 @:5 B@:0]
+I (468438) MARLIN_HMI: UART1 RX: //action:notification 3D Printer Ready.
+I (468597) PARSER: LINE: [//action:notification 3D Printer Ready.]
+I (468597) RESUME: pausing_in_progress=0
+I (468597) MARLIN_HMI: UART1 TX: M105
+I (468598) MARLIN_HMI: UART1 RX: ok
+I (468599) MARLIN_HMI: UART1 TX: M155 S2
+W (468852) MARLIN_HMI: LVGL lock timeout, dropped: ok
+I (468862) MARLIN_HMI: UART1 RX: ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0
+I (468865) PARSER: LINE: [ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0]
+I (468867) MARLIN_HMI: UART1 RX: ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0
+I (469026) PARSER: LINE: [ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0]
+I (469028) MARLIN_HMI: UART1 RX: ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0
+I (469030) PARSER: LINE: [ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0]
+I (469039) MARLIN_HMI: UART1 RX: ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0
+I (469197) PARSER: LINE: [ok T:69.61 /70.00 B:48.61 /0.00 C:21.07 /0.00 @:5 B@:0]
+I (469198) MARLIN_HMI: UART1 RX: ok
+I (469198) PARSER: LINE: [ok]
+I (469199) MARLIN_HMI: UART1 RX: ok
+I (469202) PARSER: LINE: [ok]
+I (469205) MARLIN_HMI: UART1 RX: ok
+I (469365) PARSER: LINE: [ok]
+I (469365) MARLIN_HMI: UART1 RX: ok
+I (469365) PARSER: LINE: [ok]
+I (469366) MARLIN_HMI: UART1 RX: ok
+I (469366) PARSER: LINE: [ok]
+I (469369) MARLIN_HMI: UART1 RX: ok
+I (469372) PARSER: LINE: [ok]
+I (469375) MARLIN_HMI: UART1 RX: ok
+I (469378) PARSER: LINE: [ok]
+I (469411) MARLIN_HMI: UART1 RX:  T:69.66 /70.00 B:48.59 /0.00 C:21.01 /0.00 @:4 B@:0
+I (469411) PARSER: LINE: [ T:69.66 /70.00 B:48.59 /0.00 C:21.01 /0.00 @:4 B@:0]
+I (469415) MARLIN_HMI: UART1 RX: ok
+I (469418) PARSER: LINE: [ok]
+I (469420) MARLIN_HMI: UART1 RX: ok T:69.68 /70.00 B:48.56 /0.00 C:21.00 /0.00 @:4 B@:0
+I (469428) PARSER: LINE: [ok T:69.68 /70.00 B:48.56 /0.00 C:21.00 /0.00 @:4 B@:0]
+I (469436) MARLIN_HMI: UART1 RX: ok
+I (469596) PARSER: LINE: [ok]
+I (469606) MARLIN_HMI: UART1 TX: M105
+I (469607) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (469634) MARLIN_HMI: UART1 RX: ok T:69.66 /70.00 B:48.54 /0.00 C:20.96 /0.00 @:5 B@:0
+I (469698) PARSER: LINE: [ok T:69.66 /70.00 B:48.54 /0.00 C:20.96 /0.00 @:5 B@:0]
+I (470634) MARLIN_HMI: UART1 RX:  T:69.67 /70.00 B:48.52 /0.00 C:21.02 /0.00 @:5 B@:0
+I (470634) PARSER: LINE: [ T:69.67 /70.00 B:48.52 /0.00 C:21.02 /0.00 @:5 B@:0]
+I (472634) MARLIN_HMI: UART1 RX:  T:69.72 /70.00 B:48.52 /0.00 C:20.97 /0.00 @:4 B@:0
+I (472634) PARSER: LINE: [ T:69.72 /70.00 B:48.52 /0.00 C:20.97 /0.00 @:4 B@:0]
+I (473607) MARLIN_HMI: UART1 TX: M105
+I (473635) MARLIN_HMI: UART1 RX: ok T:69.75 /70.00 B:48.46 /0.00 C:20.95 /0.00 @:4 B@:0
+I (473697) PARSER: LINE: [ok T:69.75 /70.00 B:48.46 /0.00 C:20.95 /0.00 @:4 B@:0]
+I (473697) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (474634) MARLIN_HMI: UART1 RX:  T:69.75 /70.00 B:48.42 /0.00 C:21.01 /0.00 @:4 B@:0
+I (474634) PARSER: LINE: [ T:69.75 /70.00 B:48.42 /0.00 C:21.01 /0.00 @:4 B@:0]
+I (474814) HEALTH: heap_int=88655B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (476634) MARLIN_HMI: UART1 RX:  T:69.73 /70.00 B:48.39 /0.00 C:21.13 /0.00 @:5 B@:0
+I (476634) PARSER: LINE: [ T:69.73 /70.00 B:48.39 /0.00 C:21.13 /0.00 @:5 B@:0]
+I (477814) MARLIN_HMI: UART1 TX: M105
+I (477842) MARLIN_HMI: UART1 RX: ok T:69.75 /70.00 B:48.38 /0.00 C:21.26 /0.00 @:5 B@:0
+I (477904) PARSER: LINE: [ok T:69.75 /70.00 B:48.38 /0.00 C:21.26 /0.00 @:5 B@:0]
+I (477904) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (478634) MARLIN_HMI: UART1 RX:  T:69.77 /70.00 B:48.30 /0.00 C:21.23 /0.00 @:5 B@:0
+I (478634) PARSER: LINE: [ T:69.77 /70.00 B:48.30 /0.00 C:21.23 /0.00 @:5 B@:0]
+I (480634) MARLIN_HMI: UART1 RX:  T:69.81 /70.00 B:48.32 /0.00 C:21.23 /0.00 @:4 B@:0
+I (480634) PARSER: LINE: [ T:69.81 /70.00 B:48.32 /0.00 C:21.23 /0.00 @:4 B@:0]
+I (481906) MARLIN_HMI: UART1 TX: M105
+I (481934) MARLIN_HMI: UART1 RX: ok T:69.83 /70.00 B:48.27 /0.00 C:21.26 /0.00 @:4 B@:0
+I (481997) PARSER: LINE: [ok T:69.83 /70.00 B:48.27 /0.00 C:21.26 /0.00 @:4 B@:0]
+I (481997) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (482634) MARLIN_HMI: UART1 RX:  T:69.82 /70.00 B:48.21 /0.00 C:21.21 /0.00 @:5 B@:0
+I (482656) PARSER: LINE: [ T:69.82 /70.00 B:48.21 /0.00 C:21.21 /0.00 @:5 B@:0]
+I (484638) MARLIN_HMI: UART1 RX:  T:69.82 /70.00 B:48.19 /0.00 C:21.15 /0.00 @:5 B@:0
+I (484638) PARSER: LINE: [ T:69.82 /70.00 B:48.19 /0.00 C:21.15 /0.00 @:5 B@:0]
+I (485998) MARLIN_HMI: UART1 TX: M105
+I (486026) MARLIN_HMI: UART1 RX: ok T:69.84 /70.00 B:48.21 /0.00 C:21.13 /0.00 @:5 B@:0
+I (486089) PARSER: LINE: [ok T:69.84 /70.00 B:48.21 /0.00 C:21.13 /0.00 @:5 B@:0]
+I (486089) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (486634) MARLIN_HMI: UART1 RX:  T:69.84 /70.00 B:48.14 /0.00 C:21.16 /0.00 @:5 B@:0
+I (486746) PARSER: LINE: [ T:69.84 /70.00 B:48.14 /0.00 C:21.16 /0.00 @:5 B@:0]
+I (488637) MARLIN_HMI: UART1 RX:  T:69.89 /70.00 B:48.11 /0.00 C:21.30 /0.00 @:4 B@:0
+I (488757) PARSER: LINE: [ T:69.89 /70.00 B:48.11 /0.00 C:21.30 /0.00 @:4 B@:0]
+I (490090) HEALTH: heap_int=88635B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (490090) MARLIN_HMI: UART1 TX: M105
+I (490121) MARLIN_HMI: UART1 RX: ok T:69.91 /70.00 B:48.10 /0.00 C:21.33 /0.00 @:4 B@:0
+I (490184) PARSER: LINE: [ok T:69.91 /70.00 B:48.10 /0.00 C:21.33 /0.00 @:4 B@:0]
+I (490184) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (490635) MARLIN_HMI: UART1 RX:  T:69.89 /70.00 B:48.02 /0.00 C:21.34 /0.00 @:5 B@:0
+I (490673) PARSER: LINE: [ T:69.89 /70.00 B:48.02 /0.00 C:21.34 /0.00 @:5 B@:0]
+I (492634) MARLIN_HMI: UART1 RX:  T:69.89 /70.00 B:47.98 /0.00 C:21.32 /0.00 @:5 B@:0
+I (492697) PARSER: LINE: [ T:69.89 /70.00 B:47.98 /0.00 C:21.32 /0.00 @:5 B@:0]
+I (494185) MARLIN_HMI: UART1 TX: M105
+I (494213) MARLIN_HMI: UART1 RX: ok T:69.91 /70.00 B:47.94 /0.00 C:21.27 /0.00 @:5 B@:0
+I (494276) PARSER: LINE: [ok T:69.91 /70.00 B:47.94 /0.00 C:21.27 /0.00 @:5 B@:0]
+I (494276) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (494638) MARLIN_HMI: UART1 RX:  T:69.91 /70.00 B:47.90 /0.00 C:21.27 /0.00 @:5 B@:0
+I (494766) PARSER: LINE: [ T:69.91 /70.00 B:47.90 /0.00 C:21.27 /0.00 @:5 B@:0]
+I (496634) MARLIN_HMI: UART1 RX:  T:69.94 /70.00 B:47.88 /0.00 C:21.20 /0.00 @:4 B@:0
+I (496782) PARSER: LINE: [ T:69.94 /70.00 B:47.88 /0.00 C:21.20 /0.00 @:4 B@:0]
+I (498278) MARLIN_HMI: UART1 TX: M105
+I (498313) MARLIN_HMI: UART1 RX: ok T:69.91 /70.00 B:47.87 /0.00 C:21.24 /0.00 @:5 B@:0
+I (498370) PARSER: LINE: [ok T:69.91 /70.00 B:47.87 /0.00 C:21.24 /0.00 @:5 B@:0]
+I (498370) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (498641) MARLIN_HMI: UART1 RX:  T:69.93 /70.00 B:47.87 /0.00 C:21.24 /0.00 @:5 B@:0
+I (498693) PARSER: LINE: [ T:69.93 /70.00 B:47.87 /0.00 C:21.24 /0.00 @:5 B@:0]
+I (500633) MARLIN_HMI: UART1 RX:  T:69.95 /70.00 B:47.80 /0.00 C:21.24 /0.00 @:5 B@:0
+I (500633) PARSER: LINE: [ T:69.95 /70.00 B:47.80 /0.00 C:21.24 /0.00 @:5 B@:0]
+I (502371) MARLIN_HMI: UART1 TX: M105
+I (502407) MARLIN_HMI: UART1 RX: ok T:69.95 /70.00 B:47.80 /0.00 C:21.16 /0.00 @:5 B@:0
+I (502463) PARSER: LINE: [ok T:69.95 /70.00 B:47.80 /0.00 C:21.16 /0.00 @:5 B@:0]
+I (502463) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (502634) MARLIN_HMI: UART1 RX:  T:69.95 /70.00 B:47.79 /0.00 C:21.25 /0.00 @:5 B@:0
+I (502786) PARSER: LINE: [ T:69.95 /70.00 B:47.79 /0.00 C:21.25 /0.00 @:5 B@:0]
+I (504633) MARLIN_HMI: UART1 RX:  T:69.94 /70.00 B:47.68 /0.00 C:21.09 /0.00 @:5 B@:0
+I (504633) PARSER: LINE: [ T:69.94 /70.00 B:47.68 /0.00 C:21.09 /0.00 @:5 B@:0]
+I (505464) HEALTH: heap_int=88607B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (506464) MARLIN_HMI: UART1 TX: M105
+I (506497) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:47.69 /0.00 C:21.03 /0.00 @:4 B@:0
+I (506556) PARSER: LINE: [ok T:69.98 /70.00 B:47.69 /0.00 C:21.03 /0.00 @:4 B@:0]
+I (506556) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (506633) MARLIN_HMI: UART1 RX:  T:69.98 /70.00 B:47.68 /0.00 C:21.06 /0.00 @:4 B@:0
+I (506713) PARSER: LINE: [ T:69.98 /70.00 B:47.68 /0.00 C:21.06 /0.00 @:4 B@:0]
+I (508635) MARLIN_HMI: UART1 RX:  T:69.98 /70.00 B:47.61 /0.00 C:20.98 /0.00 @:5 B@:0
+I (508635) PARSER: LINE: [ T:69.98 /70.00 B:47.61 /0.00 C:20.98 /0.00 @:5 B@:0]
+I (510558) MARLIN_HMI: UART1 TX: M105
+I (510589) MARLIN_HMI: UART1 RX: ok T:69.97 /70.00 B:47.61 /0.00 C:20.99 /0.00 @:5 B@:0
+I (510651) PARSER: LINE: [ok T:69.97 /70.00 B:47.61 /0.00 C:20.99 /0.00 @:5 B@:0]
+I (510651) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (510682) MARLIN_HMI: UART1 RX:  T:69.97 /70.00 B:47.61 /0.00 C:20.99 /0.00 @:5 B@:0
+I (510807) PARSER: LINE: [ T:69.97 /70.00 B:47.61 /0.00 C:20.99 /0.00 @:5 B@:0]
+I (512639) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:47.54 /0.00 C:21.09 /0.00 @:4 B@:0
+I (512639) PARSER: LINE: [ T:69.99 /70.00 B:47.54 /0.00 C:21.09 /0.00 @:4 B@:0]
+I (514633) MARLIN_HMI: UART1 RX:  T:69.97 /70.00 B:47.54 /0.00 C:21.07 /0.00 @:5 B@:0
+I (514633) PARSER: LINE: [ T:69.97 /70.00 B:47.54 /0.00 C:21.07 /0.00 @:5 B@:0]
+I (514791) MARLIN_HMI: UART1 TX: M105
+I (514819) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:47.46 /0.00 C:21.13 /0.00 @:5 B@:0
+I (514884) PARSER: LINE: [ok T:69.98 /70.00 B:47.46 /0.00 C:21.13 /0.00 @:5 B@:0]
+I (514884) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (516633) MARLIN_HMI: UART1 RX:  T:69.98 /70.00 B:47.45 /0.00 C:21.09 /0.00 @:5 B@:0
+I (516633) PARSER: LINE: [ T:69.98 /70.00 B:47.45 /0.00 C:21.09 /0.00 @:5 B@:0]
+I (518633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:47.45 /0.00 C:21.16 /0.00 @:5 B@:0
+I (518633) PARSER: LINE: [ T:70.00 /70.00 B:47.45 /0.00 C:21.16 /0.00 @:5 B@:0]
+I (518885) MARLIN_HMI: UART1 TX: M105
+I (518913) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:47.38 /0.00 C:21.07 /0.00 @:5 B@:0
+I (518978) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (518978) PARSER: LINE: [ok T:69.99 /70.00 B:47.38 /0.00 C:21.07 /0.00 @:5 B@:0]
+I (520633) MARLIN_HMI: UART1 RX:  T:69.97 /70.00 B:47.36 /0.00 C:21.15 /0.00 @:5 B@:0
+I (520633) PARSER: LINE: [ T:69.97 /70.00 B:47.36 /0.00 C:21.15 /0.00 @:5 B@:0]
+I (520978) HEALTH: heap_int=88579B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (522633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:47.34 /0.00 C:21.16 /0.00 @:5 B@:0
+I (522672) PARSER: LINE: [ T:70.00 /70.00 B:47.34 /0.00 C:21.16 /0.00 @:5 B@:0]
+I (522978) MARLIN_HMI: UART1 TX: M105
+I (523006) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:47.29 /0.00 C:21.13 /0.00 @:5 B@:0
+I (523071) PARSER: LINE: [ok T:69.99 /70.00 B:47.29 /0.00 C:21.13 /0.00 @:5 B@:0]
+I (523071) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (524633) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:47.27 /0.00 C:21.13 /0.00 @:4 B@:0
+I (524736) PARSER: LINE: [ T:70.01 /70.00 B:47.27 /0.00 C:21.13 /0.00 @:4 B@:0]
+I (526633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:47.25 /0.00 C:21.11 /0.00 @:5 B@:0
+I (526767) PARSER: LINE: [ T:70.00 /70.00 B:47.25 /0.00 C:21.11 /0.00 @:5 B@:0]
+I (527073) MARLIN_HMI: UART1 TX: M105
+I (527101) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:47.25 /0.00 C:21.20 /0.00 @:5 B@:0
+I (527167) PARSER: LINE: [ok T:69.99 /70.00 B:47.25 /0.00 C:21.20 /0.00 @:5 B@:0]
+I (527167) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (528638) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:47.21 /0.00 C:21.19 /0.00 @:5 B@:0
+I (528651) PARSER: LINE: [ T:70.00 /70.00 B:47.21 /0.00 C:21.19 /0.00 @:5 B@:0]
+I (530633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:47.20 /0.00 C:21.22 /0.00 @:5 B@:0
+I (530673) PARSER: LINE: [ T:70.00 /70.00 B:47.20 /0.00 C:21.22 /0.00 @:5 B@:0]
+I (531168) MARLIN_HMI: UART1 TX: M105
+I (531196) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:47.11 /0.00 C:21.19 /0.00 @:5 B@:0
+I (531262) PARSER: LINE: [ok T:70.00 /70.00 B:47.11 /0.00 C:21.19 /0.00 @:5 B@:0]
+I (531262) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (532643) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:47.10 /0.00 C:21.22 /0.00 @:5 B@:0
+I (532761) PARSER: LINE: [ T:70.01 /70.00 B:47.10 /0.00 C:21.22 /0.00 @:5 B@:0]
+I (534633) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:47.09 /0.00 C:21.24 /0.00 @:5 B@:0
+I (534752) PARSER: LINE: [ T:69.99 /70.00 B:47.09 /0.00 C:21.24 /0.00 @:5 B@:0]
+I (535263) MARLIN_HMI: UART1 TX: M105
+I (535294) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:46.96 /0.00 C:21.22 /0.00 @:5 B@:0
+I (535357) PARSER: LINE: [ok T:69.98 /70.00 B:46.96 /0.00 C:21.22 /0.00 @:5 B@:0]
+I (535357) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (536359) HEALTH: heap_int=88551B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (536633) MARLIN_HMI: UART1 RX:  T:69.96 /70.00 B:47.02 /0.00 C:21.27 /0.00 @:5 B@:0
+I (536633) PARSER: LINE: [ T:69.96 /70.00 B:47.02 /0.00 C:21.27 /0.00 @:5 B@:0]
+I (538633) MARLIN_HMI: UART1 RX:  T:69.97 /70.00 B:47.02 /0.00 C:21.32 /0.00 @:5 B@:0
+I (538633) PARSER: LINE: [ T:69.97 /70.00 B:47.02 /0.00 C:21.32 /0.00 @:5 B@:0]
+I (539359) MARLIN_HMI: UART1 TX: M105
+I (539387) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:47.01 /0.00 C:21.30 /0.00 @:5 B@:0
+I (539454) PARSER: LINE: [ok T:69.98 /70.00 B:47.01 /0.00 C:21.30 /0.00 @:5 B@:0]
+I (539454) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (540633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.96 /0.00 C:21.32 /0.00 @:5 B@:0
+I (540633) PARSER: LINE: [ T:70.00 /70.00 B:46.96 /0.00 C:21.32 /0.00 @:5 B@:0]
+I (542633) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.93 /0.00 C:21.37 /0.00 @:5 B@:0
+I (542633) PARSER: LINE: [ T:69.99 /70.00 B:46.93 /0.00 C:21.37 /0.00 @:5 B@:0]
+I (543455) MARLIN_HMI: UART1 TX: M105
+I (543483) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:46.88 /0.00 C:21.37 /0.00 @:5 B@:0
+I (543550) PARSER: LINE: [ok T:70.00 /70.00 B:46.88 /0.00 C:21.37 /0.00 @:5 B@:0]
+I (543550) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (544633) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.89 /0.00 C:21.38 /0.00 @:5 B@:0
+I (544633) PARSER: LINE: [ T:69.99 /70.00 B:46.89 /0.00 C:21.38 /0.00 @:5 B@:0]
+I (546633) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.79 /0.00 C:21.39 /0.00 @:5 B@:0
+I (546633) PARSER: LINE: [ T:69.99 /70.00 B:46.79 /0.00 C:21.39 /0.00 @:5 B@:0]
+I (547551) MARLIN_HMI: UART1 TX: M105
+I (547579) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:46.75 /0.00 C:21.39 /0.00 @:5 B@:0
+I (547646) PARSER: LINE: [ok T:69.99 /70.00 B:46.75 /0.00 C:21.39 /0.00 @:5 B@:0]
+I (547646) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (548638) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.80 /0.00 C:21.47 /0.00 @:5 B@:0
+I (548638) PARSER: LINE: [ T:70.00 /70.00 B:46.80 /0.00 C:21.47 /0.00 @:5 B@:0]
+I (550633) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.69 /0.00 C:21.39 /0.00 @:5 B@:0
+I (550633) PARSER: LINE: [ T:69.99 /70.00 B:46.69 /0.00 C:21.39 /0.00 @:5 B@:0]
+I (551799) HEALTH: heap_int=88527B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (551799) MARLIN_HMI: UART1 TX: M105
+I (551837) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:46.74 /0.00 C:21.48 /0.00 @:5 B@:0
+I (551897) PARSER: LINE: [ok T:69.99 /70.00 B:46.74 /0.00 C:21.48 /0.00 @:5 B@:0]
+I (551897) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (552633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.68 /0.00 C:21.48 /0.00 @:5 B@:0
+I (552633) PARSER: LINE: [ T:70.00 /70.00 B:46.68 /0.00 C:21.48 /0.00 @:5 B@:0]
+I (554633) MARLIN_HMI: UART1 RX:  T:69.98 /70.00 B:46.60 /0.00 C:21.48 /0.00 @:5 B@:0
+I (554633) PARSER: LINE: [ T:69.98 /70.00 B:46.60 /0.00 C:21.48 /0.00 @:5 B@:0]
+I (555899) MARLIN_HMI: UART1 TX: M105
+I (555927) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:46.59 /0.00 C:21.50 /0.00 @:5 B@:0
+I (555995) PARSER: LINE: [ok T:70.00 /70.00 B:46.59 /0.00 C:21.50 /0.00 @:5 B@:0]
+I (555995) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (556633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.57 /0.00 C:21.50 /0.00 @:5 B@:0
+I (556640) PARSER: LINE: [ T:70.00 /70.00 B:46.57 /0.00 C:21.50 /0.00 @:5 B@:0]
+I (558633) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:46.52 /0.00 C:21.49 /0.00 @:5 B@:0
+I (558644) PARSER: LINE: [ T:70.01 /70.00 B:46.52 /0.00 C:21.49 /0.00 @:5 B@:0]
+I (559996) MARLIN_HMI: UART1 TX: M105
+I (560025) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:46.52 /0.00 C:21.51 /0.00 @:5 B@:0
+I (560092) PARSER: LINE: [ok T:70.00 /70.00 B:46.52 /0.00 C:21.51 /0.00 @:5 B@:0]
+I (560092) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (560634) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.44 /0.00 C:21.55 /0.00 @:5 B@:0
+I (560736) PARSER: LINE: [ T:69.99 /70.00 B:46.44 /0.00 C:21.55 /0.00 @:5 B@:0]
+I (562633) MARLIN_HMI: UART1 RX:  T:70.02 /70.00 B:46.43 /0.00 C:21.50 /0.00 @:4 B@:0
+I (562738) PARSER: LINE: [ T:70.02 /70.00 B:46.43 /0.00 C:21.50 /0.00 @:4 B@:0]
+I (564093) MARLIN_HMI: UART1 TX: M105
+I (564121) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:46.49 /0.00 C:21.55 /0.00 @:5 B@:0
+I (564189) PARSER: LINE: [ok T:70.00 /70.00 B:46.49 /0.00 C:21.55 /0.00 @:5 B@:0]
+I (564189) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (564641) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.41 /0.00 C:21.55 /0.00 @:5 B@:0
+I (564672) PARSER: LINE: [ T:70.00 /70.00 B:46.41 /0.00 C:21.55 /0.00 @:5 B@:0]
+I (566633) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.37 /0.00 C:21.54 /0.00 @:5 B@:0
+I (566680) PARSER: LINE: [ T:69.99 /70.00 B:46.37 /0.00 C:21.54 /0.00 @:5 B@:0]
+I (567191) HEALTH: heap_int=88431B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (568191) MARLIN_HMI: UART1 TX: M105
+I (568219) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:46.33 /0.00 C:21.53 /0.00 @:5 B@:0
+I (568288) PARSER: LINE: [ok T:69.99 /70.00 B:46.33 /0.00 C:21.53 /0.00 @:5 B@:0]
+I (568288) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (568633) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.33 /0.00 C:21.60 /0.00 @:5 B@:0
+I (568770) PARSER: LINE: [ T:70.00 /70.00 B:46.33 /0.00 C:21.60 /0.00 @:5 B@:0]
+I (570633) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:46.36 /0.00 C:21.64 /0.00 @:5 B@:0
+I (570784) PARSER: LINE: [ T:70.01 /70.00 B:46.36 /0.00 C:21.64 /0.00 @:5 B@:0]
+I (572289) MARLIN_HMI: UART1 TX: M105
+I (572318) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:46.26 /0.00 C:21.66 /0.00 @:5 B@:0
+I (572386) PARSER: LINE: [ok T:70.00 /70.00 B:46.26 /0.00 C:21.66 /0.00 @:5 B@:0]
+I (572386) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (572633) MARLIN_HMI: UART1 RX:  T:70.02 /70.00 B:46.27 /0.00 C:21.67 /0.00 @:4 B@:0
+I (572706) PARSER: LINE: [ T:70.02 /70.00 B:46.27 /0.00 C:21.67 /0.00 @:4 B@:0]
+I (574632) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.30 /0.00 C:21.71 /0.00 @:5 B@:0
+I (574632) PARSER: LINE: [ T:69.99 /70.00 B:46.30 /0.00 C:21.71 /0.00 @:5 B@:0]
+I (576387) MARLIN_HMI: UART1 TX: M105
+I (576415) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:46.20 /0.00 C:21.71 /0.00 @:5 B@:0
+I (576484) PARSER: LINE: [ok T:69.98 /70.00 B:46.20 /0.00 C:21.71 /0.00 @:5 B@:0]
+I (576484) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (576636) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:46.20 /0.00 C:21.77 /0.00 @:5 B@:0
+I (576640) PARSER: LINE: [ T:70.01 /70.00 B:46.20 /0.00 C:21.77 /0.00 @:5 B@:0]
+I (578632) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:46.21 /0.00 C:21.78 /0.00 @:5 B@:0
+I (578632) PARSER: LINE: [ T:70.01 /70.00 B:46.21 /0.00 C:21.78 /0.00 @:5 B@:0]
+I (580485) MARLIN_HMI: UART1 TX: M105
+I (580513) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:46.13 /0.00 C:21.73 /0.00 @:5 B@:0
+I (580582) PARSER: LINE: [ok T:70.00 /70.00 B:46.13 /0.00 C:21.73 /0.00 @:5 B@:0]
+I (580582) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (580632) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.14 /0.00 C:21.74 /0.00 @:5 B@:0
+I (580739) PARSER: LINE: [ T:70.00 /70.00 B:46.14 /0.00 C:21.74 /0.00 @:5 B@:0]
+I (582584) HEALTH: heap_int=88403B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (582632) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.14 /0.00 C:21.84 /0.00 @:5 B@:0
+I (582632) PARSER: LINE: [ T:70.00 /70.00 B:46.14 /0.00 C:21.84 /0.00 @:5 B@:0]
+I (584584) MARLIN_HMI: UART1 TX: M105
+I (584636) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:46.10 /0.00 C:21.82 /0.00 @:5 B@:0
+I (584682) PARSER: LINE: [ok T:69.99 /70.00 B:46.10 /0.00 C:21.82 /0.00 @:5 B@:0]
+I (584682) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (584683) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.10 /0.00 C:21.82 /0.00 @:5 B@:0
+I (584839) PARSER: LINE: [ T:69.99 /70.00 B:46.10 /0.00 C:21.82 /0.00 @:5 B@:0]
+I (586640) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:46.07 /0.00 C:21.79 /0.00 @:4 B@:0
+I (586640) PARSER: LINE: [ T:70.01 /70.00 B:46.07 /0.00 C:21.79 /0.00 @:4 B@:0]
+I (588636) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:46.09 /0.00 C:21.85 /0.00 @:5 B@:0
+I (588636) PARSER: LINE: [ T:70.00 /70.00 B:46.09 /0.00 C:21.85 /0.00 @:5 B@:0]
+I (588804) MARLIN_HMI: UART1 TX: M105
+I (588832) MARLIN_HMI: UART1 RX: ok T:69.97 /70.00 B:46.00 /0.00 C:21.80 /0.00 @:5 B@:0
+I (588902) PARSER: LINE: [ok T:69.97 /70.00 B:46.00 /0.00 C:21.80 /0.00 @:5 B@:0]
+I (588902) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (590644) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:46.05 /0.00 C:21.91 /0.00 @:5 B@:0
+I (590644) PARSER: LINE: [ T:69.99 /70.00 B:46.05 /0.00 C:21.91 /0.00 @:5 B@:0]
+I (592636) MARLIN_HMI: UART1 RX:  T:70.02 /70.00 B:46.00 /0.00 C:21.84 /0.00 @:4 B@:0
+I (592636) PARSER: LINE: [ T:70.02 /70.00 B:46.00 /0.00 C:21.84 /0.00 @:4 B@:0]
+I (592904) MARLIN_HMI: UART1 TX: M105
+I (592940) MARLIN_HMI: UART1 RX: ok T:70.02 /70.00 B:45.95 /0.00 C:21.87 /0.00 @:4 B@:0
+I (593002) PARSER: LINE: [ok T:70.02 /70.00 B:45.95 /0.00 C:21.87 /0.00 @:4 B@:0]
+I (593002) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (594636) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:45.94 /0.00 C:21.91 /0.00 @:5 B@:0
+I (594677) PARSER: LINE: [ T:70.01 /70.00 B:45.94 /0.00 C:21.91 /0.00 @:5 B@:0]
+I (596636) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:45.88 /0.00 C:21.86 /0.00 @:5 B@:0
+I (596669) PARSER: LINE: [ T:69.99 /70.00 B:45.88 /0.00 C:21.86 /0.00 @:5 B@:0]
+I (597004) MARLIN_HMI: UART1 TX: M105
+I (597032) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:45.86 /0.00 C:21.85 /0.00 @:5 B@:0
+I (597103) PARSER: LINE: [ok T:69.98 /70.00 B:45.86 /0.00 C:21.85 /0.00 @:5 B@:0]
+I (597103) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (598104) HEALTH: heap_int=88375B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (598636) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:45.81 /0.00 C:21.94 /0.00 @:5 B@:0
+I (598771) PARSER: LINE: [ T:70.01 /70.00 B:45.81 /0.00 C:21.94 /0.00 @:5 B@:0]
+I (600636) MARLIN_HMI: UART1 RX:  T:70.03 /70.00 B:45.82 /0.00 C:21.96 /0.00 @:4 B@:0
+I (600766) PARSER: LINE: [ T:70.03 /70.00 B:45.82 /0.00 C:21.96 /0.00 @:4 B@:0]
+I (601104) MARLIN_HMI: UART1 TX: M105
+I (601132) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:45.79 /0.00 C:21.97 /0.00 @:5 B@:0
+I (601203) PARSER: LINE: [ok T:69.98 /70.00 B:45.79 /0.00 C:21.97 /0.00 @:5 B@:0]
+I (601203) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (602645) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:45.77 /0.00 C:21.94 /0.00 @:5 B@:0
+I (602645) PARSER: LINE: [ T:70.01 /70.00 B:45.77 /0.00 C:21.94 /0.00 @:5 B@:0]
+I (604636) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:45.75 /0.00 C:21.97 /0.00 @:5 B@:0
+I (604636) PARSER: LINE: [ T:70.01 /70.00 B:45.75 /0.00 C:21.97 /0.00 @:5 B@:0]
+I (605204) MARLIN_HMI: UART1 TX: M105
+I (605240) MARLIN_HMI: UART1 RX: ok T:70.02 /70.00 B:45.74 /0.00 C:21.94 /0.00 @:4 B@:0
+I (605303) PARSER: LINE: [ok T:70.02 /70.00 B:45.74 /0.00 C:21.94 /0.00 @:4 B@:0]
+I (605303) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (606636) MARLIN_HMI: UART1 RX:  T:70.02 /70.00 B:45.68 /0.00 C:21.98 /0.00 @:4 B@:0
+I (606638) PARSER: LINE: [ T:70.02 /70.00 B:45.68 /0.00 C:21.98 /0.00 @:4 B@:0]
+I (608636) MARLIN_HMI: UART1 RX:  T:69.98 /70.00 B:45.66 /0.00 C:22.02 /0.00 @:5 B@:0
+I (608662) PARSER: LINE: [ T:69.98 /70.00 B:45.66 /0.00 C:22.02 /0.00 @:5 B@:0]
+I (609305) MARLIN_HMI: UART1 TX: M105
+I (609305) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (609333) MARLIN_HMI: UART1 RX: ok T:69.98 /70.00 B:45.61 /0.00 C:22.02 /0.00 @:5 B@:0
+I (609406) PARSER: LINE: [ok T:69.98 /70.00 B:45.61 /0.00 C:22.02 /0.00 @:5 B@:0]
+I (610638) MARLIN_HMI: UART1 RX:  T:69.98 /70.00 B:45.62 /0.00 C:22.05 /0.00 @:5 B@:0
+I (610743) PARSER: LINE: [ T:69.98 /70.00 B:45.62 /0.00 C:22.05 /0.00 @:5 B@:0]
+I (612636) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:45.56 /0.00 C:22.05 /0.00 @:5 B@:0
+I (612734) PARSER: LINE: [ T:69.99 /70.00 B:45.56 /0.00 C:22.05 /0.00 @:5 B@:0]
+I (613306) HEALTH: heap_int=88355B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (613306) MARLIN_HMI: UART1 TX: M105
+I (613337) MARLIN_HMI: UART1 RX: ok T:70.01 /70.00 B:45.52 /0.00 C:22.01 /0.00 @:4 B@:0
+I (613408) PARSER: LINE: [ok T:70.01 /70.00 B:45.52 /0.00 C:22.01 /0.00 @:4 B@:0]
+I (613408) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (614640) MARLIN_HMI: UART1 RX:  T:70.02 /70.00 B:45.53 /0.00 C:22.12 /0.00 @:4 B@:0
+I (614640) PARSER: LINE: [ T:70.02 /70.00 B:45.53 /0.00 C:22.12 /0.00 @:4 B@:0]
+I (616636) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:45.54 /0.00 C:22.16 /0.00 @:5 B@:0
+I (616636) PARSER: LINE: [ T:69.99 /70.00 B:45.54 /0.00 C:22.16 /0.00 @:5 B@:0]
+I (617410) MARLIN_HMI: UART1 TX: M105
+I (617438) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:45.51 /0.00 C:22.13 /0.00 @:5 B@:0
+I (617510) PARSER: LINE: [ok T:69.99 /70.00 B:45.51 /0.00 C:22.13 /0.00 @:5 B@:0]
+I (617510) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (618636) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:45.46 /0.00 C:22.15 /0.00 @:5 B@:0
+I (618636) PARSER: LINE: [ T:69.99 /70.00 B:45.46 /0.00 C:22.15 /0.00 @:5 B@:0]
+I (620636) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:45.45 /0.00 C:22.14 /0.00 @:5 B@:0
+I (620636) PARSER: LINE: [ T:70.00 /70.00 B:45.45 /0.00 C:22.14 /0.00 @:5 B@:0]
+I (621511) MARLIN_HMI: UART1 TX: M105
+I (621540) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:45.43 /0.00 C:22.16 /0.00 @:5 B@:0
+I (621611) PARSER: LINE: [ok T:69.99 /70.00 B:45.43 /0.00 C:22.16 /0.00 @:5 B@:0]
+I (621611) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (622636) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:45.39 /0.00 C:22.18 /0.00 @:5 B@:0
+I (622636) PARSER: LINE: [ T:70.01 /70.00 B:45.39 /0.00 C:22.18 /0.00 @:5 B@:0]
+I (624636) MARLIN_HMI: UART1 RX:  T:70.02 /70.00 B:45.35 /0.00 C:22.12 /0.00 @:4 B@:0
+I (624636) PARSER: LINE: [ T:70.02 /70.00 B:45.35 /0.00 C:22.12 /0.00 @:4 B@:0]
+I (625613) MARLIN_HMI: UART1 TX: M105
+I (625641) MARLIN_HMI: UART1 RX: ok T:70.01 /70.00 B:45.32 /0.00 C:22.14 /0.00 @:5 B@:0
+I (625714) PARSER: LINE: [ok T:70.01 /70.00 B:45.32 /0.00 C:22.14 /0.00 @:5 B@:0]
+I (625714) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (626645) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:45.27 /0.00 C:22.20 /0.00 @:5 B@:0
+I (626645) PARSER: LINE: [ T:70.00 /70.00 B:45.27 /0.00 C:22.20 /0.00 @:5 B@:0]
+I (628636) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:45.28 /0.00 C:22.19 /0.00 @:5 B@:0
+I (628636) PARSER: LINE: [ T:69.99 /70.00 B:45.28 /0.00 C:22.19 /0.00 @:5 B@:0]
+I (628820) HEALTH: heap_int=88327B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (629820) MARLIN_HMI: UART1 TX: M105
+I (629848) MARLIN_HMI: UART1 RX: ok T:70.01 /70.00 B:45.24 /0.00 C:22.17 /0.00 @:5 B@:0
+I (629921) PARSER: LINE: [ok T:70.01 /70.00 B:45.24 /0.00 C:22.17 /0.00 @:5 B@:0]
+I (629921) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (630642) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:45.21 /0.00 C:22.15 /0.00 @:5 B@:0
+I (630642) PARSER: LINE: [ T:70.00 /70.00 B:45.21 /0.00 C:22.15 /0.00 @:5 B@:0]
+I (632636) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:45.21 /0.00 C:22.20 /0.00 @:5 B@:0
+I (632636) PARSER: LINE: [ T:70.00 /70.00 B:45.21 /0.00 C:22.20 /0.00 @:5 B@:0]
+I (633922) MARLIN_HMI: UART1 TX: M105
+I (633960) MARLIN_HMI: UART1 RX: ok T:70.00 /70.00 B:45.20 /0.00 C:22.21 /0.00 @:5 B@:0
+I (634023) PARSER: LINE: [ok T:70.00 /70.00 B:45.20 /0.00 C:22.21 /0.00 @:5 B@:0]
+I (634023) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (634636) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:45.14 /0.00 C:22.20 /0.00 @:5 B@:0
+I (634672) PARSER: LINE: [ T:69.99 /70.00 B:45.14 /0.00 C:22.20 /0.00 @:5 B@:0]
+I (636636) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:45.10 /0.00 C:22.24 /0.00 @:5 B@:0
+I (636699) PARSER: LINE: [ T:70.00 /70.00 B:45.10 /0.00 C:22.24 /0.00 @:5 B@:0]
+I (638024) MARLIN_HMI: UART1 TX: M105
+I (638052) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:45.11 /0.00 C:22.25 /0.00 @:5 B@:0
+I (638082) PARSER: LINE: [ok T:69.99 /70.00 B:45.11 /0.00 C:22.25 /0.00 @:5 B@:0]
+I (638082) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (638636) MARLIN_HMI: UART1 RX:  T:70.01 /70.00 B:45.03 /0.00 C:22.23 /0.00 @:4 B@:0
+I (638694) PARSER: LINE: [ T:70.01 /70.00 B:45.03 /0.00 C:22.23 /0.00 @:4 B@:0]
+I (640646) MARLIN_HMI: UART1 RX:  T:70.00 /70.00 B:45.00 /0.00 C:22.24 /0.00 @:5 B@:0
+I (640709) PARSER: LINE: [ T:70.00 /70.00 B:45.00 /0.00 C:22.24 /0.00 @:5 B@:0]
+I (642083) MARLIN_HMI: UART1 TX: M105
+I (642121) MARLIN_HMI: UART1 RX: ok T:70.01 /70.00 B:45.05 /0.00 C:22.25 /0.00 @:4 B@:0
+I (642160) PARSER: LINE: [ok T:70.01 /70.00 B:45.05 /0.00 C:22.25 /0.00 @:4 B@:0]
+I (642160) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (642641) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:44.98 /0.00 C:22.25 /0.00 @:5 B@:0
+I (642641) PARSER: LINE: [ T:69.99 /70.00 B:44.98 /0.00 C:22.25 /0.00 @:5 B@:0]
+I (644161) HEALTH: heap_int=88911B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (644636) MARLIN_HMI: UART1 RX:  T:69.99 /70.00 B:44.94 /0.00 C:22.28 /0.00 @:5 B@:0
+I (644636) PARSER: LINE: [ T:69.99 /70.00 B:44.94 /0.00 C:22.28 /0.00 @:5 B@:0]
+I (646161) MARLIN_HMI: UART1 TX: M105
+I (646189) MARLIN_HMI: UART1 RX: ok T:69.99 /70.00 B:45.00 /0.00 C:22.23 /0.00 @:5 B@:0
+I (646238) PARSER: LINE: [ok T:69.99 /70.00 B:45.00 /0.00 C:22.23 /0.00 @:5 B@:0]
+I (646238) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (646299) MARLIN_HMI: UART1 RX: Error:!! KILL caused by too much inactive time - current command: M105
+I (646390) PARSER: LINE: [Error:!! KILL caused by too much inactive time - current command: M105]
+I (646390) RESUME: pausing_in_progress=0
+I (646391) MARLIN_HMI: UART1 TX: M105
+I (646395) MARLIN_HMI: UART1 TX: M155 S2
+I (646451) MARLIN_HMI: UART1 RX: //action:notification 3D Printer Ready.
+I (646575) PARSER: LINE: [//action:notification 3D Printer Ready.]
+I (646575) RESUME: pausing_in_progress=0
+I (646575) MARLIN_HMI: UART1 TX: M105
+I (646575) MARLIN_HMI: UART1 RX: //action:notification KILLED. :
+I (646577) MARLIN_HMI: UART1 TX: M155 S2
+I (646732) PARSER: LINE: [//action:notification KILLED. : ]
+I (646732) MARLIN_HMI: UART1 RX: Error:Printer halted. kill() called!
+I (646845) PARSER: LINE: [Error:Printer halted. kill() called!]
+I (646845) RESUME: pausing_in_progress=0
+I (646846) MARLIN_HMI: UART1 TX: M105
+I (646847) MARLIN_HMI: UART1 TX: M155 S2
+I (646875) MARLIN_HMI: UART1 RX: //action:poweroff
+W (647125) MARLIN_HMI: LVGL lock timeout, dropped: //action:poweroff
+I (650455) MARLIN_HMI: UART1 TX: M105
+I (650542) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (654721) MARLIN_HMI: UART1 TX: M105
+I (654808) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (656808) MARLIN_HMI: Watchdog timeout -> polling M105
+I (656808) MARLIN_HMI: UART1 TX: M105
+I (658896) MARLIN_HMI: UART1 TX: M105
+I (658984) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (659984) HEALTH: heap_int=88607B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (662984) MARLIN_HMI: UART1 TX: M105
+I (663072) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (667072) MARLIN_HMI: UART1 TX: M105
+I (667160) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (671161) MARLIN_HMI: UART1 TX: M105
+I (671250) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (675250) HEALTH: heap_int=88587B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (675250) MARLIN_HMI: UART1 TX: M105
+I (675342) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (679525) MARLIN_HMI: UART1 TX: M105
+I (679614) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (683614) MARLIN_HMI: UART1 TX: M105
+I (683703) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (687703) MARLIN_HMI: UART1 TX: M105
+I (687792) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (690793) HEALTH: heap_int=88559B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (691793) MARLIN_HMI: UART1 TX: M105
+I (691883) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (695883) MARLIN_HMI: UART1 TX: M105
+I (695973) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (699973) MARLIN_HMI: UART1 TX: M105
+I (700063) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (704064) MARLIN_HMI: UART1 TX: M105
+I (704155) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (706155) HEALTH: heap_int=88531B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (708155) MARLIN_HMI: UART1 TX: M105
+I (708246) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (712246) MARLIN_HMI: UART1 TX: M105
+I (712337) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (716338) MARLIN_HMI: UART1 TX: M105
+I (716430) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (720430) MARLIN_HMI: UART1 TX: M105
+I (720522) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (721522) HEALTH: heap_int=88503B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (724522) MARLIN_HMI: UART1 TX: M105
+I (724614) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (728614) MARLIN_HMI: UART1 TX: M105
+I (728706) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (732707) MARLIN_HMI: UART1 TX: M105
+I (732800) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (736800) HEALTH: heap_int=88483B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (736800) MARLIN_HMI: UART1 TX: M105
+I (736896) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (740896) MARLIN_HMI: UART1 TX: M105
+I (740989) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (744990) MARLIN_HMI: UART1 TX: M105
+I (745084) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (749084) MARLIN_HMI: UART1 TX: M105
+I (749178) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (752331) HEALTH: heap_int=88455B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (753331) MARLIN_HMI: UART1 TX: M105
+I (753425) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (757425) MARLIN_HMI: UART1 TX: M105
+I (757519) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (761520) MARLIN_HMI: UART1 TX: M105
+I (761615) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (765615) MARLIN_HMI: UART1 TX: M105
+I (765710) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (767710) HEALTH: heap_int=88427B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (769710) MARLIN_HMI: UART1 TX: M105
+I (769805) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (773806) MARLIN_HMI: UART1 TX: M105
+I (773902) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (777902) MARLIN_HMI: UART1 TX: M105
+I (777998) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (781998) MARLIN_HMI: UART1 TX: M105
+I (782094) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (783094) HEALTH: heap_int=88399B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (786094) MARLIN_HMI: UART1 TX: M105
+I (786190) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (790191) MARLIN_HMI: UART1 TX: M105
+I (790288) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (794288) MARLIN_HMI: UART1 TX: M105
+I (794385) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (798385) HEALTH: heap_int=88379B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (798385) MARLIN_HMI: UART1 TX: M105
+I (798485) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (802485) MARLIN_HMI: UART1 TX: M105
+I (802582) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (806583) MARLIN_HMI: UART1 TX: M105
+I (806681) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (810681) MARLIN_HMI: UART1 TX: M105
+I (810779) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (813779) HEALTH: heap_int=88351B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (814779) MARLIN_HMI: UART1 TX: M105
+I (814877) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (818878) MARLIN_HMI: UART1 TX: M105
+I (818977) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (822977) MARLIN_HMI: UART1 TX: M105
+I (823076) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (827076) MARLIN_HMI: UART1 TX: M105
+I (827076) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (829077) HEALTH: heap_int=88323B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (831077) MARLIN_HMI: UART1 TX: M105
+I (831077) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (835078) MARLIN_HMI: UART1 TX: M105
+I (835078) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (839149) MARLIN_HMI: UART1 TX: M105
+I (839249) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (843249) MARLIN_HMI: UART1 TX: M105
+I (843349) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (844350) HEALTH: heap_int=88295B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (847358) MARLIN_HMI: UART1 TX: M105
+I (847459) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (851459) MARLIN_HMI: UART1 TX: M105
+I (851560) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (855714) MARLIN_HMI: UART1 TX: M105
+I (855771) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (859771) HEALTH: heap_int=88887B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (859771) MARLIN_HMI: UART1 TX: M105
+I (859774) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (863779) MARLIN_HMI: UART1 TX: M105
+I (863855) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (867855) MARLIN_HMI: UART1 TX: M105
+I (867931) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (871932) MARLIN_HMI: UART1 TX: M105
+I (872008) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (875009) HEALTH: heap_int=88871B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (876009) MARLIN_HMI: UART1 TX: M105
+I (876086) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (880086) MARLIN_HMI: UART1 TX: M105
+I (880163) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (884163) MARLIN_HMI: UART1 TX: M105
+I (884240) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (888241) MARLIN_HMI: UART1 TX: M105
+I (888319) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (890319) HEALTH: heap_int=88843B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (892319) MARLIN_HMI: UART1 TX: M105
+I (892397) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (896397) MARLIN_HMI: UART1 TX: M105
+I (896475) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (900476) MARLIN_HMI: UART1 TX: M105
+I (900555) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (904555) MARLIN_HMI: UART1 TX: M105
+I (904634) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (905634) HEALTH: heap_int=88815B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (908639) MARLIN_HMI: UART1 TX: M105
+I (908718) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (912718) MARLIN_HMI: UART1 TX: M105
+I (912797) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (916798) MARLIN_HMI: UART1 TX: M105
+I (916877) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (920878) HEALTH: heap_int=88795B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (920878) MARLIN_HMI: UART1 TX: M105
+I (920961) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (924961) MARLIN_HMI: UART1 TX: M105
+I (925041) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (929192) MARLIN_HMI: UART1 TX: M105
+I (929273) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (933273) MARLIN_HMI: UART1 TX: M105
+I (933354) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (936354) HEALTH: heap_int=88767B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (937354) MARLIN_HMI: UART1 TX: M105
+I (937435) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (941435) MARLIN_HMI: UART1 TX: M105
+I (941516) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (945517) MARLIN_HMI: UART1 TX: M105
+I (945599) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (949599) MARLIN_HMI: UART1 TX: M105
+I (949681) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (951681) HEALTH: heap_int=88739B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (953681) MARLIN_HMI: UART1 TX: M105
+I (953763) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (957764) MARLIN_HMI: UART1 TX: M105
+I (957847) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (961847) MARLIN_HMI: UART1 TX: M105
+I (961930) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (965930) MARLIN_HMI: UART1 TX: M105
+I (966013) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (967013) HEALTH: heap_int=88711B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (970013) MARLIN_HMI: UART1 TX: M105
+I (970096) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (974097) MARLIN_HMI: UART1 TX: M105
+I (974181) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (978181) MARLIN_HMI: UART1 TX: M105
+I (978265) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (982265) HEALTH: heap_int=88691B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (982265) MARLIN_HMI: UART1 TX: M105
+I (982268) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (986273) MARLIN_HMI: UART1 TX: M105
+I (986358) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (990358) MARLIN_HMI: UART1 TX: M105
+I (990443) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (994443) MARLIN_HMI: UART1 TX: M105
+I (994528) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (997528) HEALTH: heap_int=88663B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (998528) MARLIN_HMI: UART1 TX: M105
+I (998613) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (1002614) MARLIN_HMI: UART1 TX: M105
+I (1002699) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (1006700) MARLIN_HMI: UART1 TX: M105
+I (1006786) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (1010938) MARLIN_HMI: UART1 TX: M105
+I (1011024) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0
+I (1013175) HEALTH: heap_int=88635B psram=4960508B cur_stack_hwm=812B cmd_q=0 log_q=0 lock_to=0 gcode_drop=0 log_drop=0
+I (1015175) MARLIN_HMI: UART1 TX: M105
+I (1015175) MARLIN_HMI: Targets: nozzle=70 bed=0 heating=0

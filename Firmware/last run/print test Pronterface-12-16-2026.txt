@@ -1,0 +1,104 @@
+Disconnected.
+Connecting...
+Connection error: Could not connect to serial port 'COM4'
+Connecting...
+//action:notification 3D Printer Ready.
+echo:SD card ok
+echo:V91 stored settings retrieved (972 bytes; crc 19946)
+//action:notification Stored settings retrieved
+//action:prompt_end
+Testing X connection... OK
+Testing Y connection... OK
+Testing Z connection... OK
+Testing Z2 connection... OK
+Testing Z3 connection... OK
+Testing E connection... OK
+BD Sensor Zero Offset:0.00
+//action:notification BD:10.15mm
+echo:SD card ok
+Printer is now online.
+SENDING:M412
+echo:Filament runout ON ; Distance 25.00mm ; Motion distance 10.00mm ; Host handling OFF
+SENDING:M412 P
+Switch:HIGH Motion:LOW
+SENDING:M412 P
+Switch:HIGH Motion:LOW
+SENDING:M412 P
+Switch:HIGH Motion:LOW
+SENDING:M412 P
+Switch:HIGH Motion:LOW
+//action:notification E1 Heating...
+//action:notification Bed Heating...
+//action:notification 3D Printer Ready.
+SENDING:M412 P
+Switch:LOW Motion:LOW
+SENDING:M412 P
+Switch:HIGH Motion:LOW
+SENDING:M412 P
+Switch:HIGH Motion:LOW
+echo:Now fresh file: Test_cube_20x20x4mm_6m4s.gcode
+File opened: Test_cube_20x20x4mm_6m4s.gcode Size: 316566
+File selected
+//action:notification Test_cube_20x20x4mm_6m4s.gcode
+//action:resume
+//action:prompt_end
+//action:prompt_begin Resuming SD
+//action:prompt_button Dismiss
+//action:prompt_show
+//action:notification CRAZY_~1.GCO
+//action:notification Bed Cooling...
+//action:notification E1 Heating...
+//action:notification CRAZY_~1.GCO
+//action:notification BD:3.90mm
+
+//action:notification BD:0.51mm
+//action:notification BD:0.50mm
+//action:notification Bed Heating...
+//action:notification CRAZY_~1.GCO
+//action:notification CRAZY_~1.GCO         ACUAL file printed was    Test_cube_20x20x4mm_6m4s.gcode  
+echo:Unknown command: "5"
+echo:Unknown command: ""
+//action:notification Bed Cooling...
+//action:notification CRAZY_~1.GCO
+//action:notification Wait for cool down!
+//action:notification CRAZY_~1.GCO
+//action:notification E1 Cooling...
+//action:notification CRAZY_~1.GCO
+//action:notification 6m 22s
+Done printing file
+//action:prompt_end
+//action:prompt_begin Print Done
+//action:prompt_button Continue
+//action:prompt_show
+//action:notification BD:10.15mm
+//action:notification BD:9.91mm
+//action:notification BD:10.15mm
+//action:notification Click to Resume...
+//action:prompt_end
+//action:prompt_begin M1 Stop
+//action:prompt_button Continue
+//action:prompt_show
+echo:busy: paused for user
+echo:busy: paused for user
+echo:busy: paused for user
+echo:busy: paused for user
+echo:busy: paused for user
+echo:busy: paused for user
+echo:busy: paused for user
+echo:busy: paused for user
+//action:notification 3D Printer Ready.
+Error:!! KILL caused by too much inactive time - current command: M105
+Error:!! KILL caused by too much inactive time - current command: M105
+
+//action:notification 3D Printer Ready.
+//action:notification KILLED. :
+Error:Printer halted. kill() called!
+Error:Printer halted. kill() called!
+
+//action:poweroff
+Can't read from printer (disconnected?) Unable to read from serial port 'COM4'
+Can't write to printer (disconnected?)Unable to write to serial port '{self.port}'
+Can't write to printer (disconnected?)Unable to write to serial port '{self.port}'
+Can't write to printer (disconnected?)Unable to write to serial port '{self.port}'
+Can't write to printer (disconnected?)Unable to write to serial port '{self.port}'
+Disconnecting after 4 failed writes.
