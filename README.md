@@ -1,9 +1,9 @@
-FIRST: I am not a programmer! I am a copy-cat, do what I read and am told to do.
-BUT what a world, with help from AI search and them spitting out code faster than you can read it—and most of the time it even compiles.
+FIRST: I am not a programmer! I am a sorta copy-cat, Copy & and Paste and try etc..
+BUT what a worlds, diffrence with the help from AI search and them spitting out code faster than you can read it.and most of the time it even compiles.
 
 THIS is not a tutor of how to get EEZ Studio or ESP-IDF rolling, but any requests and questions I will gladly answer.
 
----
+---  Only few controllers have the bells and whistlse for so many settings
 
 # CrowPanel Advance 7-inch ESP32-S3 LVGL Marlin HMI
 
@@ -37,6 +37,8 @@ Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advanc
 - Elecrow CrowPanel Advance 7-inch (ESP32-S3, 8 MB PSRAM, GT911 touch, BM8563 RTC, STC8H1K28 I2C extender/buzzer)
 - External buzzer option (e.g., SFM-27 wired to IO8 + GND)
 - Marlin firmware (tested with `bugfix-2.1.x`)
+- BTT Octopus 1.1
+- TMC5160 Drivers
 
 ## Build
 
