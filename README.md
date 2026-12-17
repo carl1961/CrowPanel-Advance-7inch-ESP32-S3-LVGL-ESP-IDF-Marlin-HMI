@@ -65,6 +65,20 @@ Previously, incoming `T:` and `B:` telemetry lines in `main.cpp` set the LVGL ar
 
 
 *******************************************************************************************************************
+
+12-17-2026
+- **Progress**
+- grok fixes for placeholder update 
+
+"TMC driver screens: live M906/M569 parsing + Refresh button
+
+- Parser handles both M503 style and direct 'driver current:' / 'driver mode:' reports
+- Refresh button on driver screens sends M906 + M569
+
+https://grok.com/share/bGVnYWN5LWNvcHk_91eb398f-be21-4b33-bb35-98ffd381f54b
+
+
+
 12-7-2026
 - **Progress**
 - Added [HEALTH] readings py Scripts in root folder  

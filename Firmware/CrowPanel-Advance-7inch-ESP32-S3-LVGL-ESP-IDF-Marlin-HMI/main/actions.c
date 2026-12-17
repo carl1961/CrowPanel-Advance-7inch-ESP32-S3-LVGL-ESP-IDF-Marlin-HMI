@@ -1033,6 +1033,7 @@ void action_on_cancel_calibration(lv_event_t *e)
 void action_show_gcode_popup(lv_event_t *e)
 {
     (void)e;
+    if (!objects.gcode_popup) return;
     lv_obj_clear_flag(objects.gcode_popup, LV_OBJ_FLAG_HIDDEN);
 }
 
@@ -3732,3 +3733,26 @@ void action_settings_screen_unloaded(lv_event_t *e)
         sensor_poll_timer = NULL;
     }
 }
+
+void action_refresh_all_button_z_stepper_driver_screen(lv_event_t *e)
+ {    
+    (void)e;
+    // Request the values Marlin can actually report
+    send_gcode("M906");
+    send_gcode("M569");
+    // Optional – only useful if the firmware has the features compiled in
+    //send_gcode("M913");
+    //send_gcode("M914");
+}
+
+void action_refresh_all_button_stepper_driver_screen(lv_event_t *e)
+{
+    (void)e;
+    // Request the values Marlin can actually report
+    send_gcode("M906");
+    send_gcode("M569");
+    // Optional – only useful if the firmware has the features compiled in
+    //send_gcode("M913");
+    //send_gcode("M914");
+}
+
