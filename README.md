@@ -7,7 +7,7 @@ THIS is not a tutor of how to get EEZ Studio or ESP-IDF rolling, but any request
 <img width="1184" height="664" alt="image" src="https://github.com/user-attachments/assets/f8cb02b6-7727-465d-8b3f-aa3f44256d59" />  
 
 ## Demo Video
-
+# CrowPanel Advance 7-inch ESP32-S3 LVGL Marlin HMI
 https://youtu.be/C4EraV1g3FE
 
 
@@ -15,7 +15,7 @@ https://youtu.be/C4EraV1g3FE
 
 ---  Only few controllers have the bells and whistlse for so many settings
 
-# CrowPanel Advance 7-inch ESP32-S3 LVGL Marlin HMI
+
 
 Touchscreen controller for Marlin 3D printers using the Elecrow CrowPanel Advance 7-inch (ESP32-S3).
 
