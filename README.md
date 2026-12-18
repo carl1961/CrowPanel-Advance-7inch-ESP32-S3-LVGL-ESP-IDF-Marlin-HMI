@@ -5,9 +5,7 @@ THIS is not a tutor of how to get EEZ Studio or ESP-IDF rolling, but any request
 
 ## Demo Video
 <img width="1184" height="664" alt="image" src="https://github.com/user-attachments/assets/f8cb02b6-7727-465d-8b3f-aa3f44256d59" />  
-## Demo Video
-
-[![CrowPanel Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/0.jpg)]([https://www.youtube.com/watch?v=C4EraV1g3FE](https://youtu.be/C4EraV1g3FE))
+(https://youtu.be/C4EraV1g3FE))
 
 
 
