@@ -685,7 +685,11 @@ static void log_consumer_task(void *arg)
             for (int i = 0; i < count; i++) {
                 const char *msg = batch[i].line;
 
-                if (msg[0] == '\0' || strstr(msg, "BD:") != NULL) {
+                if (msg[0] == '\0' ||
+					strstr(msg, "BD:") != NULL ||
+					strstr(msg, "M105") != NULL ||
+					strncmp(msg, "ok T:", 5) == 0 ||
+					strncmp(msg, "T:", 2) == 0) {
                     continue;
                 }
 
@@ -1733,7 +1737,7 @@ void parse_marlin_line(const char *line)
             s_g34_running = false;
             // Show the actual line Marlin sent
             jog_screen_set_status(line);
-            ui_show_save_eeprom_prompt("Z Auto-Align complete");
+            //ui_show_save_eeprom_prompt("Z Auto-Align complete"); // removed – G34 does not need M500
         } else if (strstr(line, "Z") != NULL && strstr(line, ".") != NULL) {
             jog_screen_set_status(line);
         }

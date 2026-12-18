@@ -395,6 +395,20 @@ void settings_screen_sync_toggles(void)
         }
     }
 
+    // Auto-Power-Off-On
+    if (objects.auto_power_off_toggle_settings_screen) {
+        bool on = nvs_load_bool("auto_power_off", true);
+        if (on) {
+            lv_obj_add_state(objects.auto_power_off_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M85 S200");
+        } else {
+            lv_obj_clear_state(objects.auto_power_off_toggle_settings_screen, LV_STATE_CHECKED);
+            send_gcode("M85 S0");
+        }
+    }
+
+
+
     // Power-loss recovery
     if (objects.power_recovery_toggle_settings_screen) {
         bool on = nvs_load_bool("power_recovery", true);
@@ -1019,6 +1033,7 @@ void action_on_cancel_calibration(lv_event_t *e)
 void action_show_gcode_popup(lv_event_t *e)
 {
     (void)e;
+    if (!objects.gcode_popup) return;
     lv_obj_clear_flag(objects.gcode_popup, LV_OBJ_FLAG_HIDDEN);
 }
 
@@ -1146,17 +1161,7 @@ void action_clear_log(lv_event_t *e)
 }
 
 extern void hmi_sort_and_refresh_files(int mode);
-extern void hmi_file_browser_go_back(void);
 extern void hmi_file_browser_reset_root(void);
-
-void action_go_back_folder(lv_event_t *e)
-{
-    (void)e;
-    if (ui_is_print_active()) {
-        return;
-    }
-    hmi_file_browser_go_back();
-}
 
 static int sort_mode = 0;
 
@@ -2830,6 +2835,15 @@ void action_motion_sensor_toggle_settings_screen(lv_event_t *e)
     send_gcode("M500");
 }
 
+void action_auto_power_off_toggle_settings_screen(lv_event_t *e)
+{
+    lv_obj_t *sw = lv_event_get_target(e);
+    bool on = lv_obj_has_state(sw, LV_STATE_CHECKED);
+    nvs_save_bool("auto_power_off", on);
+    send_gcode(on ? "M85 S200" : "M85 S0");
+    send_gcode("M500");
+}
+
 void action_power_recovery_toggle_settings_screen(lv_event_t *e)
 {
     lv_obj_t *sw = lv_event_get_target(e);
@@ -2838,6 +2852,7 @@ void action_power_recovery_toggle_settings_screen(lv_event_t *e)
     send_gcode(on ? "M413 S1" : "M413 S0");
     send_gcode("M500");
 }
+
 
 void action_filament_sensor_toggle_settings_screen(lv_event_t *e)
 {
@@ -3330,12 +3345,6 @@ void action_home_offset_button_settings_screen(lv_event_t *e)
     show_home_offset_popup();
 }
 
-void action_disable_stepper_button_settings_screen(lv_event_t *e)
-{
-    (void)e;
-    send_gcode("M18");          // or "M84" — both disable all steppers
-    ui_report_marlin_status("Steppers disabled");
-}
 
 void action_display_brightness_slider_settings_screen(lv_event_t *e)
 {
@@ -3724,3 +3733,26 @@ void action_settings_screen_unloaded(lv_event_t *e)
         sensor_poll_timer = NULL;
     }
 }
+
+void action_refresh_all_button_z_stepper_driver_screen(lv_event_t *e)
+ {    
+    (void)e;
+    // Request the values Marlin can actually report
+    send_gcode("M906");
+    send_gcode("M569");
+    // Optional – only useful if the firmware has the features compiled in
+    //send_gcode("M913");
+    //send_gcode("M914");
+}
+
+void action_refresh_all_button_stepper_driver_screen(lv_event_t *e)
+{
+    (void)e;
+    // Request the values Marlin can actually report
+    send_gcode("M906");
+    send_gcode("M569");
+    // Optional – only useful if the firmware has the features compiled in
+    //send_gcode("M913");
+    //send_gcode("M914");
+}
+

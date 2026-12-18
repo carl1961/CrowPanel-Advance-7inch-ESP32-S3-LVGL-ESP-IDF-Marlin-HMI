@@ -589,7 +589,8 @@ void ui_show_save_eeprom_prompt(const char *reason)
         return; // Already open
     }
 
-    lv_obj_t *parent = (objects.jog_screen != NULL) ? objects.jog_screen : lv_scr_act();
+    // Always float on top of whatever screen is active
+    lv_obj_t *parent = lv_layer_top();
     if (parent == NULL) {
         return;
     }

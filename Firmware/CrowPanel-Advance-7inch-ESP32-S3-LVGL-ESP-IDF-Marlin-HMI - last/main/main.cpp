@@ -69,6 +69,8 @@ extern "C" {
     void settings_load_from_nvs(void);
     void send_gcode(const char *command);
     bool ui_is_print_active(void);
+	void action_hide_gcode_popup(lv_event_t *e);
+	
 }
 extern "C" void marlin_set_pausing_in_progress(bool active);
 extern "C" bool marlin_consume_resume_pending(void);
@@ -118,6 +120,7 @@ static float s_nozzle_current = 0.0f;
 static float s_nozzle_target  = 0.0f;
 static float s_bed_current    = 0.0f;
 static float s_bed_target     = 0.0f;
+static float s_chamber_current = 0.0f;
 static bool s_heating_active  = false;
 static uint8_t s_m27_busy_backoff = 0;
 static bool s_boot_usb_synced = false;
@@ -261,6 +264,12 @@ static void set_printing_state(bool active)
     ui_set_file_browser_locked(active);
 }
 
+static void load_main_screen_async(void *param)
+{
+    (void)param;
+    loadScreen(SCREEN_ID_MAIN_SCREEN);
+}
+
 static void finish_or_abort_print_state(void)
 {
     isPrinting = false;
@@ -275,6 +284,14 @@ static void finish_or_abort_print_state(void)
     show_pause_popup(false);
     show_filament_popup(false);
     show_insert_filament_popup(false);
+	// Hide the G-code pad if it was left open
+    action_hide_gcode_popup(NULL);
+    // Kick temperature reports again after print end
+    send_gcode("M105");
+    // Optional: re-arm auto-report in case Marlin dropped it
+    send_gcode("M155 S2");
+    // Always switch on the LVGL task (no lock needed)
+    lv_async_call(load_main_screen_async, NULL);
 }
 
 extern "C" void ui_notify_print_stopped(void)
@@ -1063,7 +1080,16 @@ static void fan_slider_event_cb(lv_event_t *e)
     }
 }
 
-// ========== M503 PARSER – updates Motion / More / Xtra labels ==========
+// ─── Helper to set a switch from a bool ──────────────────────────────────────
+static void set_toggle_state(lv_obj_t *sw, bool on)
+{
+    if (!sw) return;
+    if (on)
+        lv_obj_add_state(sw, LV_STATE_CHECKED);
+    else
+        lv_obj_clear_state(sw, LV_STATE_CHECKED);
+}
+
 static void set_label_if_exists(lv_obj_t *label, const char *fmt, float value)
 {
     if (label == NULL) {
@@ -1085,7 +1111,6 @@ void parse_m503_line(const char *line)
     if (strstr(line, "M92 ")) {
         ESP_LOGI("M503", "Found M92 line: %s", line);
         float x, y, z, e;
-        // Find the M92 part and parse from there
         const char *m92 = strstr(line, "M92");
 
         if (m92 && sscanf(m92, "M92 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
@@ -1098,13 +1123,11 @@ void parse_m503_line(const char *line)
             ESP_LOGW("M503", "M92 sscanf failed");
         }
     }
-
     // Max Acceleration  →  M201
     else if (strstr(line, "M201 ")) {
         float x, y, z, e;
-
         if (sscanf(line, "M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4 ||
-        sscanf(line, "echo:  M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
+            sscanf(line, "echo:  M201 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
             set_label_if_exists(objects.x_max_acceleration_label_motion_screen, "%.0f", x);
             set_label_if_exists(objects.y_max_acceleration_label_motion_screen, "%.0f", y);
             set_label_if_exists(objects.z_max_acceleration_label_motion_screen, "%.0f", z);
@@ -1114,9 +1137,8 @@ void parse_m503_line(const char *line)
     // Max Feedrate  →  M203
     else if (strstr(line, "M203 ")) {
         float x, y, z, e;
-
         if (sscanf(line, "M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4 ||
-        sscanf(line, "echo:  M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
+            sscanf(line, "echo:  M203 X%f Y%f Z%f E%f", &x, &y, &z, &e) == 4) {
             set_label_if_exists(objects.x_max_feed_rate_label_motion_screen, "%.2f", x);
             set_label_if_exists(objects.y_max_feed_rate_label_motion_screen, "%.2f", y);
             set_label_if_exists(objects.z_max_feed_rate_label_motion_screen, "%.2f", z);
@@ -1127,7 +1149,6 @@ void parse_m503_line(const char *line)
     else if (strstr(line, "M205 ")) {
         float junc = 0.0f;
         const char *jpos = strstr(line, "J");
-
         if (jpos) {
             sscanf(jpos, "J%f", &junc);
             set_label_if_exists(objects.junction_deviation_label_motion_screen, "%.3f", junc);
@@ -1136,9 +1157,8 @@ void parse_m503_line(const char *line)
     // Acceleration  →  M204
     else if (strstr(line, "M204 ")) {
         float p, r, t;
-
         if (sscanf(line, "M204 P%f R%f T%f", &p, &r, &t) == 3 ||
-        sscanf(line, "echo:  M204 P%f R%f T%f", &p, &r, &t) == 3) {
+            sscanf(line, "echo:  M204 P%f R%f T%f", &p, &r, &t) == 3) {
             set_label_if_exists(objects.print_acceleration_label_more_settings_screen, "%.0f", p);
             set_label_if_exists(objects.e_retraction_acceleration_label_more_settings_screen, "%.0f", r);
             set_label_if_exists(objects.travel_acceleration_label_more_settings_screen, "%.0f", t);
@@ -1147,9 +1167,8 @@ void parse_m503_line(const char *line)
     // Firmware Retract  →  M207
     else if (strstr(line, "M207 ")) {
         float s, f, w, z;
-
         if (sscanf(line, "M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4 ||
-        sscanf(line, "echo:  M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4) {
+            sscanf(line, "echo:  M207 S%f F%f W%f Z%f", &s, &f, &w, &z) == 4) {
             set_label_if_exists(objects.retract_length_label_more_settings_screen, "%.2f", s);
             set_label_if_exists(objects.retract_feed_rate_label_more_settings_screen, "%.0f", f);
             set_label_if_exists(objects.retract_swap_length_label_more_settings_screen, "%.2f", w);
@@ -1159,9 +1178,8 @@ void parse_m503_line(const char *line)
     // Firmware Recover  →  M208
     else if (strstr(line, "M208 ")) {
         float s, f, w;
-
         if (sscanf(line, "M208 S%f F%f W%f", &s, &f, &w) == 3 ||
-        sscanf(line, "echo:  M208 S%f F%f W%f", &s, &f, &w) == 3) {
+            sscanf(line, "echo:  M208 S%f F%f W%f", &s, &f, &w) == 3) {
             set_label_if_exists(objects.xtra_length_label_more_settings_screen, "%.2f", s);
             set_label_if_exists(objects.recovery_feedrate_label_more_settings_screen, "%.0f", f);
             set_label_if_exists(objects.xtra_swap_length_label_more_settings_screen, "%.2f", w);
@@ -1170,9 +1188,8 @@ void parse_m503_line(const char *line)
     // Hotend PID  →  M301
     else if (strstr(line, "M301 ")) {
         float p, i, d;
-
         if (sscanf(line, "M301 P%f I%f D%f", &p, &i, &d) == 3 ||
-        sscanf(line, "echo:  M301 P%f I%f D%f", &p, &i, &d) == 3) {
+            sscanf(line, "echo:  M301 P%f I%f D%f", &p, &i, &d) == 3) {
             set_label_if_exists(objects.hotend_kp_label_xtra_settings_screen, "%.2f", p);
             set_label_if_exists(objects.hotend_ki_label_xtra_settings_screen, "%.2f", i);
             set_label_if_exists(objects.hotend_kd_label_xtra_settings_screen, "%.2f", d);
@@ -1181,9 +1198,8 @@ void parse_m503_line(const char *line)
     // Bed PID  →  M304
     else if (strstr(line, "M304 ")) {
         float p, i, d;
-
         if (sscanf(line, "M304 P%f I%f D%f", &p, &i, &d) == 3 ||
-        sscanf(line, "echo:  M304 P%f I%f D%f", &p, &i, &d) == 3) {
+            sscanf(line, "echo:  M304 P%f I%f D%f", &p, &i, &d) == 3) {
             set_label_if_exists(objects.bed_kp_label_xtra_settings_screen, "%.2f", p);
             set_label_if_exists(objects.bed_ki_label_xtra_settings_screen, "%.2f", i);
             set_label_if_exists(objects.bed_kd_label_xtra_settings_screen, "%.2f", d);
@@ -1192,22 +1208,18 @@ void parse_m503_line(const char *line)
     // Probe Offset  →  M851
     else if (strstr(line, "M851 ")) {
         float x, y, z;
-
         if (sscanf(line, "M851 X%f Y%f Z%f", &x, &y, &z) == 3 ||
-        sscanf(line, "echo:  M851 X%f Y%f Z%f", &x, &y, &z) == 3) {
+            sscanf(line, "echo:  M851 X%f Y%f Z%f", &x, &y, &z) == 3) {
             set_label_if_exists(objects.x_probe_offset_label_xtra_settings_screen, "%.2f", x);
             set_label_if_exists(objects.y_probe_offset_label_xtra_settings_screen, "%.2f", y);
             set_label_if_exists(objects.z_probe_offset_label_xtra_settings_screen, "%.2f", z);
         }
     }
-
     // Z Fade Height  →  M420 ... Zxx
     else if (strstr(line, "M420 ")) {
         const char *zpos = strstr(line, "Z");
-
         if (zpos) {
             float z;
-
             if (sscanf(zpos, "Z%f", &z) == 1) {
                 s_fade_height = z;
                 ESP_LOGI("M503", "Fade height = %.2f", z);
@@ -1217,128 +1229,219 @@ void parse_m503_line(const char *line)
     // Home Offset  →  M206
     else if (strstr(line, "M206 ")) {
         float x, y, z;
-
         if (sscanf(line, "M206 X%f Y%f Z%f", &x, &y, &z) == 3 ||
-        sscanf(line, "echo:  M206 X%f Y%f Z%f", &x, &y, &z) == 3) {
+            sscanf(line, "echo:  M206 X%f Y%f Z%f", &x, &y, &z) == 3) {
             s_home_x = x;
             s_home_y = y;
             s_home_z = z;
             ESP_LOGI("M503", "Home offset X=%.2f Y=%.2f Z=%.2f", x, y, z);
         }
     }
-    // Stepper current  →  M906
-    else if (strstr(line, "M906 ")) {
-        int x = 0, y = 0, z = 0;
+	
+// Stepper current → M906  (handles both M503 style and direct report)
+else if (strstr(line, "M906 ") || strstr(line, "driver current:")) {
+    int val = 0;
+    const char *p;
 
-        if (sscanf(line, "M906 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
-        sscanf(line, "echo:  M906 X%d Y%d Z%d", &x, &y, &z) >= 1) {
-            if (objects.x_rms_current) {
-                lv_label_set_text_fmt(objects.x_rms_current, "%d", x);
-            }
-
-            if (objects.y_rms_current) {
-                lv_label_set_text_fmt(objects.y_rms_current, "%d", y);
-            }
-
-            if (objects.z1_rms_current_label) {
-                lv_label_set_text_fmt(objects.z1_rms_current_label, "%d", z);
-            }
-
-            // also set the sliders
-            if (objects.x_rms_current_slider) {
-                lv_slider_set_value(objects.x_rms_current_slider, x, LV_ANIM_OFF);
-            }
-
-            if (objects.y_rms_current_slider) {
-                lv_slider_set_value(objects.y_rms_current_slider, y, LV_ANIM_OFF);
-            }
+    // M503 style: "echo:  M906 X1305 Y1240 Z1232"
+    if (strstr(line, "M906 ")) {
+        if ((p = strstr(line, "X")) && sscanf(p, "X%d", &val) == 1) {
+            if (objects.x_rms_current)        lv_label_set_text_fmt(objects.x_rms_current, "%d", val);
+            if (objects.x_rms_current_slider) lv_slider_set_value(objects.x_rms_current_slider, val, LV_ANIM_OFF);
         }
-
-        // E0 current (T0)
-        if (strstr(line, "T0") || strstr(line, "E")) {
-            int ecur = 0;
-
-            if (sscanf(line, "M906 T0 E%d", &ecur) == 1 ||
-            sscanf(line, "echo:  M906 T0 E%d", &ecur) == 1) {
-                if (objects.e0_rms_current) {
-                    lv_label_set_text_fmt(objects.e0_rms_current, "%d", ecur);
-                }
-
-                if (objects.e0_rms_current_slider) {
-                    lv_slider_set_value(objects.e0_rms_current_slider, ecur, LV_ANIM_OFF);
-                }
-            }
+        if ((p = strstr(line, "Y")) && sscanf(p, "Y%d", &val) == 1) {
+            if (objects.y_rms_current)        lv_label_set_text_fmt(objects.y_rms_current, "%d", val);
+            if (objects.y_rms_current_slider) lv_slider_set_value(objects.y_rms_current_slider, val, LV_ANIM_OFF);
+        }
+        if ((p = strstr(line, "Z")) && !strstr(line, "I1") && !strstr(line, "I2") && sscanf(p, "Z%d", &val) == 1) {
+            if (objects.z1_rms_current_label) lv_label_set_text_fmt(objects.z1_rms_current_label, "%d", val);
+        }
+        if (strstr(line, "I1") && ((p = strstr(line, "Z")) && sscanf(p, "Z%d", &val) == 1)) {
+            if (objects.z2_rms_current_label) lv_label_set_text_fmt(objects.z2_rms_current_label, "%d", val);
+        }
+        if (strstr(line, "I2") && ((p = strstr(line, "Z")) && sscanf(p, "Z%d", &val) == 1)) {
+            if (objects.z3_rms_current_label) lv_label_set_text_fmt(objects.z3_rms_current_label, "%d", val);
+        }
+        if ((p = strstr(line, "E")) && sscanf(p, "E%d", &val) == 1) {
+            if (objects.e0_rms_current)        lv_label_set_text_fmt(objects.e0_rms_current, "%d", val);
+            if (objects.e0_rms_current_slider) lv_slider_set_value(objects.e0_rms_current_slider, val, LV_ANIM_OFF);
         }
     }
-    // Hybrid threshold  →  M913
-    else if (strstr(line, "M913 ")) {
-        int x = 0, y = 0, z = 0;
+    // Direct report style: "X driver current: 1305"
+    else if (strstr(line, "driver current:")) {
+        if (sscanf(line, "X driver current: %d", &val) == 1 ||
+            sscanf(line, "Y driver current: %d", &val) == 1 ||
+            sscanf(line, "Z driver current: %d", &val) == 1 ||
+            sscanf(line, "Z2 driver current: %d", &val) == 1 ||
+            sscanf(line, "Z3 driver current: %d", &val) == 1 ||
+            sscanf(line, "E driver current: %d", &val) == 1) {
 
-        if (sscanf(line, "M913 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
-        sscanf(line, "echo:  M913 X%d Y%d Z%d", &x, &y, &z) >= 1) {
-            if (objects.x_hybrid_threshold) {
-                lv_label_set_text_fmt(objects.x_hybrid_threshold, "%d", x);
-            }
-
-            if (objects.y_hybrid_threshold) {
-                lv_label_set_text_fmt(objects.y_hybrid_threshold, "%d", y);
-            }
-
-            if (objects.z1_hybrid_threshold_label) {
-                lv_label_set_text_fmt(objects.z1_hybrid_threshold_label, "%d", z);
-            }
-
-            if (objects.x_hybrid_threshold_slider) {
-                lv_slider_set_value(objects.x_hybrid_threshold_slider, x, LV_ANIM_OFF);
-            }
-
-            if (objects.y_hybrid_threshold_slider) {
-                lv_slider_set_value(objects.y_hybrid_threshold_slider, y, LV_ANIM_OFF);
-            }
-        }
-    }
-    // StallGuard threshold  →  M914
-    else if (strstr(line, "M914 ")) {
-        int x = 0, y = 0, z = 0;
-
-        if (sscanf(line, "M914 X%d Y%d Z%d", &x, &y, &z) >= 1 ||
-        sscanf(line, "echo:  M914 X%d Y%d Z%d", &x, &y, &z) >= 1) {
-            if (objects.x_stallguard_threshold) {
-                lv_label_set_text_fmt(objects.x_stallguard_threshold, "%d", x);
-            }
-
-            if (objects.y_stallguard_threshold) {
-                lv_label_set_text_fmt(objects.y_stallguard_threshold, "%d", y);
-            }
-
-            if (objects.x_stallguard_threshold_slider) {
-                lv_slider_set_value(objects.x_stallguard_threshold_slider, x, LV_ANIM_OFF);
-            }
-
-            if (objects.y_stallguard_threshold_slider) {
-                lv_slider_set_value(objects.y_stallguard_threshold_slider, y, LV_ANIM_OFF);
-            }
-        }
-    }
-    // StealthChop  →  M569
-    else if (strstr(line, "M569 ")) {
-        int s = 0;
-
-        if (sscanf(line, "M569 S%d", &s) == 1 ||
-        sscanf(line, "echo:  M569 S%d", &s) == 1) {
-            bool on = (s != 0);
-
-            if (objects.x_stealthchop_toggle) {
-                if (on) {
-                    lv_obj_add_state(objects.x_stealthchop_toggle, LV_STATE_CHECKED);
-                } else {
-                    lv_obj_clear_state(objects.x_stealthchop_toggle, LV_STATE_CHECKED);
-                }
+            if (strstr(line, "X driver")) {
+                if (objects.x_rms_current)        lv_label_set_text_fmt(objects.x_rms_current, "%d", val);
+                if (objects.x_rms_current_slider) lv_slider_set_value(objects.x_rms_current_slider, val, LV_ANIM_OFF);
+            } else if (strstr(line, "Y driver")) {
+                if (objects.y_rms_current)        lv_label_set_text_fmt(objects.y_rms_current, "%d", val);
+                if (objects.y_rms_current_slider) lv_slider_set_value(objects.y_rms_current_slider, val, LV_ANIM_OFF);
+            } else if (strstr(line, "Z driver") && !strstr(line, "Z2") && !strstr(line, "Z3")) {
+                if (objects.z1_rms_current_label) lv_label_set_text_fmt(objects.z1_rms_current_label, "%d", val);
+            } else if (strstr(line, "Z2 driver")) {
+                if (objects.z2_rms_current_label) lv_label_set_text_fmt(objects.z2_rms_current_label, "%d", val);
+            } else if (strstr(line, "Z3 driver")) {
+                if (objects.z3_rms_current_label) lv_label_set_text_fmt(objects.z3_rms_current_label, "%d", val);
+            } else if (strstr(line, "E driver")) {
+                if (objects.e0_rms_current)        lv_label_set_text_fmt(objects.e0_rms_current, "%d", val);
+                if (objects.e0_rms_current_slider) lv_slider_set_value(objects.e0_rms_current_slider, val, LV_ANIM_OFF);
             }
         }
     }
 }
 
+// StealthChop → M569  (handles both styles)
+else if (strstr(line, "M569 ") || strstr(line, "driver mode:")) {
+    // M503 style: "echo:  M569 S1 Y"
+    if (strstr(line, "M569 ")) {
+        int s = 0;
+        if (sscanf(line, "M569 S%d", &s) == 1 || sscanf(line, "echo:  M569 S%d", &s) == 1) {
+            bool on = (s != 0);
+            if (strchr(line, 'X')) set_toggle_state(objects.x_stealthchop_toggle, on);
+            if (strchr(line, 'Y')) set_toggle_state(objects.y_stealthchop_toggle, on);
+            if (strchr(line, 'Z') && !strstr(line, "I1") && !strstr(line, "I2"))
+                set_toggle_state(objects.z1_stealthchop_toggle, on);
+            if (strstr(line, "I1")) set_toggle_state(objects.z2_stealthchop_toggle, on);
+            if (strstr(line, "I2")) set_toggle_state(objects.z3_stealthchop_toggle, on);
+            if (strchr(line, 'E')) set_toggle_state(objects.e0_stealthchop_toggle, on);
+        }
+    }
+    // Direct report style: "X driver mode:	spreadCycle" or "stealthChop"
+    else if (strstr(line, "driver mode:")) {
+        bool stealth = (strstr(line, "stealthChop") != NULL || strstr(line, "StealthChop") != NULL);
+        if (strstr(line, "X driver")) set_toggle_state(objects.x_stealthchop_toggle, stealth);
+        else if (strstr(line, "Y driver")) set_toggle_state(objects.y_stealthchop_toggle, stealth);
+        else if (strstr(line, "Z driver") && !strstr(line, "Z2") && !strstr(line, "Z3"))
+            set_toggle_state(objects.z1_stealthchop_toggle, stealth);
+        else if (strstr(line, "Z2 driver")) set_toggle_state(objects.z2_stealthchop_toggle, stealth);
+        else if (strstr(line, "Z3 driver")) set_toggle_state(objects.z3_stealthchop_toggle, stealth);
+        else if (strstr(line, "E driver")) set_toggle_state(objects.e0_stealthchop_toggle, stealth);
+    }
+}
+
+// Hybrid threshold → M913
+else if (strstr(line, "M913 ") || strstr(line, "hybrid threshold:")) {
+    int val = 0;
+    const char *p;
+
+    // M503 style
+    if (strstr(line, "M913 ")) {
+        if ((p = strstr(line, "X")) && sscanf(p, "X%d", &val) == 1) {
+            if (objects.x_hybrid_threshold)        lv_label_set_text_fmt(objects.x_hybrid_threshold, "%d", val);
+            if (objects.x_hybrid_threshold_slider) lv_slider_set_value(objects.x_hybrid_threshold_slider, val, LV_ANIM_OFF);
+        }
+        if ((p = strstr(line, "Y")) && sscanf(p, "Y%d", &val) == 1) {
+            if (objects.y_hybrid_threshold)        lv_label_set_text_fmt(objects.y_hybrid_threshold, "%d", val);
+            if (objects.y_hybrid_threshold_slider) lv_slider_set_value(objects.y_hybrid_threshold_slider, val, LV_ANIM_OFF);
+        }
+        if ((p = strstr(line, "Z")) && !strstr(line, "I1") && !strstr(line, "I2") && sscanf(p, "Z%d", &val) == 1) {
+            if (objects.z1_hybrid_threshold_label) lv_label_set_text_fmt(objects.z1_hybrid_threshold_label, "%d", val);
+        }
+        if (strstr(line, "I1") && ((p = strstr(line, "Z")) && sscanf(p, "Z%d", &val) == 1)) {
+            if (objects.z2_hybrid_threshold_label) lv_label_set_text_fmt(objects.z2_hybrid_threshold_label, "%d", val);
+        }
+        if (strstr(line, "I2") && ((p = strstr(line, "Z")) && sscanf(p, "Z%d", &val) == 1)) {
+            if (objects.z3_hybrid_threshold_label) lv_label_set_text_fmt(objects.z3_hybrid_threshold_label, "%d", val);
+        }
+        if ((p = strstr(line, "E")) && sscanf(p, "E%d", &val) == 1) {
+            if (objects.e0_hybrid_threshold)        lv_label_set_text_fmt(objects.e0_hybrid_threshold, "%d", val);
+            if (objects.e0_hybrid_threshold_slider) lv_slider_set_value(objects.e0_hybrid_threshold_slider, val, LV_ANIM_OFF);
+        }
+    }
+    // Direct report style
+    else if (strstr(line, "hybrid threshold:")) {
+        if (sscanf(line, "X hybrid threshold: %d", &val) == 1 ||
+            sscanf(line, "Y hybrid threshold: %d", &val) == 1 ||
+            sscanf(line, "Z hybrid threshold: %d", &val) == 1 ||
+            sscanf(line, "Z2 hybrid threshold: %d", &val) == 1 ||
+            sscanf(line, "Z3 hybrid threshold: %d", &val) == 1 ||
+            sscanf(line, "E hybrid threshold: %d", &val) == 1) {
+
+            if (strstr(line, "X hybrid")) {
+                if (objects.x_hybrid_threshold)        lv_label_set_text_fmt(objects.x_hybrid_threshold, "%d", val);
+                if (objects.x_hybrid_threshold_slider) lv_slider_set_value(objects.x_hybrid_threshold_slider, val, LV_ANIM_OFF);
+            } else if (strstr(line, "Y hybrid")) {
+                if (objects.y_hybrid_threshold)        lv_label_set_text_fmt(objects.y_hybrid_threshold, "%d", val);
+                if (objects.y_hybrid_threshold_slider) lv_slider_set_value(objects.y_hybrid_threshold_slider, val, LV_ANIM_OFF);
+            } else if (strstr(line, "Z hybrid") && !strstr(line, "Z2") && !strstr(line, "Z3")) {
+                if (objects.z1_hybrid_threshold_label) lv_label_set_text_fmt(objects.z1_hybrid_threshold_label, "%d", val);
+            } else if (strstr(line, "Z2 hybrid")) {
+                if (objects.z2_hybrid_threshold_label) lv_label_set_text_fmt(objects.z2_hybrid_threshold_label, "%d", val);
+            } else if (strstr(line, "Z3 hybrid")) {
+                if (objects.z3_hybrid_threshold_label) lv_label_set_text_fmt(objects.z3_hybrid_threshold_label, "%d", val);
+            } else if (strstr(line, "E hybrid")) {
+                if (objects.e0_hybrid_threshold)        lv_label_set_text_fmt(objects.e0_hybrid_threshold, "%d", val);
+                if (objects.e0_hybrid_threshold_slider) lv_slider_set_value(objects.e0_hybrid_threshold_slider, val, LV_ANIM_OFF);
+            }
+        }
+    }
+}
+
+// StallGuard → M914
+else if (strstr(line, "M914 ") || strstr(line, "StallGuard threshold:")) {
+    int val = 0;
+    const char *p;
+
+    // M503 style
+    if (strstr(line, "M914 ")) {
+        if ((p = strstr(line, "X")) && sscanf(p, "X%d", &val) == 1) {
+            if (objects.x_stallguard_threshold)        lv_label_set_text_fmt(objects.x_stallguard_threshold, "%d", val);
+            if (objects.x_stallguard_threshold_slider) lv_slider_set_value(objects.x_stallguard_threshold_slider, val, LV_ANIM_OFF);
+        }
+        if ((p = strstr(line, "Y")) && sscanf(p, "Y%d", &val) == 1) {
+            if (objects.y_stallguard_threshold)        lv_label_set_text_fmt(objects.y_stallguard_threshold, "%d", val);
+            if (objects.y_stallguard_threshold_slider) lv_slider_set_value(objects.y_stallguard_threshold_slider, val, LV_ANIM_OFF);
+        }
+        if ((p = strstr(line, "Z")) && !strstr(line, "I1") && !strstr(line, "I2") && sscanf(p, "Z%d", &val) == 1) {
+            if (objects.z1_stallguard_threshold_label) lv_label_set_text_fmt(objects.z1_stallguard_threshold_label, "%d", val);
+        }
+        if (strstr(line, "I1") && ((p = strstr(line, "Z")) && sscanf(p, "Z%d", &val) == 1)) {
+            if (objects.z2_stallguard_threshold_label) lv_label_set_text_fmt(objects.z2_stallguard_threshold_label, "%d", val);
+        }
+        if (strstr(line, "I2") && ((p = strstr(line, "Z")) && sscanf(p, "Z%d", &val) == 1)) {
+            if (objects.z3_stallguard_threshold_label) lv_label_set_text_fmt(objects.z3_stallguard_threshold_label, "%d", val);
+        }
+        if ((p = strstr(line, "E")) && sscanf(p, "E%d", &val) == 1) {
+            if (objects.e0_stallguard_threshold)        lv_label_set_text_fmt(objects.e0_stallguard_threshold, "%d", val);
+            if (objects.e0_stallguard_threshold_slider) lv_slider_set_value(objects.e0_stallguard_threshold_slider, val, LV_ANIM_OFF);
+        }
+    }
+    // Direct report style
+    else if (strstr(line, "StallGuard threshold:")) {
+        if (sscanf(line, "X StallGuard threshold: %d", &val) == 1 ||
+            sscanf(line, "Y StallGuard threshold: %d", &val) == 1 ||
+            sscanf(line, "Z StallGuard threshold: %d", &val) == 1 ||
+            sscanf(line, "Z2 StallGuard threshold: %d", &val) == 1 ||
+            sscanf(line, "Z3 StallGuard threshold: %d", &val) == 1 ||
+            sscanf(line, "E StallGuard threshold: %d", &val) == 1) {
+
+            if (strstr(line, "X StallGuard")) {
+                if (objects.x_stallguard_threshold)        lv_label_set_text_fmt(objects.x_stallguard_threshold, "%d", val);
+                if (objects.x_stallguard_threshold_slider) lv_slider_set_value(objects.x_stallguard_threshold_slider, val, LV_ANIM_OFF);
+            } else if (strstr(line, "Y StallGuard")) {
+                if (objects.y_stallguard_threshold)        lv_label_set_text_fmt(objects.y_stallguard_threshold, "%d", val);
+                if (objects.y_stallguard_threshold_slider) lv_slider_set_value(objects.y_stallguard_threshold_slider, val, LV_ANIM_OFF);
+            } else if (strstr(line, "Z StallGuard") && !strstr(line, "Z2") && !strstr(line, "Z3")) {
+                if (objects.z1_stallguard_threshold_label) lv_label_set_text_fmt(objects.z1_stallguard_threshold_label, "%d", val);
+            } else if (strstr(line, "Z2 StallGuard")) {
+                if (objects.z2_stallguard_threshold_label) lv_label_set_text_fmt(objects.z2_stallguard_threshold_label, "%d", val);
+            } else if (strstr(line, "Z3 StallGuard")) {
+                if (objects.z3_stallguard_threshold_label) lv_label_set_text_fmt(objects.z3_stallguard_threshold_label, "%d", val);
+            } else if (strstr(line, "E StallGuard")) {
+                if (objects.e0_stallguard_threshold)        lv_label_set_text_fmt(objects.e0_stallguard_threshold, "%d", val);
+                if (objects.e0_stallguard_threshold_slider) lv_slider_set_value(objects.e0_stallguard_threshold_slider, val, LV_ANIM_OFF);
+            }
+        }
+    }
+}
+
+}
 // ─── Marlin line parser ──────────────────────────────────────────────────────
 
 void parse_marlin_line(const char *line)
@@ -1412,13 +1515,16 @@ void parse_marlin_line(const char *line)
 
             start_filament_alert_beep_once();
         } else if (strcmp(title_buf, "Nozzle Parked") == 0) {
+			if (isPrinting) {
             marlin_set_pausing_in_progress(false);
             print_state_set_paused(true);
 
             if (!s_is_filament_change && !ui_is_insert_filament_popup_visible() && !ui_is_filament_popup_visible()) {
                 show_pause_popup(true);
             }
+			}
         } else if (strcmp(title_buf, "Paused") == 0) {
+			if (isPrinting) {
             print_state_set_paused(true);
             show_insert_filament_popup(false);
 
@@ -1438,9 +1544,27 @@ void parse_marlin_line(const char *line)
                     show_pause_popup(true);
                 }
             }
+			}
+        }
+    }
+	
+// Auto-acknowledge Print Done / cool-down prompts so Marlin does not stay paused
+    if (strncmp(line, "//action:prompt_begin", 21) == 0) {
+        if (strstr(line, "Print Done") != NULL ||
+            strstr(line, "Wait for cool down!") != NULL) {
+            ESP_LOGI(TAG, "Auto-continuing host prompt: %s", line);
+            send_gcode("M876 S0");
         }
     }
 
+    // Also clear a post-print "paused for user" so polling resumes
+    if (strstr(line, "echo:busy: paused for user") != NULL && !isPrinting) {
+        ESP_LOGI(TAG, "Post-print paused for user -> sending M876 S0");
+        send_gcode("M876 S0");
+    }
+	
+	
+	
     if (strstr(line, "Insert filament and send M108") != NULL) {
         s_is_filament_change = true;
         print_state_set_paused(true);
@@ -1452,6 +1576,7 @@ void parse_marlin_line(const char *line)
 
         start_filament_alert_beep_once();
     } else if (strstr(line, "echo:busy: paused for user") != NULL) {
+		if (isPrinting) {                           // only show if still printing
         print_state_set_paused(true);
 
         if (!s_is_filament_change && !ui_is_insert_filament_popup_visible() && !ui_is_filament_popup_visible()) {
@@ -1459,6 +1584,7 @@ void parse_marlin_line(const char *line)
                 show_pause_popup(true);
             }
         }
+		}
     }
 
     if (strcmp(line, "//action:resumed") == 0 ||

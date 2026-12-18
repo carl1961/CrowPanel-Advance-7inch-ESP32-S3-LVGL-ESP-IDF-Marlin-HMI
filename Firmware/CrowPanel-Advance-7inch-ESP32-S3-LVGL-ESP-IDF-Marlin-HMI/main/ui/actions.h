@@ -241,8 +241,6 @@ extern void action_y_stealthchop_toggle(lv_event_t * e);
 extern void action_y_hybrid_threshold_slider(lv_event_t * e);
 extern void action_y_hybrid_threshold(lv_event_t * e);
 extern void action_y_staus_label(lv_event_t * e);
-extern void action_z_auto_align_button_stepper_driver_screen(lv_event_t * e);
-extern void action_bed_level_button_stepper_driver_screen(lv_event_t * e);
 extern void action_z_axis_settings_button_stepper_driver_screen(lv_event_t * e);
 extern void action_disable_steppers_button_stepper_driver_screen(lv_event_t * e);
 extern void action_save_settings_button_stepper_driver_screen(lv_event_t * e);
@@ -291,6 +289,7 @@ extern void action_send_gcode_button_stepper_driver_screen(lv_event_t * e);
 extern void action_send_gcode_button_z_stepper_driver_screen(lv_event_t * e);
 extern void action_refresh_all_button_z_stepper_driver_screen(lv_event_t * e);
 extern void action_refresh_all_button_stepper_driver_screen(lv_event_t * e);
+extern void action_jog_screens_button_stepper_driver_screen(lv_event_t * e);
 
 #ifdef __cplusplus
 }
