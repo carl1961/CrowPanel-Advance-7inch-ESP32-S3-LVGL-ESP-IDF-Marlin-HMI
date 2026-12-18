@@ -3,9 +3,12 @@ BUT what a worlds, diffrence with the help from AI search and them spitting out 
 
 THIS is not a tutor of how to get EEZ Studio or ESP-IDF rolling, but any requests and questions I will gladly answer.
 
-## Demo Video
+
 <img width="1184" height="664" alt="image" src="https://github.com/user-attachments/assets/f8cb02b6-7727-465d-8b3f-aa3f44256d59" />  
-(https://youtu.be/C4EraV1g3FE))
+
+## Demo Video
+
+Watch the demo here: [CrowPanel Marlin HMI Demo]([https://www.youtube.com/watch?v=YOUR_VIDEO_ID](https://youtu.be/C4EraV1g3FE))
 
 
 
