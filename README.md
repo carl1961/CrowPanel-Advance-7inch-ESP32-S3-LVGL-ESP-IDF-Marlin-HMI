@@ -8,7 +8,7 @@ THIS is not a tutor of how to get EEZ Studio or ESP-IDF rolling, but any request
 
 ## Demo Video
 
-Watch the demo here: [CrowPanel Marlin HMI Demo]([https://www.youtube.com/watch?v=YOUR_VIDEO_ID](https://youtu.be/C4EraV1g3FE))
+Watch the demo here: [CrowPanel Marlin HMI Demo]((https://youtu.be/C4EraV1g3FE))
 
 
 
