@@ -4,8 +4,7 @@ BUT what a worlds, diffrence with the help from AI search and them spitting out 
 THIS is not a tutor of how to get EEZ Studio or ESP-IDF rolling, but any requests and questions I will gladly answer.
 
 ## Demo Video
-
-[![CrowPanel Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/0.jpg)](https://youtu.be/C4EraV1g3FE))
+[![CrowPanel Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/0.jpg)]([CrowPanel Advance 7-inch ESP32-S3 LVGL Marlin HMI](https://youtu.be/C4EraV1g3FE))
 
 
 ---  Only few controllers have the bells and whistlse for so many settings
