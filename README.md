@@ -76,6 +76,11 @@ Previously, incoming `T:` and `B:` telemetry lines in `main.cpp` set the LVGL ar
 
 - Parser handles both M503 style and direct 'driver current:' / 'driver mode:' reports
 - Refresh button on driver screens sends M906 + M569
+- Removed M500 from Z-auto Align
+- removed Z auto align and ABL buttons from driver screen, replace with Big Jog Screen Button
+
+  <img width="746" height="453" alt="image" src="https://github.com/user-attachments/assets/91eced49-b5be-401d-9a0d-ba534166a293" />
+
 
 https://grok.com/share/bGVnYWN5LWNvcHk_91eb398f-be21-4b33-bb35-98ffd381f54b
 
